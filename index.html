@@ -173,6 +173,66 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .hero li small{display:block;color:var(--mut);font-size:14px}
 .hero svg.art{width:100%;height:auto;color:var(--ink)}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.hero svg.art{order:-1;max-height:280px}}
+
+/* showcase */
+.show{margin-top:-6px}
+.stage{position:relative;height:min(76vh,760px);min-height:440px;background:#141311;color:#f1ece4;overflow:hidden;border-radius:4px;isolation:isolate}
+.stage #hslot,.stage #hslot .viewer{position:absolute;inset:0;height:100%;min-height:0;border:0;border-radius:0;background:radial-gradient(120% 90% at 50% 35%,#34312c 0%,#1a1916 60%,#121110 100%)}
+.stage .viewer .vfoot,.stage .viewer .vbar{display:none}
+.stage .pins{position:absolute;inset:0;pointer-events:none;z-index:2;transition:opacity .3s}
+.stage.inroom .pins,.stage.flying .pins{opacity:0;pointer-events:none}
+.stage .pin{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;background:rgba(20,19,17,.82);color:#f1ece4;border:1px solid rgba(255,255,255,.16);border-radius:2px;backdrop-filter:blur(8px);font:500 11px/1 Jost,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.stage.inroom .pin,.stage.flying .pin{pointer-events:none}
+.stage .pin b{font:400 15px/1 "Bodoni Moda",serif;letter-spacing:0;color:#c2a885;min-width:12px;text-align:center}
+.stage .pin i{width:6px;height:6px;border-radius:50%;background:#c2a885}
+.stage .pin::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:12px;background:rgba(241,236,228,.55)}
+.stage .pin:hover{background:#f1ece4;color:#141311}
+.stage .shot{position:absolute;inset:0;z-index:3;overflow:hidden;background:#141311;animation:scin .8s ease both}
+.stage .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .shot img.kb{animation:kb 22s ease-out both;transform-origin:50% 55%}
+.stage .shot.cmpv .cmp{position:absolute;inset:0;border:0;border-radius:0;aspect-ratio:auto;background:#141311}
+.stage .shot.cmpv .lb:last-of-type{right:190px!important}.stage .shot.cmpv .lb{bottom:auto;top:110px;font:500 11px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:2px}
+@keyframes scin{from{opacity:0}to{opacity:1}}
+@keyframes kb{from{transform:scale(1.01)}to{transform:scale(1.09)}}
+.stage .st-top{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 24px 40px;background:linear-gradient(rgba(12,11,10,.72),rgba(12,11,10,0));pointer-events:none}
+.stage .st-top>*{pointer-events:auto}
+.stage .st-t small,.stage .st-cap small,.unstaged small{display:block;font:500 10.5px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#c2a885;margin-bottom:8px}
+.stage .st-t h2{font:400 30px/1.05 "Bodoni Moda",serif;margin:0 0 6px;color:#f7f3ec}
+.stage .st-t span,.stage .st-cap span{font-size:13px;color:rgba(241,236,228,.72);letter-spacing:.02em}
+.stage .st-act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.sbtn{font:500 11.5px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:11px 16px;min-height:38px;background:rgba(20,19,17,.55);color:#f1ece4;border:1px solid rgba(241,236,228,.32);border-radius:2px;backdrop-filter:blur(8px);cursor:pointer}
+.sbtn:hover{border-color:#f1ece4}
+.sbtn.pri{background:#f1ece4;color:#141311;border-color:#f1ece4}.sbtn.pri:hover{background:#c2a885;border-color:#c2a885}
+.sbtn:disabled{opacity:.55;cursor:default}
+.stage .segs{display:inline-flex;border:1px solid rgba(241,236,228,.32);border-radius:2px;background:rgba(20,19,17,.55);backdrop-filter:blur(8px)}
+.stage .segs button{font:500 11px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:11px 14px;min-height:38px;background:none;border:0;color:rgba(241,236,228,.75);cursor:pointer}
+.stage .segs button[aria-pressed=true]{background:#f1ece4;color:#141311}
+.stage .st-cap{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:110px 24px 22px;background:linear-gradient(rgba(12,11,10,0),rgba(12,11,10,.55) 45%,rgba(12,11,10,.85));pointer-events:none;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.stage .st-cap>*{pointer-events:auto}
+.stage .st-cap h3{font:400 34px/1.05 "Bodoni Moda",serif;margin:0 0 6px;color:#f7f3ec;text-transform:none;letter-spacing:0}
+.stage .st-cap .segs{display:flex;width:max-content;max-width:100%;margin-top:14px;flex-wrap:wrap}.stage .st-cap span{display:block}
+.stage .arrow{position:absolute;top:50%;z-index:5;transform:translateY(-50%);width:44px;height:64px;border:0;background:rgba(20,19,17,.45);color:#f1ece4;font:300 34px/1 Jost,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.stage .arrow:hover{background:rgba(20,19,17,.8)}.stage .arrow.l{left:0}.stage .arrow.r{right:0}
+.stage .st-hint{position:absolute;left:24px;bottom:22px;z-index:4;font-size:12.5px;letter-spacing:.04em;color:rgba(241,236,228,.7)}
+.stage.flying .st-hint{opacity:0}
+.stage .mini{position:absolute;right:20px;bottom:20px;z-index:6;width:150px;height:auto;padding:10px;background:rgba(20,19,17,.7);border:1px solid rgba(241,236,228,.16);backdrop-filter:blur(8px);overflow:visible}
+.stage.inroom .mini{bottom:auto;top:108px}
+.stage .mini rect{fill:rgba(241,236,228,.07);stroke:rgba(241,236,228,.5);stroke-width:2.5;cursor:pointer;transition:fill .2s}
+.stage .mini rect:hover{fill:rgba(241,236,228,.2)}
+.stage .mini rect.hall{fill:rgba(241,236,228,.03);stroke:none;cursor:default}
+.stage .mini rect.on{fill:rgba(194,168,133,.45);stroke:#c2a885}
+.stage .mini .cone{fill:rgba(241,236,228,.28);pointer-events:none}.stage .mini .cam{fill:#f1ece4;pointer-events:none}
+.unstaged{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,84%);text-align:center;padding:26px 26px 24px;background:rgba(20,19,17,.78);border:1px solid rgba(241,236,228,.18);backdrop-filter:blur(10px)}
+.unstaged p{font:400 19px/1.35 "Bodoni Moda",serif;margin:0 0 18px;color:#f7f3ec}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:14px}
+.strip button{display:block;text-align:left;padding:0;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:3px;overflow:hidden;cursor:pointer;transition:border-color .2s}
+.strip button:hover,.strip button[aria-pressed=true]{border-color:var(--ink)}
+.strip img,.strip .ph{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--bg)}
+.strip .nm{display:flex;gap:8px;align-items:baseline;padding:10px 12px 2px;font-size:14px;font-weight:500}
+.strip .nm b{font:400 15px/1 "Bodoni Moda",serif;color:var(--acc)}
+.strip small{display:block;padding:0 12px 11px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.show-note{margin-top:12px;font-size:13px}
+@media(max-width:760px){.stage{height:78vh;min-height:520px}.stage .st-top{flex-direction:column;padding:16px 16px 30px}.stage .st-act{justify-content:flex-start}.stage .st-t h2{font-size:24px}.stage .st-cap{padding:50px 16px 16px}.stage .st-cap h3{font-size:26px}.stage .mini{width:96px;right:12px;bottom:12px;padding:6px}.stage.inroom .mini{display:none}.stage .pin{font-size:10px;padding:6px 9px 6px 7px}.stage .st-hint{display:none}.stage .arrow{width:34px;height:52px;font-size:28px}.stage .shot.cmpv .lb{top:150px}}
 </style>
 </head>
 <body>
@@ -394,7 +454,7 @@ const IDB = {
 
 /* ---------- state + persistence ---------- */
 let P = sampleProject();
-const ui = {step:0, room:'bed1', opt:{}, alts:{}, busy:'', src:{}, mood:'day', model:IS_WEB ? 'google/gemini-3.1-flash-image' : 'openai/gpt-image-2', quality:'medium', shot:{}, before:{}, eyed:{}};
+const ui = {sc:{room:null, view:'staged', layer:'design', tour:false, pending:null}, step:0, room:'bed1', opt:{}, alts:{}, busy:'', src:{}, mood:'day', model:IS_WEB ? 'google/gemini-3.1-flash-image' : 'openai/gpt-image-2', quality:'medium', shot:{}, before:{}, eyed:{}};
 const blobs = new Map();
 let MCP = null, DICT = null, DB = null, DOCREF = null, ASSETS = null, AI = null, AI_IMG = false, saveTimer = null, saving = false, pending = false;
 const saveEl = document.getElementById('save'), aiEl = document.getElementById('ai');
@@ -626,7 +686,7 @@ function sampleOptions(r) {
 }
 
 /* ---------- 3D viewer ---------- */
-const V = (() => {
+function makeViewer() {
   const el = document.createElement('div'); el.className = 'viewer';
   const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor(0, 0);
@@ -769,7 +829,7 @@ const V = (() => {
     g.userData.item = i;
     return g;
   }
-  function buildShell(r) {
+  function buildShell(r, inHome) {
     const T = 4.5, wm = M(hex(r.wall), {roughness:0.92, side:THREE.DoubleSide, clippingPlanes:[clip], map:'wall', rx:2, ry:2});
     const trimM = M('#f7f6f2', {roughness:0.5, clippingPlanes:[clip]});
     const fl = r.floorColor || {wood:'#a98563', tile:'#d9d5cd', carpet:'#c9c1b4'}[r.floor] || '#a98563';
@@ -778,7 +838,7 @@ const V = (() => {
     ceil.rotation.x = Math.PI / 2; ceil.position.set(r.w / 2, r.h, r.d / 2); root.add(ceil);
     const dome = new THREE.Mesh(new THREE.SphereGeometry(7, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M('#f5f2ea', {emissive:new THREE.Color('#fff1d8'), emissiveIntensity:0.5, clippingPlanes:[clip]}));
     dome.scale.y = -0.45; dome.position.set(r.w / 2, r.h, r.d / 2); root.add(dome);
-    B(root, r.w/2, r.d/2, r.w + 40, r.d + 40, -1.5, -0.5, '#cfcac1');
+    if (!inHome) B(root, r.w/2, r.d/2, r.w + 40, r.d + 40, -1.5, -0.5, '#cfcac1');
     const defs = {N:{a:[0,0],u:[1,0],n:[0,-1],L:r.w}, S:{a:[0,r.d],u:[1,0],n:[0,1],L:r.w}, W:{a:[0,0],u:[0,1],n:[-1,0],L:r.d}, E:{a:[r.w,0],u:[0,1],n:[1,0],L:r.d}};
     Object.entries(defs).forEach(([k, D]) => {
       const piece = (s0, s1, h0, h1) => {
@@ -805,7 +865,7 @@ const V = (() => {
           B(root, P0[0], P0[1], along[0], along[1], c.sill, c.head, '#cfe0ea', {transparent:true, opacity:0.18, roughness:0.05, envMapIntensity:1, clippingPlanes:[clip]});
           const sky = new THREE.Mesh(new THREE.PlaneGeometry(c.e - c.s + 40, c.head - c.sill + 40), new THREE.MeshBasicMaterial({map:tex('sky'), clippingPlanes:[clip]}));
           const out = [D.a[0] + D.u[0]*mid + D.n[0]*(T + 30), D.a[1] + D.u[1]*mid + D.n[1]*(T + 30)];
-          sky.position.set(out[0], (c.sill + c.head) / 2, out[1]); sky.lookAt(out[0] - D.n[0], (c.sill + c.head) / 2, out[1] - D.n[1]); root.add(sky);
+          sky.position.set(out[0], (c.sill + c.head) / 2, out[1]); sky.lookAt(out[0] - D.n[0], (c.sill + c.head) / 2, out[1] - D.n[1]); if (!inHome) root.add(sky);
           B(root, P0[0], P0[1], D.u[0] ? 1.4 : 1, D.u[0] ? 1 : 1.4, c.sill, c.head, '#f4f4f1', {clippingPlanes:[clip]});
           if (RAL) { const L = new THREE.RectAreaLight(0xfff4e4, 2.2, c.e - c.s, c.head - c.sill); const ins = [D.a[0] + D.u[0]*mid - D.n[0]*0.5, D.a[1] + D.u[1]*mid - D.n[1]*0.5]; L.position.set(ins[0], (c.sill + c.head) / 2, ins[1]); L.lookAt(ins[0] - D.n[0] * 10, (c.sill + c.head) / 2 - 2, ins[1] - D.n[1] * 10); root.add(L); }
         }
@@ -869,6 +929,7 @@ const V = (() => {
     }
   }
   function show(r, list, opts) {
+    homeMode = false; home = null;
     room = r; items = list; editable = !!(opts && opts.editable); onEdit = opts && opts.onEdit;
     dispose(); buildShell(r);
     list.forEach(i => { const g = itemMesh(i); groups.push(g); root.add(g); });
@@ -894,21 +955,91 @@ const V = (() => {
   }, true);
   addEventListener('pointermove', e => { if (!drag) return; aim(e); if (ray.ray.intersectPlane(floor, hp)) { drag.g.position.x = Math.round(hp.x + drag.dx); drag.g.position.z = Math.round(hp.z + drag.dz); helper && helper.update(); } });
   addEventListener('pointerup', () => { if (!drag) return; const i = drag.g.userData.item; i.x = drag.g.position.x; i.z = drag.g.position.z; drag = null; controls.enabled = true; onEdit && onEdit(i); });
-  const ro = new ResizeObserver(() => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); });
+  const ro = new ResizeObserver(() => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (homeMode && atHome && !flyT) flyHome(true); });
   ro.observe(el);
-  (function loop() { controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
-  return {el, show, select, eye, info, snap};
-})();
+  /* ---- whole-home dollhouse ---- */
+  let home = null, flyT = null, onPick = null, homeMode = false, atHome = false;
+  function showHome(rooms, offs, opts) {
+    dispose(); homeMode = true; items = []; editable = false; select(null); onPick = opts.onPick;
+    const real = root, ext = opts.extent;
+    B(real, ext[0] / 2, ext[1] / 2, ext[0] + 26, ext[1] + 26, -7, -0.6, '#d8d2c8', {roughness:0.9});
+    (opts.floors || []).forEach(f => B(real, (f[0] + f[2]) / 2, (f[1] + f[3]) / 2, f[2] - f[0], f[3] - f[1], -0.5, 0, '#8d8a85', {map:'planks', rx:(f[2] - f[0]) / 48, ry:(f[3] - f[1]) / 48, roughness:0.6}));
+    home = {rooms, offs, ext};
+    rooms.forEach(r => {
+      const o = offs[r.id]; if (!o) return;
+      const g = new THREE.Group(); g.position.set(o[0], 0, o[1]); root = g; room = r;
+      buildShell(r, true);
+      opts.items(r).forEach(i => g.add(itemMesh(i)));
+      real.add(g);
+    });
+    root = real; room = null;
+    sun.shadow.camera.left = sun.shadow.camera.bottom = -320; sun.shadow.camera.right = sun.shadow.camera.top = 320; sun.shadow.camera.far = 1600; sun.shadow.camera.updateProjectionMatrix();
+    sun.position.set(ext[0] / 2 + 230, 520, ext[1] / 2 - 160); sun.target.position.set(ext[0] / 2, 0, ext[1] / 2);
+    fill.position.set(ext[0] / 2, 140, ext[1] / 2);
+  }
+  function homePose() {
+    const e = home.ext, a = Math.max(0.4, camera.aspect || 1.5), port = a < 1, t = Math.tan(19 * Math.PI / 180), need = Math.max(e[1] / 2 / t, (e[0] + 30) / 2 / (t * a)), dist = need * (port ? 1.3 : 1.12), sh = port ? -e[1] * 0.2 : 8;
+    return {pos:[e[0] / 2 - dist * 0.12, dist * 0.92, e[1] / 2 + dist * 0.62 + sh], tgt:[e[0] / 2, 0, e[1] / 2 + sh], fov:38};
+  }
+  function camPose(r, list) {
+    const ins = 10, corners = [[ins, ins], [r.w - ins, ins], [ins, r.d - ins], [r.w - ins, r.d - ins]];
+    const pts = list.filter(i => i.x != null && !['rug','runner','bath mat','art','mirror','curtains'].includes(i.cat));
+    const score = c => { const tgt = [r.w - c[0], r.d - c[1]]; let near = 1e9, seen = 0; pts.forEach(i => { const dd = Math.hypot(i.x - c[0], i.z - c[1]) - Math.max(i.w, i.d) / 2; near = Math.min(near, dd); const v1 = [tgt[0] - c[0], tgt[1] - c[1]], v2 = [i.x - c[0], i.z - c[1]]; if ((v1[0]*v2[0] + v1[1]*v2[1]) > 0) seen++; }); return Math.min(near, 40) * 2 + seen * 6; };
+    const best = corners.slice().sort((a, b) => score(b) - score(a))[0];
+    let tx = r.w - best[0] + (best[0] < r.w / 2 ? -r.w * 0.1 : r.w * 0.1), tz = r.d - best[1] + (best[1] < r.d / 2 ? -r.d * 0.1 : r.d * 0.1);
+    tx = Math.min(r.w - 6, Math.max(6, tx)); tz = Math.min(r.d - 6, Math.max(6, tz));
+    return {pos:[best[0], 60, best[1]], tgt:[tx, 38, tz], fov:64};
+  }
+  function fly(to, ms) {
+    return new Promise(res => {
+      const p0 = camera.position.clone(), t0 = controls.target.clone(), f0 = camera.fov, P1 = new THREE.Vector3(...to.pos), T1 = new THREE.Vector3(...to.tgt), st = performance.now();
+      controls.enabled = false; controls.enableDamping = false;
+      flyT = now => { const k = Math.min(1, (now - st) / ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        camera.position.lerpVectors(p0, P1, e); controls.target.lerpVectors(t0, T1, e); camera.fov = f0 + (to.fov - f0) * e; camera.updateProjectionMatrix();
+        if (k >= 1) { flyT = null; controls.enabled = true; controls.enableDamping = true; res(); } };
+    });
+  }
+  const off = (pose, o) => ({pos:[pose.pos[0] + o[0], pose.pos[1], pose.pos[2] + o[1]], tgt:[pose.tgt[0] + o[0], pose.tgt[1], pose.tgt[2] + o[1]], fov:pose.fov});
+  async function flyHome(instant) {
+    if (!home) return; clip.constant = 74; atHome = true; const hp = homePose();
+    if (instant) { camera.position.set(...hp.pos); controls.target.set(...hp.tgt); camera.fov = hp.fov; camera.updateProjectionMatrix(); controls.update(); return; }
+    await fly(hp, 1300);
+  }
+  async function flyRoom(r, list, instant) {
+    const o = home && home.offs[r.id]; if (!o) return; atHome = false;
+    const eyeP = off(camPose(r, list), o);
+    if (instant) { clip.constant = 500; camera.position.set(...eyeP.pos); controls.target.set(...eyeP.tgt); camera.fov = eyeP.fov; camera.updateProjectionMatrix(); controls.update(); return; }
+    clip.constant = 74;
+    const above = {pos:[o[0] + r.w / 2, 230, o[1] + r.d / 2 + 170], tgt:[o[0] + r.w / 2, 0, o[1] + r.d / 2], fov:44};
+    await fly(above, 950); clip.constant = 500; await fly(eyeP, 1250);
+  }
+  function poseOf(r, list) { return camPose(r, list); }
+  const v3 = new THREE.Vector3();
+  function toScreen(x, y, z) { v3.set(x, y, z).project(camera); return {x:(v3.x + 1) / 2 * el.clientWidth, y:(1 - v3.y) / 2 * el.clientHeight, vis:v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05}; }
+  let downAt = null;
+  renderer.domElement.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener('pointerup', e => {
+    if (!homeMode || !home || !onPick || !downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return;
+    aim(e); if (!ray.ray.intersectPlane(floor, hp)) return;
+    const r = home.rooms.find(r => { const o = home.offs[r.id]; return o && hp.x >= o[0] && hp.x <= o[0] + r.w && hp.z >= o[1] && hp.z <= o[1] + r.d; });
+    if (r) onPick(r.id);
+  });
+  (function loop() { if (flyT) flyT(performance.now()); if (el.isConnected) { controls.update(); renderer.render(scene, camera); } requestAnimationFrame(loop); })();
+  return {el, show, select, eye, info, snap, showHome, flyHome, flyRoom, toScreen, poseOf, get flying() { return !!flyT; }};
+}
+const V = makeViewer();
+let HV = null;
+const homeViewer = () => { if (!HV) { HV = makeViewer(); HV.el.classList.add('home'); } return HV; };
 
 /* ---------- rendering ---------- */
 const content = document.getElementById('content'), stepsEl = document.getElementById('steps'), roombar = document.getElementById('roombar');
-const NAV = [['Floor plan', [0]], ['Rooms today', [1]], ['Design studio', [2, 4, 5]], ['Budget', [3]], ['Shop', [6]]];
-const ORDER = [0, 1, 2, 4, 5, 3, 6];
-const VNAME = {0:'Floor plan', 1:'Rooms today', 2:'Vision', 4:'Designs', 5:'Staging', 3:'Budget', 6:'Shop'};
+const NAV = [['Floor plan', [0]], ['Rooms today', [1]], ['Design studio', [2, 4, 5]], ['Budget', [3]], ['Shop', [6]], ['Showcase', [7]]];
+const ORDER = [0, 1, 2, 4, 5, 3, 6, 7];
+const VNAME = {0:'Floor plan', 1:'Rooms today', 2:'Vision', 4:'Designs', 5:'Staging', 3:'Budget', 6:'Shop', 7:'Showcase'};
 const inStudio = () => [2, 4, 5].includes(ui.step);
 function renderNav() {
   stepsEl.innerHTML = NAV.map(([n, v], i) => `<button data-act="nav" data-i="${i}" ${v.includes(ui.step) ? 'aria-current="step"' : ''}><b>${i + 1}</b>${n}</button>`).join('');
-  roombar.style.display = ui.step === 0 || ui.step === 6 ? 'none' : '';
+  roombar.style.display = ui.step === 0 || ui.step >= 6 ? 'none' : '';
   roombar.innerHTML = P.rooms.map(r => `<button class="chip" data-act="room" data-id="${esc(r.id)}" aria-pressed="${r.id === R().id}">${esc(r.name)}${r.approved ? ' ✓' : ''}</button>`).join('');
 }
 function studioBar(r) {
@@ -1073,9 +1204,11 @@ ${st ? `<h3>Style direction${st.name ? ': ' + esc(st.name) : ''}</h3><p>${esc(st
       : '<p class="mut">No approved designs yet. Approve a staging for each room in the Design studio.</p>'}
     </div>`;
   }
+  if (ui.step === 7) h = showcaseHtml();
   if (inStudio()) { ui.ds = ui.step; h = studioBar(r) + h; }
-  content.innerHTML = h + foot();
+  content.innerHTML = h + (ui.step === 7 ? '' : foot());
   mountViewer();
+  if (ui.step === 7) mountShowcase();
 }
 function cmpHtml(before, bl, after, al) {
   return `<div class="cmp" style="--cut:50%">${before && goodUrl(before) ? `<img src="${esc(before)}" alt="${esc(bl)}">` : ''}<div class="after"><img src="${esc(after)}" alt="${esc(al)}"></div><div class="bar"></div><span class="lb" style="left:8px">${esc(bl)}</span><span class="lb" style="right:8px">${esc(al)}</span><input type="range" min="0" max="100" value="50" class="cmpr" aria-label="Compare"></div>`;
@@ -1106,6 +1239,123 @@ function mountViewer() {
   if (ui.step === 5) { V.show(r, stageSrc(r).items, {editable:true, onEdit:() => save()}); if (!ui.eyed[r.id]) { ui.eyed[r.id] = 1; V.eye(); } }
 }
 const refreshViewer = () => { if (document.getElementById('vslot')) mountViewer(); };
+
+
+/* ---------- showcase: dollhouse floor plan, fly-in, staged photos ---------- */
+const HOME = {offs:{bed1:[0, 0], bed2:[160, 0], bath:[0, 144.5], living:[0, 244], kitchen:[202, 174]},
+  floors:[[131.5, 106.5, 165.5, 244], [24, 220.5, 131.5, 244], [165.5, 239.5, 197.5, 244], [131.5, 0, 155.5, 102], [202, 144.5, 297, 169.5], [170, 144.5, 197.5, 235]], ext:[297, 366]};
+function homeLayout() {
+  const known = P.rooms.filter(r => HOME.offs[r.id]), offs = {}, ext = known.length ? HOME.ext.slice() : [0, 0];
+  known.forEach(r => offs[r.id] = HOME.offs[r.id]);
+  let x = known.length ? ext[0] + 40 : 0, z = 0, rowD = 0;
+  P.rooms.filter(r => !HOME.offs[r.id]).forEach(r => { if (x > 0 && x + r.w > Math.max(ext[0], 420)) { x = 0; z = ext[1] + 40; } offs[r.id] = [x, z]; x += r.w + 30; rowD = Math.max(rowD, z + r.d); ext[0] = Math.max(ext[0], x - 30); ext[1] = Math.max(ext[1], rowD); });
+  return {offs, ext, floors:known.length >= 4 ? HOME.floors : []};
+}
+function scSrc(r) {
+  const a = r.approved;
+  if (a) { if (a.key === 'today') return {items:r.items, name:'Room today', key:'today'}; const o = r.options[+a.key]; if (o) return {items:o.items, name:o.title, key:a.key}; }
+  if (r.chosen != null && r.options[r.chosen]) return {items:r.options[r.chosen].items, name:r.options[r.chosen].title, key:String(r.chosen)};
+  return {items:r.items, name:'Room today', key:'today'};
+}
+const scItems = r => ui.sc.layer === 'today' ? r.items : scSrc(r).items;
+function scShot(r) { const rs = r.renders || []; return (r.approved && rs.find(x => x.id === r.approved.render)) || rs.find(x => x.source !== 'Room today') || rs.find(x => x.source === 'Room today') || null; }
+const scPhoto = r => (r.photos.find(m => goodUrl(m.url)) || {}).url;
+function miniPlan(lay, cur) {
+  const e = lay.ext, rooms = P.rooms.map(x => { const o = lay.offs[x.id]; return `<rect x="${o[0]}" y="${o[1]}" width="${x.w}" height="${x.d}" class="${cur && cur.id === x.id ? 'on' : ''}" data-act="sroom" data-id="${esc(x.id)}"><title>${esc(x.name)}</title></rect>`; }).join('');
+  const halls = lay.floors.map(f => `<rect x="${f[0]}" y="${f[1]}" width="${f[2] - f[0]}" height="${f[3] - f[1]}" class="hall"/>`).join('');
+  let cone = '';
+  if (cur && HV) { const o = lay.offs[cur.id], ps = HV.poseOf(cur, scItems(cur)), cx = ps.pos[0] + o[0], cz = ps.pos[2] + o[1], a = Math.atan2(ps.tgt[2] - ps.pos[2], ps.tgt[0] - ps.pos[0]), L = Math.min(cur.w, cur.d) * 0.7, s = 0.55;
+    cone = `<path class="cone" d="M${cx} ${cz}L${cx + L * Math.cos(a - s)} ${cz + L * Math.sin(a - s)}A${L} ${L} 0 0 1 ${cx + L * Math.cos(a + s)} ${cz + L * Math.sin(a + s)}Z"/><circle class="cam" cx="${cx}" cy="${cz}" r="5"/>`; }
+  return `<svg class="mini" viewBox="-8 -8 ${e[0] + 16} ${e[1] + 16}" aria-label="Floor plan">${halls}${rooms}${cone}</svg>`;
+}
+function showcaseHtml() {
+  const sc = ui.sc, r = sc.room && P.rooms.find(x => x.id === sc.room), lay = homeLayout(), n = P.rooms.length;
+  const sqft = Math.round((P.rooms.reduce((a, x) => a + x.w * x.d, 0) + lay.floors.reduce((a, f) => a + (f[2] - f[0]) * (f[3] - f[1]), 0)) / 144 / 10) * 10;
+  const beds = P.rooms.filter(x => /bed/i.test(x.name)).length, baths = P.rooms.filter(x => /bath/i.test(x.name)).length;
+  const todo = P.rooms.filter(x => !scShot(x)).length;
+  let shot = '', cap = '';
+  if (r) {
+    const s = scShot(r), photo = scPhoto(r), v = sc.view, src = scSrc(r), k = P.rooms.indexOf(r);
+    if (v !== '3d') {
+      if (s && v === 'compare' && photo) shot = cmpHtml(photo, 'Today', s.url, 'Staged');
+      else if (s && v !== 'today') shot = `<img class="kb" src="${esc(s.url)}" alt="${esc(r.name)}, staged">`;
+      else if (photo) shot = `<img class="kb" src="${esc(photo)}" alt="${esc(r.name)} today">`;
+    }
+    const unstaged = !s ? `<div class="unstaged"><small>Not staged yet</small><p>See ${esc(r.name.toLowerCase())} as a finished, styled listing photo.</p><button class="sbtn pri" data-act="scstage" data-id="${esc(r.id)}" ${ui.busy ? 'disabled' : ''}>${label('sc' + r.id, 'Stage this room', 'Staging, about 30 s')}</button></div>` : '';
+    shot = (shot ? `<div class="shot${v === 'compare' ? ' cmpv' : ''}">${shot}</div>` : '') + (v !== '3d' ? unstaged : '');
+    const views = [['staged', 'Staged', !!s], ['compare', 'Before and after', !!(s && photo)], ['today', 'Today', !!photo], ['3d', 'Walk in 3D', true]].filter(x => x[2]);
+    cap = `<button class="arrow l" data-act="scstep" data-k="-1" aria-label="Previous room">‹</button><button class="arrow r" data-act="scstep" data-k="1" aria-label="Next room">›</button>
+      <div class="st-cap"><small>${k + 1} of ${n}</small><h3>${esc(r.name)}</h3><span>${ftin(r.w)} × ${ftin(r.d)}${src.key !== 'today' ? ' · ' + esc(src.name) : ''}${s && s.source ? '' : ''}</span>
+      <div class="segs">${views.map(([key, lbl]) => `<button data-act="scview" data-k="${key}" aria-pressed="${(v === key || (key === 'staged' && v === 'staged'))}">${lbl}</button>`).join('')}</div></div>`;
+  }
+  const pins = `<div class="pins">${P.rooms.map((x, k) => `<button class="pin" data-act="sroom" data-id="${esc(x.id)}" data-pin="${esc(x.id)}"><b>${k + 1}</b>${esc(x.name)}${scShot(x) ? '<i title="Staged"></i>' : ''}</button>`).join('')}</div>`;
+  const top = `<div class="st-top"><div class="st-t"><small>OC Designs Showcase</small><h2>${esc(P.name)}</h2><span>${beds ? beds + ' bed · ' : ''}${baths ? baths + ' bath · ' : ''}about ${sqft.toLocaleString()} sq ft</span></div>
+    <div class="st-act">${r ? `<button class="sbtn" data-act="schome">Floor plan</button>` : `<div class="segs"><button data-act="sclayer" data-k="design" aria-pressed="${sc.layer === 'design'}">Designed</button><button data-act="sclayer" data-k="today" aria-pressed="${sc.layer === 'today'}">Today</button></div>`}
+      <button class="sbtn" data-act="sctour">${sc.tour ? 'Stop tour' : 'Play tour'}</button>
+      ${todo ? `<button class="sbtn pri" data-act="scall" ${ui.busy ? 'disabled' : ''}>${ui.busy === 'scall' ? esc(ui.scProg || 'Staging…') : `Stage ${todo === n ? 'every room' : 'remaining ' + todo}`}</button>` : ''}</div></div>`;
+  const hint = !r && !sc.pending ? `<div class="st-hint">Tap a room to step inside. Drag to orbit, pinch or scroll to zoom.</div>` : '';
+  const strip = `<div class="strip">${P.rooms.map((x, k) => { const s = scShot(x), img = (s && s.url) || scPhoto(x); return `<button data-act="sroom" data-id="${esc(x.id)}" aria-pressed="${r && r.id === x.id}">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : '<span class="ph"></span>'}<span class="nm"><b>${k + 1}</b>${esc(x.name)}</span><small>${s ? (s.source === 'Room today' ? 'Staged as is' : 'Staged design') : 'Not staged'}</small></button>`; }).join('')}</div>`;
+  return `<section class="show"><div class="stage${r ? ' inroom' : ''}${sc.pending ? ' flying' : ''}" id="stage"><div id="hslot"></div>${pins}${shot}${top}${cap}${hint}${miniPlan(lay, r)}</div>${strip}
+    <p class="mut show-note">Staging photos render from your design and room measurements with ${esc(ui.model.split('/')[1] || ui.model)} through Vercel AI Gateway. In the OC Designs web app, staging also reads your room photos so walls, windows and light match exactly.</p></section>`;
+}
+let scKey = '', pinLoop = false;
+function mountShowcase() {
+  const slot = document.getElementById('hslot'); if (!slot) return;
+  const Hv = homeViewer(); slot.append(Hv.el);
+  const lay = homeLayout();
+  const key = JSON.stringify([ui.sc.layer, lay.offs, P.rooms.map(r => [r.w, r.d, r.h, r.wall, r.floor, r.floorColor, r.openings, scItems(r).map(i => [i.x, i.z, i.rot, i.w, i.d, i.h, i.elev, i.color, i.cat, i.photo ? 1 : 0])])]);
+  if (key !== scKey) {
+    const first = !scKey; scKey = key;
+    Hv.showHome(P.rooms, lay.offs, {extent:lay.ext, floors:lay.floors, items:scItems, onPick:id => goRoom(id)});
+    if (first || !ui.sc.room) setTimeout(() => { if (ui.sc.room) { const r = P.rooms.find(x => x.id === ui.sc.room); if (r) Hv.flyRoom(r, scItems(r), true); } else Hv.flyHome(true); }, 60);
+  }
+  if (!pinLoop) { pinLoop = true; requestAnimationFrame(pinTick); }
+}
+function pinTick() {
+  if (ui.step !== 7 || !HV) { pinLoop = false; return; }
+  const lay = homeLayout();
+  document.querySelectorAll('[data-pin]').forEach(b => {
+    const r = P.rooms.find(x => x.id === b.dataset.pin), o = r && lay.offs[r.id]; if (!o) return;
+    const p = HV.toScreen(o[0] + r.w / 2, r.h + 8, o[1] + r.d / 2);
+    b.style.transform = `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px) translate(-50%, -100%)`; b.style.visibility = p.vis ? '' : 'hidden';
+  });
+  requestAnimationFrame(pinTick);
+}
+const sleep = ms => new Promise(f => setTimeout(f, ms));
+async function goRoom(id, fromTour) {
+  if (!fromTour) ui.sc.tour = false;
+  const r = P.rooms.find(x => x.id === id); if (!r || !HV || HV.flying) return;
+  if (ui.step !== 7) { ui.step = 7; render(); await sleep(80); }
+  ui.sc.room = null; ui.sc.pending = id; render();
+  await HV.flyRoom(r, scItems(r));
+  ui.sc.pending = null; ui.sc.room = id; ui.sc.view = scShot(r) ? 'staged' : scPhoto(r) ? 'today' : '3d'; render();
+}
+async function goHome() {
+  if (!HV || HV.flying) return;
+  ui.sc.tour = false; ui.sc.room = null; ui.sc.pending = 'home'; render();
+  await HV.flyHome(); ui.sc.pending = null; render();
+}
+async function tour() {
+  if (ui.sc.tour) { ui.sc.tour = false; render(); return; }
+  ui.sc.tour = true; const list = P.rooms.filter(x => homeLayout().offs[x.id]);
+  for (const r of list) {
+    if (!ui.sc.tour || ui.step !== 7) return;
+    await goRoom(r.id, true);
+    for (let t = 0; t < 65 && ui.sc.tour && ui.step === 7; t++) await sleep(100);
+  }
+  if (ui.sc.tour && ui.step === 7) { ui.sc.tour = false; ui.sc.room = null; ui.sc.pending = 'home'; render(); await HV.flyHome(); ui.sc.pending = null; render(); }
+}
+async function stageFor(r) {
+  const src = scSrc(r), prev = ui.src[r.id], q = ui.quality;
+  ui.src[r.id] = src.key; ui.quality = 'high';
+  let box = document.getElementById('offv');
+  if (!box) { box = document.createElement('div'); box.id = 'offv'; box.style.cssText = 'position:fixed;left:-12000px;top:0;width:1200px'; document.body.append(box); }
+  box.append(V.el); V.el.style.height = '800px'; V.show(r, src.items, {});
+  await sleep(150); V.eye(); await sleep(50);
+  try { await stage(r); }
+  finally { if (prev === undefined) delete ui.src[r.id]; else ui.src[r.id] = prev; ui.quality = q; V.el.style.height = ''; V.el.remove(); }
+  if (ui.sc.room === r.id) ui.sc.view = 'staged';
+}
 
 /* ---------- actions ---------- */
 function setPath(path, val) {
@@ -1154,6 +1404,14 @@ document.addEventListener('click', async e => {
     return;
   }
   if (a === 'step') { ui.step = +b.dataset.i; render(); scrollTo({top:0}); return; }
+  if (a === 'sroom') { goRoom(b.dataset.id); return; }
+  if (a === 'schome') { goHome(); return; }
+  if (a === 'scview') { ui.sc.view = b.dataset.k; ui.sc.tour = false; render(); return; }
+  if (a === 'sclayer') { ui.sc.layer = b.dataset.k; render(); return; }
+  if (a === 'scstep') { const k2 = P.rooms.findIndex(x => x.id === ui.sc.room), n2 = P.rooms[(k2 + k + P.rooms.length) % P.rooms.length]; if (n2) goRoom(n2.id); return; }
+  if (a === 'sctour') { tour(); return; }
+  if (a === 'scstage') { const t = P.rooms.find(x => x.id === b.dataset.id); if (t) await run('sc' + t.id, () => stageFor(t)); return; }
+  if (a === 'scall') { await run('scall', async () => { const list = P.rooms.filter(x => !scShot(x)); for (let j = 0; j < list.length; j++) { ui.scProg = `Staging ${j + 1} of ${list.length}…`; render(); await stageFor(list[j]); save(); } ui.scProg = ''; }); return; }
   if (a === 'nav') { const v = NAV[+b.dataset.i][1]; ui.step = v.length > 1 ? (ui.ds ?? v[0]) : v[0]; render(); scrollTo({top:0}); return; }
   if (a === 'room') { ui.room = b.dataset.id; V.select(null); render(); return; }
   if (a === 'addroom') { P.rooms.push(blankRoom('New room', 120, 120)); save(); render(); }
@@ -1444,7 +1702,7 @@ function stagingPrompt(r) {
     return `- ${i.name}${i.status === 'new' && i.retailer && i.retailer !== 'Local shop' ? ' from ' + i.retailer : ''} (${i.cat}), ${Math.round(i.w)} x ${Math.round(i.d)} x ${Math.round(i.h)} in, ${i.look ? i.look : colorName(i.color)}${i.elev ? `, sitting ${Math.round(i.elev)} in off the floor` : ''}, ${x.lr === 'center' ? 'center' : x.lr} ${near(x)}${wl ? `, against the ${wl} wall` : ''}`;
   });
   const mood = ui.mood === 'evening' ? 'Warm evening light from lamps, soft glow, windows showing dark blue dusk' : 'Bright natural daylight through the windows, soft realistic shadows';
-  const head = `Photorealistic real estate listing photograph of a professionally staged ${kind}. Shot with a full-frame camera and 16mm wide-angle lens at chest height (about 5 ft), standing ${spot ? 'near the ' + spot + ' corner' : 'inside the room'} looking ${dir}. ${mood}. Straight vertical lines, true-to-scale proportions, magazine-quality interior photography, high dynamic range. No people, no text, no watermark.`;
+  const head = `Photorealistic real estate listing photograph of a professionally staged ${kind}, the quality of a premium Zillow or Redfin listing with professional virtual staging. Shot with a full-frame camera and 16mm wide-angle lens at chest height (about 5 ft), standing ${spot ? 'near the ' + spot + ' corner' : 'inside the room'} looking ${dir}. ${mood}. Straight vertical lines, true-to-scale proportions, magazine-quality interior photography, high dynamic range. No people, no text, no watermark.`;
   const roomTxt = `The room is ${ftin(r.w)} wide by ${ftin(r.d)} deep with ${r.h === 96 ? 'an 8 ft' : 'a ' + ftin(r.h)} white ceiling. Walls are painted ${colorName(r.wall)} (${hex(r.wall)}) with white baseboards and trim. Floor: ${r.floor === 'tile' ? 'light porcelain tile' : r.floor === 'carpet' ? 'neutral wall-to-wall carpet' : colorName(r.floorColor || '#a98563') + ' wide-plank wood-look flooring'}. Visible: ${walls.join('; ') || 'the far walls'}.`;
   const style = src.key === 'today' ? `Show the room as it is today, with its current furniture only, neatly staged: bed made with crisp bedding, surfaces cleared, no clothes, bags or clutter, cords hidden.` : `Design: ${src.name}. ${st ? st.summary + ' Palette: ' + st.palette.map(colorName).join(', ') + '.' : ''}`;
   const rule = `Furniture in view, use exactly these pieces at these sizes and positions and nothing larger:\n${lines.join('\n') || '- none'}\nOnly add small decor accents (books, a vase, a throw blanket, a framed print). Keep every window, door and closet exactly as described.`;
