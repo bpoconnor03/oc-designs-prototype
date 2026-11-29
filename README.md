@@ -1,4 +1,4 @@
-# Home Design Studio (MVP)
+# OC Designs (MVP)
 
 Static front end (`index.html`) plus Vercel Functions in `api/`.
 

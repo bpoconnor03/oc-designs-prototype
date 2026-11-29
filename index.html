@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Home Design Studio</title>
+<title>OC Designs</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23151515'/%3E%3Cpath d='M17 54V30a15 15 0 0 1 30 0v24' fill='none' stroke='%23c2a885' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, capable design studio app, step by step
    IDEA: an architect's study model beside a materials board
@@ -115,11 +116,68 @@ td.n input{width:64px}
 .foot{display:flex;justify-content:space-between;gap:8px;margin-top:22px}
 .status{font-size:13px;color:var(--mut)}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.viewer{height:56vh}h2{font-size:21px}}
+.oc-theme{}
+/* OC Designs theme
+   VOICE: quiet luxury interior brand, calm and confident
+   IDEA: a design house's presentation board: stone paper, ink lines, one bronze accent
+   PICTURE: the live room model and a fine-line arch illustration on the welcome page
+   COLOUR and TYPE: stone, ink, smoked bronze; Bodoni Moda display, Jost text
+   LAYOUT: generous margins, hairline rules, sharp corners, ink primary actions */
+:root{--bg:light-dark(#efece6,#121211);--panel:light-dark(#fbfaf7,#1a1a19);--ink:light-dark(#151515,#ece8e1);--mut:light-dark(#716b63,#a39d94);--line:light-dark(#e1dcd3,#2d2c29);--acc:light-dark(#8a6f52,#c2a885);--chip:light-dark(#ffffff,#201f1d);--ok:light-dark(#4d6b52,#93b89a);--warn:light-dark(#9a4a35,#e09a83)}
+body{font:15px/1.6 Jost,"Helvetica Neue",Arial,sans-serif;letter-spacing:.005em}
+h1,h2,.serif{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-weight:500;letter-spacing:-.005em}
+h2{font-size:30px;line-height:1.1;margin-bottom:8px}
+h3{font-family:Jost,sans-serif;font-weight:500;font-size:15px}
+header{padding:14px max(3vw,16px);background:var(--panel)}
+.brand{display:flex;gap:12px;align-items:center;color:var(--ink)}
+.brand .logo{width:42px;height:42px;flex:none}
+.brand h1{font-size:23px;letter-spacing:.06em}
+.brand .sub{font-size:12px;letter-spacing:.04em}
+.status{font-size:12px}
+nav.steps{gap:2px;padding:0 max(3vw,16px);background:var(--panel)}
+nav.steps button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;min-height:50px;padding:0 16px 0 6px;font:500 14px Jost,sans-serif;color:var(--mut)}
+nav.steps b{background:none;width:auto;height:auto;font:500 15px "Bodoni Moda",serif;color:var(--mut)}
+nav.steps button[aria-current=step]{border-bottom-color:var(--ink);color:var(--ink)}
+nav.steps button[aria-current=step] b{background:none;color:var(--acc)}
+.wrap{max-width:1360px;padding:22px max(3vw,16px) 56px}
+.card{border-radius:4px;padding:20px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.btn,.tog,.chip{border-radius:3px;font:500 14px Jost,sans-serif;letter-spacing:.02em;min-height:42px;transition:background .15s,border-color .15s,color .15s}
+.btn:hover,.chip:hover,.tog:hover{border-color:var(--ink)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+.btn.pri:hover{background:var(--acc);border-color:var(--acc)}
+.chip[aria-pressed=true],.tog[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--panel);box-shadow:none}
+input,select,textarea{border-radius:3px;font-family:Jost,sans-serif}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc)}
+.viewer{border-radius:4px;background:light-dark(#e7e3db,#1d1c1a)}
+.vtag{border-radius:3px}
+.substeps button{border-radius:4px;font:500 14px Jost,sans-serif}
+.substeps button b{background:none;border:1px solid var(--line);font:500 14px "Bodoni Moda",serif}
+.substeps button[aria-current=step]{border-color:var(--ink);box-shadow:none}
+.substeps button[aria-current=step] b{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+.meter{height:6px;border-radius:0;border:0;background:var(--line)}
+.meter i{background:var(--acc)}
+.note{border-left:2px solid var(--acc);background:transparent;border-radius:0;color:var(--mut)}
+.drop{border:1px dashed var(--line);border-radius:4px;background:var(--panel)}
+.sc,.thumbs figure,.gal button,.cmp{border-radius:4px}
+.sw{border-radius:2px}
+.tag{border-radius:2px;font-size:12px;letter-spacing:.02em}
+.rec{border-radius:2px}
+.mic[data-on=true]{background:var(--warn);border-color:var(--warn)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:clamp(24px,4vw,56px);margin-bottom:22px}
+.hero h2{font-size:clamp(34px,4.6vw,54px);line-height:1.04;margin:0 0 14px;text-wrap:balance}
+.hero p{font-size:17px;color:var(--mut);max-width:56ch}
+.hero ol{list-style:none;padding:0;margin:22px 0;display:grid;gap:12px}
+.hero li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
+.hero li span{font:500 20px "Bodoni Moda",serif;color:var(--acc)}
+.hero li b{font-weight:500}
+.hero li small{display:block;color:var(--mut);font-size:14px}
+.hero svg.art{width:100%;height:auto;color:var(--ink)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero svg.art{order:-1;max-height:280px}}
 </style>
 </head>
 <body>
 <header>
-  <div><h1>Home Design Studio</h1><div class="sub">Prototype v2 · floor plan to staged, shoppable room designs</div></div>
+  <div class="brand"><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="OC Designs"><path d="M15 57V29a17 17 0 0 1 34 0v28" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="32" y="51" text-anchor="middle" font-family="'Bodoni Moda',Didot,'Times New Roman',serif" font-size="19" font-weight="500" fill="currentColor">OC</text><path d="M8 57.5h48" stroke="currentColor" stroke-width="1.4"/></svg><div><h1>OC Designs</h1><div class="sub">Interior design, made yours</div></div></div>
   <div class="row"><span class="status" id="save">Loading…</span><span class="status" id="ai"></span></div>
 </header>
 <nav class="steps" id="steps" aria-label="Steps"></nav>
@@ -800,7 +858,7 @@ const V = (() => {
     sel = i; if (helper) { scene.remove(helper); helper = null; }
     bar.textContent = '';
     if (!i) return;
-    const g = groups.find(x => x.userData.item === i); if (g) { helper = new THREE.BoxHelper(g, 0x2f5cff); scene.add(helper); }
+    const g = groups.find(x => x.userData.item === i); if (g) { helper = new THREE.BoxHelper(g, 0x8a6f52); scene.add(helper); }
     const t = document.createElement('span'); t.className = 'vtag';
     t.textContent = `${i.name} · ${Math.round(i.w)} × ${Math.round(i.d)} × ${Math.round(i.h)} in`;
     bar.append(t);
@@ -868,7 +926,13 @@ function render() {
   const r = R(), I = ri();
   let h = '';
   if (ui.step === 0) {
-    h = `<div class="grid"><div>${P.plan && goodUrl(P.plan) ? `<div class="card plan"><img src="${esc(P.plan)}" alt="Floor plan"></div>` : `<label class="drop">Upload your floor plan<br>(photo, sketch or listing image)<input type="file" accept="image/*" data-act="plan" style="max-width:260px;margin-top:10px"></label>`}</div>
+    h = `<section class="hero"><div><h2>Your home, designed around how you live.</h2>
+      <p>Share your floor plan and a few photos. Tell us how you use each room. OC Designs builds it in 3D, stages it like a listing photo, and shops every piece from stores you trust, inside your budget.</p>
+      <ol><li><span>1</span><div><b>Your rooms, measured</b><small>Floor plan and photos become a true-to-size 3D model.</small></div></li>
+        <li><span>2</span><div><b>Designs you can see</b><small>Describe your vision, explore styles, and approve photoreal staging.</small></div></li>
+        <li><span>3</span><div><b>Shop it, piece by piece</b><small>Real products at your price tier, local shops first, no marketplaces.</small></div></li></ol>
+      <button class="btn pri" data-act="step" data-i="1">Start with your rooms</button></div>
+      <svg class="art" viewBox="0 0 420 330" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="0.5" y="0.5" width="419" height="329" fill="var(--bg)" stroke="none"/><path d="M30 290h360" stroke-width="1.2"/><path d="M160 290V112a50 50 0 0 1 100 0v178" stroke-width="1.2"/><path d="M172 290V114a38 38 0 0 1 76 0v176" stroke-width=".6" opacity=".5"/><path d="M210 76v214M172 190h76" stroke-width=".6" opacity=".5"/><path d="M60 290v-34h120v34M52 256h136a8 8 0 0 0 0-16H52a8 8 0 0 0 0 16z" stroke-width="1.2"/><path d="M58 240v-34a8 8 0 0 1 8-8h108a8 8 0 0 1 8 8v34" stroke-width="1.2"/><path d="M90 240v-30M150 240v-30" stroke-width=".6" opacity=".6"/><path d="M314 290v-150M314 140c0-40 30-58 48-58" stroke-width="1.2"/><path d="M346 70h32l8 22h-48z" fill="var(--acc)" stroke="var(--acc)" stroke-width="1"/><path d="M300 290h28" stroke-width="1.2"/><path d="M262 290v-36h40v36M256 254h52" stroke-width="1.2"/><path d="M276 254c-4-26 6-40 6-40M286 254c2-20 16-30 16-30M281 254c-10-14-22-16-22-16" stroke="var(--acc)" stroke-width="1"/><path d="M90 168h52v-62H90z" stroke-width="1"/><path d="M96 158l14-20 10 12 8-8 10 16" stroke="var(--acc)" stroke-width="1"/><path d="M70 300h280" stroke-width=".6" opacity=".4"/></svg></section>` + `<div class="grid"><div>${P.plan && goodUrl(P.plan) ? `<div class="card plan"><img src="${esc(P.plan)}" alt="Floor plan"></div>` : `<label class="drop">Upload your floor plan<br>(photo, sketch or listing image)<input type="file" accept="image/*" data-act="plan" style="max-width:260px;margin-top:10px"></label>`}</div>
     <div class="card"><h2>Floor plan</h2><p class="mut">Upload a plan and Claude reads each room's size. Check the numbers, then add doors and windows per room in the next step.</p>
       <div class="row"><label style="flex:1">Replace plan image<input type="file" accept="image/*" data-act="plan"></label></div>
       <div class="row" style="margin-top:10px"><button class="btn pri" data-act="readplan" ${busy('plan')} ${P.plan ? '' : 'disabled'}>${label('plan', 'Read rooms from plan', 'Reading plan…')}</button></div>
@@ -1523,14 +1587,14 @@ async function useMatch(r, itemId, n) {
 }
 
 /* ---------- capabilities ---------- */
-function setAI() { aiEl.textContent = AI ? '· Claude connected' : '· Sample mode (Claude not connected)'; }
+function setAI() { aiEl.textContent = AI ? '' : 'Preview mode'; }
 setAI();
 render();
 if (IS_WEB) {
   AI = webAI(); AI_IMG = true;
   const d = webDict(); if (d) wireDict(d);
-  document.querySelector('header .sub').textContent = 'MVP web app · Claude, Nano Banana and Google reverse image search';
-  setAI(); aiEl.textContent = '· Claude + Nano Banana connected';
+  
+  setAI(); 
   const strip = () => P.rooms.forEach(r => { r.photos = r.photos.filter(m => !/^photos\//.test(m.url)); });
   strip();
   IDB.get('project').then(t => { if (t) { try { const s2 = JSON.parse(t); if (s2 && s2.rooms) { P = migrate(s2); strip(); if (!P.rooms.some(r => r.id === ui.room)) ui.room = P.rooms[0].id; } } catch(e) {} } saveEl.textContent = 'Saved in this browser'; render(); }).catch(() => {});
