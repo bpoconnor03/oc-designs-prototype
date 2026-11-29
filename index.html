@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Design Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, capable design studio app, step by step
+   IDEA: an architect's study model beside a materials board
+   PICTURE: the live 3D room (or the board for each step) leads every screen
+   COLOUR and TYPE: warm table grey, graphite ink, cobalt accent; Manrope
+   LAYOUT: header, step rail, room chips, picture left and controls right; stacks under 900px */
+:root{color-scheme:light dark;--bg:light-dark(#ecebe6,#141518);--panel:light-dark(#fbfaf7,#1c1e22);--ink:light-dark(#1b1c1f,#ecebe7);--mut:light-dark(#66676c,#9c9da3);--line:light-dark(#dcd9d2,#2d3036);--acc:#2f5cff;--chip:light-dark(#fff,#24272c);--ok:light-dark(#1f7a4d,#5fc99a);--warn:light-dark(#b2461f,#f08a5d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px max(2vw,14px);background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font-size:18px;margin:0;line-height:1.1}
+.sub,.mut{color:var(--mut);font-size:13px}
+nav.steps{display:flex;gap:6px;overflow-x:auto;padding:10px max(2vw,14px);background:var(--panel);border-bottom:1px solid var(--line)}
+nav.steps button{flex:none;display:flex;gap:8px;align-items:center;font:600 14px Manrope,sans-serif;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:0 14px 0 6px;min-height:40px;cursor:pointer}
+nav.steps b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg);font-size:13px}
+nav.steps button[aria-current=step]{border-color:var(--acc);color:var(--acc)}
+nav.steps button[aria-current=step] b{background:var(--acc);color:#fff}
+.wrap{max-width:1320px;margin:0 auto;padding:16px max(2vw,14px) 40px}
+.rooms{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px}
+.rooms button{flex:none}
+h2{font-size:24px;line-height:1.1;margin:0 0 6px}
+h3{font-size:15px;margin:18px 0 8px}
+p{margin:0 0 12px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.viewer{position:relative;height:min(62vh,560px);min-height:340px;border-radius:14px;overflow:hidden;background:light-dark(#e2e0da,#191a1e);border:1px solid var(--line);touch-action:none}
+.viewer canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.vbar{position:absolute;left:10px;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
+.vbar>*{pointer-events:auto}
+.vtag{background:color-mix(in srgb,var(--panel) 90%,transparent);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px}
+.vfoot{position:absolute;left:10px;bottom:10px;display:flex;gap:6px}
+.btn,.tog,.chip{font:600 14px Manrope,sans-serif;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:10px;padding:0 14px;min-height:40px;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.55;cursor:progress}
+.chip[aria-pressed=true],.tog[aria-pressed=true]{border-color:var(--acc);color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sp{justify-content:space-between}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select,textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:100%}
+input[type=color]{width:44px;height:40px;padding:2px}
+input[type=checkbox]{width:20px;height:20px}
+textarea{min-height:110px;resize:vertical}
+label{font-size:13px;color:var(--mut);display:grid;gap:3px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:4px}
+td{padding:4px;border-top:1px solid var(--line);vertical-align:middle}
+td input,td select{padding:4px 6px}
+td.n input{width:64px}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.thumbs figure{margin:0;position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.thumbs img,.thumbs video{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{position:absolute;top:4px;right:4px;min-height:30px;padding:0 8px;font-size:12px}
+.drop{display:grid;place-items:center;text-align:center;min-height:260px;border:2px dashed var(--line);border-radius:14px;padding:20px;color:var(--mut);background:var(--panel)}
+.plan img{width:100%;border-radius:12px;display:block}
+.sw{display:inline-block;width:34px;height:34px;border-radius:8px;border:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--chip)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.meter{height:10px;border-radius:6px;background:var(--bg);overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--ok)}
+.meter.over i{background:var(--warn)}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.item{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.item .sw{width:22px;height:22px;border-radius:6px}
+.item a{color:var(--acc);font-size:13px}
+.alts{grid-column:2/-1;display:grid;gap:6px;padding:8px;border:1px dashed var(--line);border-radius:10px}
+.note{font-size:13px;border-left:3px solid var(--acc);padding:6px 10px;background:var(--panel);border-radius:0 8px 8px 0;margin:10px 0}
+.rec{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px;border:1px solid currentColor}
+.rec.keep{color:var(--ok)}.rec.remove{color:var(--warn)}.rec.replace{color:var(--acc)}
+.krow{padding:8px 0;border-top:1px solid var(--line)}
+.krow label{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:14px}
+.cmp{position:relative;border-radius:14px;overflow:hidden;background:var(--bg);border:1px solid var(--line);aspect-ratio:3/2}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cmp .after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
+.cmp .lb{position:absolute;bottom:8px;font-size:12px;background:rgba(0,0,0,.55);color:#fff;border-radius:6px;padding:2px 8px}
+.cmp input{position:absolute;left:0;right:0;bottom:0;width:100%;opacity:0;height:100%;cursor:ew-resize;margin:0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:10px}
+.gal button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;aspect-ratio:3/2;background:var(--bg);cursor:pointer}
+.gal button[aria-pressed=true]{border-color:var(--acc)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.sc{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--chip);display:flex;flex-direction:column}
+.sc[data-on=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.mb{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:56px 56px;gap:3px;padding:3px}
+.mb span{border-radius:6px}.mb span:first-child{grid-row:span 2}
+.sc>img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.sc .bd{padding:10px 12px;display:grid;gap:6px;flex:1}
+.sc .bd .row{margin-top:auto}
+.sc b{font-size:15px}.sc p{margin:0;font-size:13px;color:var(--mut)}
+.why{font-size:13px;color:var(--acc)}
+.substeps{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.substeps i{color:var(--mut);font-style:normal}
+.substeps button{display:flex;gap:10px;align-items:center;text-align:left;font:600 14px Manrope,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:8px 14px 8px 8px;min-height:52px;cursor:pointer}
+.substeps button b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--bg)}
+.substeps button small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.substeps button[aria-current=step]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.substeps button[aria-current=step] b{background:var(--acc);color:#fff}
+.mic{display:inline-flex;align-items:center;gap:8px}
+.mic[data-on=true]{background:var(--warn);border-color:var(--warn);color:#fff}
+.mic svg{width:18px;height:18px}
+.approved{border:1px solid var(--ok);color:var(--ok);border-radius:10px;padding:8px 12px;font-weight:600;font-size:14px;margin-top:12px}
+.item .pth{width:44px;height:44px;border-radius:8px;object-fit:cover;border:1px solid var(--line);align-self:start}
+.item:has(.pth){grid-template-columns:44px minmax(0,1fr) auto}
+.foot{display:flex;justify-content:space-between;gap:8px;margin-top:22px}
+.status{font-size:13px;color:var(--mut)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.viewer{height:56vh}h2{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Home Design Studio</h1><div class="sub">Prototype v2 · floor plan to staged, shoppable room designs</div></div>
+  <div class="row"><span class="status" id="save">Loading…</span><span class="status" id="ai"></span></div>
+</header>
+<nav class="steps" id="steps" aria-label="Steps"></nav>
+<div class="wrap">
+  <div class="rooms" id="roombar"></div>
+  <div id="content"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/lights/RectAreaLightUniformsLib.js"></script>
+<script>
+{
+/* ---------- constants ---------- */
+const STEPS = ['Floor plan', 'Rooms today', 'Vision', 'Budget', 'Design options', 'Staging', 'Shop'];
+const CATS = ['bed','sofa','accent chair','dining chair','stool','office chair','desk','coffee table','dining table','side table','console table','dresser','nightstand','media console','sideboard','cabinet','bookcase','shelf','rug','runner','bath mat','floor lamp','table lamp','pendant','plant','art','mirror','curtains','bedding','pillows','appliance','counter','vanity','toilet','shower','other'];
+const GROUPS = [['furniture','Furniture'],['lighting','Lighting'],['decor','Decor and art'],['textiles','Rugs and textiles']];
+const catGroup = c => ['floor lamp','table lamp','pendant'].includes(c) ? 'lighting' : ['art','mirror','plant'].includes(c) ? 'decor' : ['rug','runner','bath mat','curtains','bedding','pillows'].includes(c) ? 'textiles' : 'furniture';
+const DOMAINS = {'IKEA':'ikea.com','Target':'target.com','Article':'article.com','H&M Home':'hm.com','Crate & Barrel':'crateandbarrel.com','CB2':'cb2.com','West Elm':'westelm.com','Pottery Barn':'potterybarn.com','RH':'rh.com','Design Within Reach':'dwr.com','Lulu and Georgia':'luluandgeorgia.com','Schoolhouse':'schoolhouse.com','Anthropologie':'anthropologie.com','Room & Board':'roomandboard.com'};
+const H = 96;
+const uid = () => Math.random().toString(36).slice(2, 9);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const hex = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#b8b2a8';
+const num = (v, d) => { const n = Number(v); return isFinite(n) && n > 0 ? n : d; };
+const money = n => '$' + Math.round(n || 0).toLocaleString('en-US');
+
+/* ---------- sample project: Brian's apartment ---------- */
+function it(o) { return Object.assign({id:uid(), status:'existing', rot:0, elev:0, keep:true}, o); }
+function sampleProject() {
+  const FLOOR = '#8d8a85', WALL = '#ebe9e3';
+  const room = (o) => Object.assign({h:96, wall:WALL, floor:'wood', floorColor:FLOOR, photos:[], items:[], vision:{text:'', inspo:[], style:null}, budget:{min:800, max:2500, tiers:{furniture:'t2',lighting:'t2',decor:'t2',textiles:'t2'}}, options:[], chosen:null, renders:[]}, o);
+  const ph = (...n) => n.map(k => ({url:'photos/' + k + '.jpg'}));
+  const fx = o => it(Object.assign({status:'fixed'}, o));
+  return {
+    v:3, name:'My apartment', zip:'', plan:null,
+    tiers:[
+      {id:'t1', name:'Essential', note:'Budget basics', brands:['IKEA','Target']},
+      {id:'t2', name:'Elevated', note:'Better materials, same price feel', brands:['IKEA Stockholm collection','Target Studio McGee line','H&M Home','Article']},
+      {id:'t3', name:'Premium', note:'Long-lasting, designed pieces', brands:['Crate & Barrel','CB2','West Elm','Pottery Barn']},
+      {id:'t4', name:'Designer', note:'Statement and heirloom pieces', brands:['RH','Design Within Reach','Room & Board']}
+    ],
+    prefs:{localFirst:true, exclude:['Amazon','Wayfair','Overstock','Temu']},
+    rooms:[
+      room({id:'bed1', name:'Bedroom 1', w:127, d:140, photos:ph('bed1-1'),
+        openings:[{wall:'N',at:30,w:70,type:'window',sill:44,head:82},{wall:'E',at:25,w:72,type:'closet'},{wall:'E',at:109,w:30,type:'door'}],
+        items:[
+          it({name:'Queen bed', cat:'bed', w:62, d:84, h:30, color:'#ebe8e2', x:42, z:75, rot:90}),
+          it({name:'Round nightstand', cat:'side table', round:true, w:20, d:20, h:24, color:'#b88a5a', x:12, z:31}),
+          it({name:'Nightstand lamp', cat:'table lamp', w:16, d:16, h:24, elev:24, color:'#f3e9cf', x:12, z:31}),
+          it({name:'Chest of drawers', cat:'dresser', w:38, d:18, h:48, color:'#9b6c40', x:21, z:11}),
+          it({name:'Ceramic table lamp', cat:'table lamp', w:18, d:18, h:27, elev:48, color:'#e9e2d3', x:13, z:11}),
+          it({name:'Portable AC', cat:'appliance', w:14, d:13, h:28, color:'#f1f1ef', x:48, z:10}),
+          it({name:'Standing desk', cat:'desk', w:55, d:28, h:29, color:'#c9a57a', x:84, z:16}),
+          it({name:'Office chair', cat:'office chair', w:26, d:26, h:49, color:'#2a2b2e', x:84, z:44, rot:180}),
+          it({name:'Ladder shelf', cat:'shelf', w:14, d:14, h:60, color:'#c8a473', x:119, z:9}),
+          it({name:'Area rug', cat:'rug', w:52, d:84, h:0.5, color:'#adb3b8', x:100, z:62}),
+          it({name:'Side table', cat:'side table', round:true, w:16, d:16, h:22, color:'#e4e1dc', x:10, z:118}),
+          it({name:'Plant', cat:'plant', w:14, d:14, h:20, elev:22, color:'#5f8a4e', x:10, z:118}),
+          it({name:'Wall art canvas', cat:'art', w:40, d:1.5, h:50, elev:36, color:'#7d8da2', x:95, z:139})
+        ],
+        vision:{text:'Example, edit me: a calm bedroom that also works as my office. Keep the bed and desk. Hide the AC and cables, add better bedside lighting and a proper headboard.', inspo:[], style:null}}),
+      room({id:'bed2', name:'Bedroom 2', w:137, d:140, photos:ph('bed2-1', 'bed2-2'),
+        openings:[{wall:'E',at:35,w:70,type:'window',sill:36,head:82},{wall:'W',at:106,w:30,type:'door'},{wall:'S',at:42,w:72,type:'closet'}],
+        items:[
+          it({name:'Queen platform bed, walnut', cat:'bed', w:64, d:86, h:14, color:'#c98b7b', frame:'#5e3f2a', x:68, z:45}),
+          it({name:'Walnut nightstand (left)', cat:'nightstand', w:20, d:16, h:24, color:'#5e3f2a', x:23, z:10}),
+          it({name:'Walnut nightstand (right)', cat:'nightstand', w:20, d:16, h:24, color:'#5e3f2a', x:113, z:10}),
+          it({name:'Wavy table lamp', cat:'table lamp', w:14, d:14, h:22, elev:24, color:'#f3f1ec', x:23, z:10}),
+          it({name:'Rattan table lamp', cat:'table lamp', w:15, d:15, h:22, elev:24, color:'#f3f1ec', x:113, z:10}),
+          it({name:'Woven bench', cat:'other', w:48, d:16, h:18, color:'#b8946a', x:68, z:97}),
+          it({name:'Vintage area rug', cat:'rug', w:96, d:72, h:0.5, color:'#8e6f78', x:68, z:80}),
+          it({name:'Leaning floor mirror', cat:'mirror', w:24, d:2, h:65, elev:1, color:'#1d1e21', x:1.5, z:40, rot:90}),
+          it({name:'Wicker laundry basket', cat:'other', w:18, d:18, h:24, color:'#b8946a', x:11, z:72}),
+          it({name:'Small desk', cat:'desk', w:40, d:20, h:30, color:'#d8c3a0', x:126, z:120, rot:270}),
+          it({name:'Boucle desk chair', cat:'accent chair', w:22, d:22, h:30, color:'#efe9dd', x:107, z:120, rot:90}),
+          it({name:'Portable AC', cat:'appliance', w:15, d:13, h:30, color:'#f1f1ef', x:129, z:95})
+        ],
+        vision:{text:'Example, edit me: a cozy guest room and second office. Keep the walnut bed and nightstands. Fix the bare walls, give the desk corner a real setup and add storage for coats.', inspo:[], style:null}}),
+      room({id:'living', name:'Living room', w:197.5, d:122, photos:ph('living-1', 'living-2'),
+        openings:[{wall:'S',at:40,w:70,type:'window',sill:30,head:84},{wall:'S',at:150,w:36,type:'front'},{wall:'E',at:40,w:32,type:'door'},{wall:'N',at:131.5,w:34,type:'open'}],
+        items:[
+          it({name:'Sectional sofa (main)', cat:'sofa', w:86, d:38, h:32, color:'#d9d6cf', x:19, z:54, rot:90}),
+          it({name:'Sectional chaise', cat:'sofa', w:72, d:38, h:32, color:'#d9d6cf', x:36, z:103, rot:180}),
+          it({name:'Round white coffee table', cat:'coffee table', round:true, w:38, d:38, h:16, color:'#f4f4f2', x:72, z:62}),
+          it({name:'Vintage rug', cat:'rug', w:114, d:90, h:0.5, color:'#b88a86', x:100, z:62}),
+          it({name:'Walnut slatted media console', cat:'media console', w:60, d:16, h:22, color:'#5e3f2a', x:100, z:9}),
+          it({name:'Rattan floor lamp', cat:'floor lamp', w:14, d:14, h:62, color:'#c9a57a', x:32, z:9}),
+          it({name:'Surfboard (leaning)', cat:'other', w:22, d:4, h:90, color:'#efe6d2', x:46, z:3}),
+          it({name:'Christmas tree', cat:'plant', w:36, d:36, h:80, color:'#2f5a3a', x:64, z:20}),
+          it({name:'Potted plant', cat:'plant', w:18, d:18, h:28, color:'#5f8a4e', x:78, z:10}),
+          it({name:'Round black wall mirror', cat:'mirror', w:30, d:1.5, h:30, elev:48, color:'#1d1e21', x:1, z:54, rot:90}),
+          it({name:'Wood side table', cat:'side table', w:20, d:18, h:24, color:'#9b6c40', x:84, z:110}),
+          it({name:'Monstera plant', cat:'plant', w:28, d:28, h:48, color:'#3f6f3a', x:108, z:108}),
+          it({name:'Walnut fluted dresser (TV stand)', cat:'dresser', w:32, d:18, h:42, color:'#5e3f2a', x:188.5, z:20, rot:270}),
+          it({name:'TV', cat:'other', w:40, d:3, h:24, elev:42, color:'#151618', x:186, z:20, rot:270}),
+          it({name:'Woven blanket baskets', cat:'other', w:30, d:16, h:16, color:'#c9a57a', x:170, z:30}),
+          it({name:'Leaning floor mirror', cat:'mirror', w:22, d:2, h:64, elev:1, color:'#1d1e21', x:196, z:2, rot:270})
+        ],
+        vision:{text:'Example, edit me: keep the sectional and the vintage rug. Make it feel finished and less cluttered: a proper TV wall, hidden storage by the front door, warm layered lighting and larger art over the sofa.', inspo:[], style:null},
+        budget:{min:1500, max:5000, tiers:{furniture:'t3',lighting:'t2',decor:'t2',textiles:'t2'}}}),
+      room({id:'kitchen', name:'Kitchen and dining', w:95, d:192, photos:ph('kitchen-1', 'kitchen-2'),
+        openings:[{wall:'S',at:34,w:46,type:'window',sill:36,head:80},{wall:'E',at:40,w:30,type:'window',sill:44,head:80},{wall:'W',at:110,w:32,type:'door'}],
+        items:[
+          fx({name:'Refrigerator', cat:'appliance', w:30, d:30, h:66, color:'#f2f2ef', x:15, z:18, rot:90}),
+          fx({name:'Gas range', cat:'appliance', w:30, d:25, h:36, color:'#f2f2ef', x:12.5, z:48, rot:90}),
+          fx({name:'Counter (west)', cat:'counter', w:40, d:25, h:36.5, color:'#d6d0c6', x:12.5, z:83, rot:90}),
+          fx({name:'Upper cabinets (west)', cat:'cabinet', w:66, d:13, h:30, elev:54, color:'#f6f4f0', x:6.5, z:70, rot:90}),
+          fx({name:'Pantry cabinet', cat:'cabinet', w:24, d:24, h:84, color:'#f6f4f0', x:83, z:12, rot:270}),
+          fx({name:'Counter with sink and dishwasher (east)', cat:'counter', w:79, d:25, h:36.5, color:'#d6d0c6', x:82.5, z:63.5, rot:270}),
+          fx({name:'Upper cabinets (east)', cat:'cabinet', w:33, d:13, h:30, elev:54, color:'#f6f4f0', x:88.5, z:86.5, rot:270}),
+          it({name:'Oak sideboard (coffee bar)', cat:'sideboard', w:38, d:16, h:34, color:'#b48a62', x:87, z:126, rot:270}),
+          it({name:'Abstract framed art', cat:'art', w:28, d:1.5, h:38, elev:48, color:'#9caf88', x:94, z:126, rot:270}),
+          it({name:'Round white dining table', cat:'dining table', round:true, w:36, d:36, h:29, color:'#f4f4f2', x:47, z:165}),
+          it({name:'Wishbone chair (west)', cat:'dining chair', w:21, d:20, h:30, color:'#d8c3a0', x:20, z:165, rot:90}),
+          it({name:'Wishbone chair (east)', cat:'dining chair', w:21, d:20, h:30, color:'#d8c3a0', x:74, z:165, rot:270})
+        ],
+        vision:{text:'Example, edit me: brighten the galley and make the dining nook feel like a real breakfast spot. Keep the table, wishbone chairs and coffee bar. Add a runner, better lighting over the table and some warmth.', inspo:[], style:null},
+        budget:{min:200, max:900, tiers:{furniture:'t2',lighting:'t2',decor:'t2',textiles:'t2'}}}),
+      room({id:'bath', name:'Bathroom', w:127, d:72, photos:ph('bath-1', 'bath-2'),
+        openings:[{wall:'E',at:5.5,w:30,type:'door'}],
+        items:[
+          fx({name:'Tub with shower curtain', cat:'shower', w:32, d:71.5, h:78, color:'#efe9dd', x:16, z:35.75}),
+          fx({name:'Toilet', cat:'toilet', w:18, d:28, h:30, color:'#f6f4f0', x:49, z:58, rot:180}),
+          fx({name:'Vanity with granite top', cat:'vanity', w:48, d:21, h:32, color:'#f6f4f0', x:96, z:61.5, rot:180}),
+          fx({name:'Medicine cabinet', cat:'mirror', w:22, d:5, h:26, elev:46, color:'#dfe3e6', x:96, z:70, rot:180}),
+          it({name:'Gold arched etagere', cat:'shelf', w:24, d:9, h:62, color:'#c9a23a', x:49, z:67, rot:180}),
+          it({name:'Bath mat', cat:'bath mat', w:21, d:34, h:0.4, color:'#3a2a22', x:62, z:30, rot:90})
+        ],
+        vision:{text:'Example, edit me: a cleaner spa feel on a small budget. Less visible clutter, closed storage, softer lighting, better towels and a fresh shower curtain.', inspo:[], style:null},
+        budget:{min:150, max:600, tiers:{furniture:'t2',lighting:'t2',decor:'t2',textiles:'t2'}}})
+    ]
+  };
+}
+function curatedLiving(r) {
+  const drop = /christmas|slatted media console|rattan floor lamp|round black wall mirror/i;
+  const kept = r.items.filter(i => !drop.test(i.name)).map(i => Object.assign({}, i, {id:uid(), status:i.status === 'fixed' ? 'fixed' : 'existing'}));
+  const tv = kept.find(i => i.name === 'TV'); if (tv) Object.assign(tv, {x:95, z:2, rot:0, elev:34});
+  const nw = o => Object.assign({id:uid(), status:'new', keep:true, rot:0, elev:0, group:catGroup(o.cat)}, o);
+  return {id:'curated-living', title:'Shop-ready: warm and finished', source:'curated',
+    summary:'Real products from your tiers, prices checked Nov 29, 2026. Keeps the sectional and vintage rug; adds a walnut TV console, shoe storage by the door, wider art over the sofa, an arc floor lamp and linen curtains.',
+    items:kept.concat([
+      nw({name:'Tate 64.5" Walnut Storage Media Console', cat:'media console', w:64.5, d:18, h:24, color:'#6b4a33', x:95, z:10, retailer:'Crate & Barrel', price:1599, url:'https://www.crateandbarrel.com/tate-64.5-walnut-storage-media-console/s119996', look:'Low walnut storage media console with closed cabinets and a clean mid-century profile. Depth and height approximate.'}),
+      nw({name:'Mid-Century Shoe Rack, Acorn', cat:'shelf', w:30, d:12, h:20, color:'#b48a62', x:130, z:115, rot:180, retailer:'West Elm', price:229, url:'https://www.westelm.com/products/mid-century-shoe-rack-d4028/', look:'Low acorn-finish wood shoe rack. Size approximate.'}),
+      nw({name:'47"x24" Chinosire Landscape Framed Wall Art, Threshold designed with Studio McGee', cat:'art', w:47, d:1.5, h:24, elev:46, color:'#9caf88', x:1, z:54, rot:90, retailer:'Target', price:100, url:'https://www.target.com/p/47-34-x-24-34-chinosire-landscape-framed-wall-art-threshold-8482-designed-with-studio-mcgee/-/A-94857471', look:'Wide framed landscape print in soft, muted tones.'}),
+      nw({name:'Zebu Large Linen Floor Lamp, Brass', cat:'floor lamp', w:19, d:19, h:71, color:'#efe6d2', x:30, z:10, retailer:'Article', price:299, url:'https://www.article.com/product/23285/zebu-large-linen-floor-lamp-brass', look:'Tall antique-brass arc floor lamp with a textured linen double shade.'}),
+      nw({name:'2-pack Linen-Blend Curtain Panels, White', cat:'curtains', w:86, d:2, h:84, color:'#f3f1ec', x:75, z:121, rot:180, retailer:'H&M Home', price:54.99, url:'https://www2.hm.com/en_us/productpage.1262270001.html', look:'White cotton-linen curtain panels that let light through while giving privacy.'})
+    ])};
+}
+function addCurated(p) { const r = p.rooms.find(x => x.id === 'living'); if (r && !r.options.some(o => o.id === 'curated-living')) r.options.unshift(curatedLiving(r)); }
+function migrate(p) {
+  if (!p || !p.rooms) return sampleProject();
+  if (p.v >= 3) { if (p.v < 4) { addCurated(p); p.v = 4; } return p; }
+  const fresh = sampleProject();
+  fresh.rooms.forEach(r => {
+    const old = p.rooms.find(x => x.id === r.id);
+    if (old && p.v === 2) { ['items','vision','photos','floorColor','wall'].forEach(k => { if (old[k] != null) r[k] = old[k]; }); r.items.forEach(i => { if (/walnut/i.test(i.name) && i.cat === 'bed') i.frame = '#5e3f2a'; }); }
+    if (old) { ['options','chosen','renders','budget'].forEach(k => { if (old[k] != null) r[k] = old[k]; }); if (old.vision && (old.vision.inspo || []).length) r.vision.inspo = old.vision.inspo; }
+  });
+  ['tiers','prefs','zip','plan','vercelTeam'].forEach(k => { if (p[k] != null) fresh[k] = p[k]; });
+  addCurated(fresh); fresh.v = 4;
+  return fresh;
+}
+const _sp = sampleProject;
+sampleProject = function() { const p = _sp(); addCurated(p); p.v = 4; return p; };
+function blankRoom(name, w, d) {
+  return {id:uid(), name, w, d, h:96, wall:'#f1efea', floor:'wood', photos:[], openings:[], items:[], vision:{text:'', inspo:[], style:null}, budget:{min:500, max:2000, tiers:{furniture:'t2',lighting:'t2',decor:'t2',textiles:'t2'}}, options:[], chosen:null};
+}
+
+/* ---------- web mode (Vercel app) ---------- */
+const IS_WEB = /\.vercel\.app$/.test(location.hostname) || /[?&]web=1/.test(location.search);
+const toDataURL = async x => {
+  if (typeof x === 'string' && x.startsWith('data:')) return x;
+  const b = x instanceof Blob ? x : await blobOf(x);
+  if (!b) return null;
+  const small = await shrink(b, 1280).catch(() => b);
+  return await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => res(null); fr.readAsDataURL(small); });
+};
+async function api(path, payload) {
+  const r = await fetch('/api/' + path, {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(payload)});
+  let j = {}; try { j = await r.json(); } catch(e) {}
+  if (!r.ok) throw {code:'web_error', status:r.status, message:j.message || j.error || ('HTTP ' + r.status), error:j.error};
+  return j;
+}
+function webAI() {
+  const call = async (prompt, opts) => { const images = []; for (const b of ((opts && opts.images) || []).slice(0, 6)) { const d = await toDataURL(b); if (d) images.push(d); } const j = await api('ask', {prompt, images, model:opts && opts.model}); return {text:j.text || ''}; };
+  const f = (prompt, opts) => call(prompt, opts);
+  f.json = async (prompt, opts) => { const r = await call(prompt + '\nRespond with JSON only.', opts); const t = r.text, a = t.indexOf('{'), b = t.lastIndexOf('}'); return JSON.parse(t.slice(a, b + 1)); };
+  f.limits = async () => ({images:true});
+  return f;
+}
+function webDict() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return null;
+  let rec = null, on = false; const H = {p:[], f:[], s:[]};
+  const emit = (k, v) => H[k].forEach(h => { try { h(v); } catch(e) {} });
+  return {
+    start() { rec = new SR(); rec.continuous = true; rec.interimResults = true; rec.lang = navigator.language || 'en-US';
+      rec.onresult = e => { let interim = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) emit('f', {text:' ' + x[0].transcript.trim()}); else interim += x[0].transcript; } emit('p', {text:interim}); };
+      rec.onend = () => { on = false; emit('s', {state:'idle', reason:'stopped'}); };
+      rec.onerror = ev => { on = false; emit('s', {state:'idle', reason:ev.error === 'not-allowed' ? 'not_granted' : 'upstream_error'}); };
+      rec.start(); on = true; emit('s', {state:'listening'}); return Promise.resolve(); },
+    stop() { if (rec) rec.stop(); return Promise.resolve(); },
+    active: () => on,
+    onPartial: h => { H.p.push(h); return () => {}; }, onFinal: h => { H.f.push(h); return () => {}; }, onState: h => { H.s.push(h); return () => {}; }
+  };
+}
+const IDB = {
+  db: null,
+  open() { return this.db || (this.db = new Promise((res, rej) => { const q = indexedDB.open('hds', 1); q.onupgradeneeded = () => q.result.createObjectStore('kv'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); })); },
+  async get(k) { const d = await this.open(); return new Promise(res => { const t = d.transaction('kv').objectStore('kv').get(k); t.onsuccess = () => res(t.result); t.onerror = () => res(null); }); },
+  async set(k, v) { const d = await this.open(); return new Promise((res, rej) => { const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }); }
+};
+
+/* ---------- state + persistence ---------- */
+let P = sampleProject();
+const ui = {step:0, room:'bed1', opt:{}, alts:{}, busy:'', src:{}, mood:'day', model:IS_WEB ? 'google/gemini-3.1-flash-image' : 'openai/gpt-image-2', quality:'medium', shot:{}, before:{}, eyed:{}};
+const blobs = new Map();
+let MCP = null, DICT = null, DB = null, DOCREF = null, ASSETS = null, AI = null, AI_IMG = false, saveTimer = null, saving = false, pending = false;
+const saveEl = document.getElementById('save'), aiEl = document.getElementById('ai');
+function local() { try { localStorage.setItem('hds-project-v1', JSON.stringify(P)); return true; } catch(e) { return false; } }
+function save() {
+  clearTimeout(saveTimer);
+  saveEl.textContent = 'Saving…';
+  saveTimer = setTimeout(flush, 900);
+}
+async function flush() {
+  if (saving) { pending = true; return; }
+  if (IS_WEB) { saving = true; try { await IDB.set('project', JSON.stringify(P)); saveEl.textContent = 'Saved in this browser'; } catch(e) { saveEl.textContent = 'Not saved'; } saving = false; if (pending) { pending = false; flush(); } return; }
+  if (DOCREF) {
+    saving = true;
+    try { await DOCREF.set({project:JSON.stringify(P)}); saveEl.textContent = 'Saved to your account'; }
+    catch(e) { saveEl.textContent = local() ? 'Saved in this browser' : 'Not saved'; }
+    saving = false;
+    if (pending) { pending = false; flush(); }
+  } else {
+    saveEl.textContent = local() ? 'Saved in this browser' : 'Not saved';
+  }
+}
+try { const s = JSON.parse(localStorage.getItem('hds-project-v1') || 'null'); if (s && s.rooms) P = migrate(s); } catch(e) {}
+saveEl.textContent = 'Saved in this browser';
+
+const R = () => P.rooms.find(r => r.id === ui.room) || P.rooms[0];
+
+/* ---------- media ---------- */
+async function shrink(file, max = 1400) {
+  let bmp;
+  try { bmp = await createImageBitmap(file); } catch(e) { return file; }
+  const s = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+}
+async function videoFrames(file, n = 5) {
+  const url = URL.createObjectURL(file), v = document.createElement('video');
+  v.src = url; v.muted = true; v.playsInline = true; v.preload = 'auto';
+  await new Promise((res, rej) => { v.onloadeddata = res; v.onerror = rej; });
+  const out = [];
+  for (let i = 1; i <= n; i++) {
+    v.currentTime = v.duration * i / (n + 1);
+    await new Promise(r => { v.onseeked = r; });
+    const s = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.round(v.videoWidth * s); c.height = Math.round(v.videoHeight * s);
+    c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+    out.push(await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85)));
+  }
+  URL.revokeObjectURL(url);
+  return out;
+}
+async function store(blob) {
+  if (IS_WEB) { const d = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(blob); }); blobs.set(d, blob); return d; }
+  if (ASSETS) {
+    try { const a = await ASSETS.upload(blob); blobs.set(a.url, blob); return a.url; } catch(e) {}
+  }
+  const u = URL.createObjectURL(blob); blobs.set(u, blob); return u;
+}
+async function addMedia(files, list) {
+  for (const f of files) {
+    if (f.type.startsWith('video/')) {
+      const frames = await videoFrames(f).catch(() => []);
+      for (const fr of frames) list.push({url:await store(fr), from:'video'});
+    } else if (f.type.startsWith('image/')) {
+      list.push({url:await store(await shrink(f))});
+    }
+  }
+}
+async function blobOf(url) {
+  if (blobs.has(url)) return blobs.get(url);
+  try { const b = await (await fetch(url)).blob(); blobs.set(url, b); return b; } catch(e) { return null; }
+}
+const goodUrl = u => typeof u === 'string' && (u.startsWith('/_blob/') || u.startsWith('blob:') || u.startsWith('https://') || /^data:image\/(png|jpeg|webp);base64,/.test(u) || /^photos\/[a-z0-9-]+\.jpg$/.test(u));
+
+/* ---------- AI ---------- */
+async function ask(prompt, urls, model) {
+  if (!AI) throw new Error('offline');
+  const opts = {modelTier:'default', cache:false};
+  if (IS_WEB && model) opts.model = model;
+  if (urls && urls.length && AI_IMG) {
+    const bs = (await Promise.all(urls.slice(0, 6).map(blobOf))).filter(Boolean);
+    if (bs.length) opts.images = bs;
+  }
+  try { return await AI.json(prompt, opts); }
+  catch(e) {
+    if (e && (e.code === 'not_granted' || e.code === 'rate_limited')) throw e;
+    const r = await AI(prompt, opts);
+    const t = r.text || '', a = t.indexOf('{'), b = t.lastIndexOf('}');
+    return JSON.parse(t.slice(a, b + 1));
+  }
+}
+const ITEM_SCHEMA = '{"name":"","category":"one of: ' + CATS.join(', ') + '","retailer":"","est_price_usd":0,"width_in":0,"depth_in":0,"height_in":0,"color_hex":"#rrggbb","x_in":0,"z_in":0,"rot_deg":0,"elevation_in":0,"search_query":""}';
+function roomBrief(r) {
+  const op = r.openings.map(o => `${o.type} on ${({N:'north',S:'south',E:'east',W:'west'})[o.wall]} wall from ${o.at} in, ${o.w} in wide`).join('; ') || 'none listed';
+  return `Room "${r.name}": interior ${r.w} in wide (x, west to east) by ${r.d} in deep (z, north to south), ceiling ${r.h} in. Openings: ${op}. Wall positions are measured from the west end (north/south walls) or north end (east/west walls).`;
+}
+function normItem(o, r, status) {
+  const cat = CATS.includes(o.category) ? o.category : 'other';
+  const x = Number(o.x_in), z = Number(o.z_in);
+  return {id:uid(), status, keep:true, name:String(o.name || cat).slice(0, 80), cat, group:catGroup(cat),
+    retailer:String(o.retailer || '').slice(0, 60), price:Math.max(0, Number(o.est_price_usd) || 0),
+    w:num(o.width_in, 24), d:num(o.depth_in, 24), h:num(o.height_in, 30), color:hex(o.color_hex),
+    x:isFinite(x) && x >= 0 && x <= r.w ? x : null, z:isFinite(z) && z >= 0 && z <= r.d ? z : null,
+    rot:[0, 90, 180, 270].includes(Number(o.rot_deg)) ? Number(o.rot_deg) : 0, elev:Math.max(0, Number(o.elevation_in) || 0),
+    search:String(o.search_query || o.name || '').slice(0, 120)};
+}
+
+/* ---------- auto layout ---------- */
+const frontOf = rot => [Math.round(Math.sin(rot * Math.PI / 180)), Math.round(Math.cos(rot * Math.PI / 180))];
+function footprint(i) { const sw = i.rot % 180 !== 0; return {w:sw ? i.d : i.w, d:sw ? i.w : i.d}; }
+function wallMount(c) { return ['art','mirror','curtains'].includes(c); }
+function autoPlace(r, items) {
+  const occ = {N:[], S:[], E:[], W:[]}, wocc = {N:[], S:[], E:[], W:[]};
+  r.openings.forEach(o => { occ[o.wall].push([o.at - 4, o.at + o.w + 4]); wocc[o.wall].push([o.at, o.at + o.w]); });
+  const mark = i => {
+    if (i.x == null || i.cat === 'rug' || i.cat === 'runner' || i.cat === 'bath mat') return;
+    const f = footprint(i), x0 = i.x - f.w / 2, x1 = i.x + f.w / 2, z0 = i.z - f.d / 2, z1 = i.z + f.d / 2, m = wallMount(i.cat) ? wocc : occ;
+    if (z0 < 8) m.N.push([x0, x1]); if (z1 > r.d - 8) m.S.push([x0, x1]);
+    if (x0 < 8) m.W.push([z0, z1]); if (x1 > r.w - 8) m.E.push([z0, z1]);
+  };
+  items.forEach(mark);
+  const len = wl => (wl === 'N' || wl === 'S') ? r.w : r.d;
+  const slot = (list, w, L) => {
+    const starts = [3, ...list.map(a => a[1] + 2)].sort((a, b) => a - b);
+    const ok = s => s + w <= L - 3 && list.every(a => s + w <= a[0] || s >= a[1]);
+    let best = null;
+    starts.forEach(s => { if (ok(s) && (best === null || Math.abs(s + w / 2 - L / 2) < Math.abs(best + w / 2 - L / 2))) best = s; });
+    if (best === null) for (let s = 3; s + w <= L - 3; s += 6) if (ok(s)) { best = s; break; }
+    return best;
+  };
+  const put = (i, wl, s) => {
+    const c = s + i.w / 2, dd = wallMount(i.cat) ? 1 : i.d / 2 + 1;
+    if (wl === 'N') { i.x = c; i.z = dd; i.rot = 0; }
+    if (wl === 'S') { i.x = c; i.z = r.d - dd; i.rot = 180; }
+    if (wl === 'W') { i.z = c; i.x = dd; i.rot = 90; }
+    if (wl === 'E') { i.z = c; i.x = r.w - dd; i.rot = 270; }
+    if (wallMount(i.cat) && !i.elev) i.elev = i.cat === 'curtains' ? 0 : 38;
+  };
+  const free = wl => len(wl) - occ[wl].reduce((a, b) => a + Math.max(0, b[1] - b[0]), 0);
+  const order = ['rug','runner','bath mat','bed','sofa','desk','dresser','media console','sideboard','bookcase','cabinet','console table','dining table','nightstand','coffee table','office chair','accent chair'];
+  const rank = i => { const k = order.indexOf(i.cat); return k < 0 ? (i.cat === 'table lamp' ? 99 : 50) : k; };
+  const todo = items.filter(i => i.x == null).sort((a, b) => rank(a) - rank(b));
+  todo.forEach(i => {
+    const anchor = c => items.find(o => o.cat === c && o.x != null);
+    if (['rug','runner','bath mat'].includes(i.cat)) {
+      const a = anchor('bed') || anchor('sofa');
+      if (a && i.cat === 'rug') { const f = frontOf(a.rot); i.x = a.x + f[0] * 12; i.z = a.z + f[1] * 12; i.rot = a.rot % 180 ? 90 : 0; }
+      else { i.x = r.w / 2; i.z = r.d / 2; i.rot = r.d > r.w ? 0 : 90; }
+      return;
+    }
+    if (i.cat === 'nightstand') {
+      const b = anchor('bed');
+      if (b) {
+        const f = frontOf(b.rot), side = [f[1], -f[0]], n = items.filter(o => o.cat === 'nightstand' && o.x != null && o !== i).length;
+        const sgn = n % 2 ? -1 : 1, back = (b.d / 2) - (i.d / 2) - 1;
+        i.x = b.x + side[0] * sgn * (b.w / 2 + i.w / 2 + 2) - f[0] * back; i.z = b.z + side[1] * sgn * (b.w / 2 + i.w / 2 + 2) - f[1] * back; i.rot = b.rot; mark(i); return;
+      }
+    }
+    if (i.cat === 'coffee table' || i.cat === 'office chair') {
+      const a = anchor(i.cat === 'coffee table' ? 'sofa' : 'desk');
+      if (a) { const f = frontOf(a.rot), gap = i.cat === 'coffee table' ? 16 : 4; i.x = a.x + f[0] * (a.d / 2 + gap + i.d / 2); i.z = a.z + f[1] * (a.d / 2 + gap + i.d / 2); i.rot = (a.rot + (i.cat === 'office chair' ? 180 : 0)) % 360; return; }
+    }
+    if (i.cat === 'curtains') {
+      const used = items.filter(o => o !== i && o.cat === 'curtains' && o.x != null);
+      const win = r.openings.find(o => o.type === 'window' && !used.some(u => u.win === o));
+      if (win) { i.win = win; i.w = win.w + 16; put(i, win.wall, win.at - 8); delete i.win; return; }
+    }
+    if (i.cat === 'table lamp') {
+      const s = items.find(o => ['nightstand','side table','dresser','console table','media console','desk','sideboard'].includes(o.cat) && o.x != null && !items.some(l => l !== i && l.cat === 'table lamp' && l.x === o.x && l.z === o.z));
+      if (s) { i.x = s.x; i.z = s.z; i.elev = s.h; return; }
+    }
+    const walls = ['N','W','E','S'].sort((a, b) => i.w >= 50 ? free(b) - free(a) : 0);
+    for (const wl of walls) {
+      const s = slot(wallMount(i.cat) ? wocc[wl] : occ[wl], i.w, len(wl));
+      if (s !== null) { put(i, wl, s); mark(i); return; }
+    }
+    i.x = r.w / 2; i.z = r.d / 2;
+  });
+  return items;
+}
+
+/* ---------- sample generator (used when AI is unavailable) ---------- */
+const NEEDS = {
+  bedroom:[['bed','Platform bed, queen',64,86,40,[180,520,1600,4200]],['nightstand','Nightstand',20,16,24,[40,140,450,1100],2],['dresser','Six-drawer dresser',56,19,32,[160,480,1400,3600]],['rug','Area rug 5 x 8',60,96,0.5,[70,230,650,1800]],['table lamp','Table lamp',14,14,24,[25,80,220,600],2],['art','Framed print',30,1.5,40,[30,110,380,1200]],['curtains','Linen curtains',70,2,84,[30,90,240,600]],['plant','Potted plant',16,16,40,[25,60,140,350]]],
+  living:[['sofa','Three-seat sofa',84,36,32,[350,1100,2700,6800]],['coffee table','Coffee table',44,24,16,[70,260,850,2400]],['accent chair','Accent chair',30,32,32,[120,420,1100,2800]],['rug','Area rug 8 x 10',96,120,0.5,[140,420,1200,3400]],['media console','Media console',64,16,22,[110,380,1150,2900]],['floor lamp','Floor lamp',16,16,62,[40,150,420,1200]],['side table','Side table',18,18,22,[35,140,380,900]],['art','Large framed art',36,1.5,48,[45,160,480,1500]],['plant','Floor plant',18,18,54,[35,90,190,450]]],
+  kitchen:[['runner','Kitchen runner',30,96,0.4,[30,90,240,600]],['art','Framed print',20,1.5,26,[25,90,260,700]],['plant','Herb planter',14,8,10,[15,40,90,200]]],
+  bath:[['bath mat','Bath mat',21,34,0.4,[12,35,80,180]],['mirror','Wall mirror',24,1.5,32,[40,140,380,900]],['art','Small framed print',16,1.5,20,[20,60,180,450]],['plant','Small plant',8,8,14,[12,30,70,160]]],
+  office:[['desk','Desk',55,28,29,[90,320,950,2400]],['office chair','Task chair',26,26,44,[80,300,750,1600]],['bookcase','Bookcase',32,14,72,[60,220,700,1800]],['floor lamp','Floor lamp',16,16,62,[40,150,420,1200]],['rug','Area rug 5 x 8',60,96,0.5,[70,230,650,1800]],['art','Framed print',30,1.5,40,[30,110,380,1200]]]
+};
+const LOOKS = [
+  {title:'Warm minimal', summary:'Light oak, soft whites and one warm accent. Low, clean pieces keep the room open.', wood:'#c39a6b', fabric:'#ece6dc', accent:'#c47a4f', word:'oak', mult:1},
+  {title:'Natural textured', summary:'Woven textures, linen and greenery, with a layered rug and softer shapes.', wood:'#9c7652', fabric:'#d9cfbf', accent:'#7a8c5a', word:'rattan', mult:0.92},
+  {title:'Modern contrast', summary:'Walnut and black accents against white walls, sharper lines and one statement piece.', wood:'#5e3f2a', fabric:'#cfd2d4', accent:'#1f2a3a', word:'walnut', mult:1.12}
+];
+const rtype = n => /bed/i.test(n) ? 'bedroom' : /kitchen/i.test(n) ? 'kitchen' : /bath/i.test(n) ? 'bath' : /office|study/i.test(n) ? 'office' : 'living';
+function sampleOptions(r) {
+  const kept = r.items.filter(i => i.status === 'fixed' || i.keep);
+  return LOOKS.map((L, oi) => {
+    const items = kept.map(i => Object.assign({}, i, {status:i.status === 'fixed' ? 'fixed' : 'existing'}));
+    const needs = (NEEDS[rtype(r.name)] || NEEDS.living).filter(n => !kept.some(k => k.cat === n[0]) || n[0] === 'table lamp' || n[0] === 'art');
+    let k = 0;
+    needs.forEach(n => {
+      for (let q = 0; q < (n[6] || 1); q++) {
+        const [cat, name, w, d, h, prices] = n, g = catGroup(cat), tid = r.budget.tiers[g] || 't2';
+        const ti = Math.max(0, P.tiers.findIndex(t => t.id === tid)), tier = P.tiers[ti];
+        const local = P.prefs.localFirst && oi !== 2 && ['art','plant','accent chair','side table','mirror'].includes(cat);
+        const brands = tier ? tier.brands : ['IKEA'];
+        const color = ['bed','sofa','accent chair','rug','curtains','runner','bath mat','office chair'].includes(cat) ? L.fabric : ['table lamp','floor lamp','art','mirror'].includes(cat) ? L.accent : cat === 'plant' ? '#5f8a4e' : L.wood;
+        items.push({id:uid(), status:'new', keep:true, cat, group:g, name:(L.word[0].toUpperCase() + L.word.slice(1)) + ' ' + name.toLowerCase(),
+          retailer:local ? 'Local shop' : brands[(oi + k) % brands.length], price:Math.round(prices[Math.min(ti, 3)] * L.mult / 5) * 5,
+          w, d, h, color, x:null, z:null, rot:0, elev:0, search:(local ? 'vintage ' : '') + L.word + ' ' + name.toLowerCase(), _p:prices, _t:Math.min(ti, 3), _m:L.mult});
+        k++;
+      }
+    });
+    const fresh = () => items.filter(i => i.status === 'new');
+    let total = fresh().reduce((s, i) => s + i.price, 0), guard = 0;
+    while (total > r.budget.max && guard++ < 60) {
+      const c = fresh().filter(i => i._t > 0 && i.retailer !== 'Local shop').sort((x, y) => y.price - x.price)[0];
+      if (!c) break;
+      c._t--; const t = P.tiers[c._t]; c.retailer = t.brands[0] || c.retailer; c.price = Math.round(c._p[c._t] * c._m / 5) * 5;
+      total = fresh().reduce((s, i) => s + i.price, 0);
+    }
+    items.forEach(i => { delete i._p; delete i._t; delete i._m; });
+    return {id:uid(), title:L.title, summary:L.summary, items:autoPlace(r, items), source:'sample'};
+  });
+}
+
+/* ---------- 3D viewer ---------- */
+const V = (() => {
+  const el = document.createElement('div'); el.className = 'viewer';
+  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor(0, 0);
+  renderer.localClippingEnabled = true; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
+  el.append(renderer.domElement);
+  const bar = document.createElement('div'); bar.className = 'vbar'; el.append(bar);
+  const foot = document.createElement('div'); foot.className = 'vfoot'; el.append(foot);
+  const cutBtn = document.createElement('button'); cutBtn.className = 'tog'; cutBtn.textContent = 'Low walls'; cutBtn.setAttribute('aria-pressed', 'true');
+  const topBtn = document.createElement('button'); topBtn.className = 'tog'; topBtn.textContent = 'Top view';
+  const eyeBtn = document.createElement('button'); eyeBtn.className = 'tog'; eyeBtn.textContent = 'Eye level';
+  foot.append(cutBtn, topBtn, eyeBtn);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(45, 1, 1, 5000);
+  try { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new THREE.RoomEnvironment(), 0.04).texture; } catch(e) {}
+  let RAL = false; try { THREE.RectAreaLightUniformsLib.init(); RAL = true; } catch(e) {}
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.49; controls.screenSpacePanning = true;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd6cfc2, scene.environment ? 0.28 : 0.62));
+  const fill = new THREE.PointLight(0xfff0dc, 0.22); scene.add(fill);
+  const sun = new THREE.DirectionalLight(0xfff1dc, 0.9); sun.shadow.radius = 5; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.6; sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, {left:-220, right:220, top:220, bottom:-220, near:10, far:1200});
+  scene.add(sun, sun.target);
+  const clip = new THREE.Plane(new THREE.Vector3(0, -1, 0), 44);
+  let root = new THREE.Group(); scene.add(root);
+  let room = null, items = [], groups = [], editable = false, onEdit = null, sel = null, helper = null, lastId = null, cut = true;
+  const TEX = {};
+  function tex(kind) {
+    if (TEX[kind]) return TEX[kind];
+    const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d');
+    const noise = (lo, hi, a) => { const im = g.getImageData(0, 0, 256, 256); for (let k = 0; k < im.data.length; k += 4) { const v = lo + Math.random() * (hi - lo); im.data[k] = im.data[k] * (1 - a) + v * a; im.data[k+1] = im.data[k+1] * (1 - a) + v * a; im.data[k+2] = im.data[k+2] * (1 - a) + v * a; } g.putImageData(im, 0, 0); };
+    g.fillStyle = '#eeeeee'; g.fillRect(0, 0, 256, 256);
+    if (kind === 'planks' || kind === 'wood') {
+      const rows = kind === 'planks' ? 8 : 1;
+      for (let r = 0; r < rows; r++) {
+        const h = 256 / rows, y0 = r * h, b = 215 + Math.random() * 40;
+        g.fillStyle = `rgb(${b},${b},${b})`; g.fillRect(0, y0, 256, h);
+        for (let k = 0; k < (kind === 'wood' ? 60 : 14); k++) { const y = y0 + Math.random() * h; g.strokeStyle = `rgba(90,70,50,${0.05 + Math.random() * 0.1})`; g.lineWidth = Math.random() * 1.6; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= 256; x += 32) g.lineTo(x, y + Math.sin(x / 40 + k) * 2); g.stroke(); }
+        if (kind === 'planks') { g.fillStyle = 'rgba(40,30,20,.35)'; g.fillRect(0, y0, 256, 1.2); const off = Math.random() * 256; g.fillRect(off, y0, 1.2, h); }
+      }
+    } else if (kind === 'fabric') { noise(205, 255, 1); g.strokeStyle = 'rgba(0,0,0,.04)'; for (let k = 0; k < 256; k += 3) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k, 256); g.stroke(); g.beginPath(); g.moveTo(0, k); g.lineTo(256, k); g.stroke(); } }
+    else if (kind === 'tile') { noise(232, 252, 1); g.strokeStyle = 'rgba(120,115,105,.45)'; g.lineWidth = 2; for (let k = 0; k <= 256; k += 128) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k, 256); g.stroke(); g.beginPath(); g.moveTo(0, k); g.lineTo(256, k); g.stroke(); } }
+    else if (kind === 'carpet') noise(200, 250, 1);
+    else if (kind === 'granite') { noise(215, 250, 1); for (let k = 0; k < 900; k++) { const v = Math.random() < 0.5 ? 40 + Math.random() * 60 : 150 + Math.random() * 60; g.fillStyle = `rgba(${v},${v - 5},${v - 10},${0.4 + Math.random() * 0.5})`; g.fillRect(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 2.5, 1 + Math.random() * 2.5); } }
+    else if (kind === 'rug') {
+      noise(200, 235, 1);
+      const band = (m, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.strokeRect(m, m, 256 - 2 * m, 256 - 2 * m); };
+      band(6, 10, 'rgba(70,60,60,.55)'); band(16, 4, 'rgba(255,250,240,.5)'); band(24, 6, 'rgba(90,80,90,.45)');
+      g.save(); g.translate(128, 128); g.rotate(Math.PI / 4); g.fillStyle = 'rgba(80,60,60,.35)'; g.fillRect(-48, -48, 96, 96); g.fillStyle = 'rgba(255,248,235,.35)'; g.fillRect(-26, -26, 52, 52); g.fillStyle = 'rgba(60,50,70,.4)'; g.fillRect(-10, -10, 20, 20); g.restore();
+      for (let k = 0; k < 40; k++) { g.fillStyle = `rgba(${60 + Math.random() * 60},50,60,${0.12 + Math.random() * 0.15})`; const x = 34 + Math.random() * 188, y = 34 + Math.random() * 188; g.fillRect(x, y, 6, 6); }
+      noise(170, 255, 0.18);
+    }
+    else if (kind === 'blob') { g.clearRect(0, 0, 256, 256); g.filter = 'blur(18px)'; g.fillStyle = 'rgba(0,0,0,1)'; g.fillRect(40, 40, 176, 176); g.filter = 'none'; }
+    else if (kind === 'sky') { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#cfe3f2'); gr.addColorStop(0.55, '#eef4f6'); gr.addColorStop(0.62, '#7f9c6e'); gr.addColorStop(1, '#4f6e45'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); for (let k = 0; k < 30; k++) { g.fillStyle = `rgba(${50 + Math.random() * 40},${90 + Math.random() * 50},${50 + Math.random() * 30},.6)`; g.beginPath(); g.arc(Math.random() * 256, 150 + Math.random() * 100, 10 + Math.random() * 22, 0, 7); g.fill(); } }
+    else noise(238, 255, 1);
+    const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = (kind === 'blob' || kind === 'sky' || kind === 'rug') ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; t.anisotropy = 8;
+    TEX[kind] = t; return t;
+  }
+  const M = (c, o) => {
+    const p = Object.assign({roughness:0.78}, o || {});
+    p.color = new THREE.Color(c).convertSRGBToLinear();
+    if (typeof p.map === 'string') { const t = tex(p.map).clone(); t.needsUpdate = true; t.repeat.set(p.rx || 1, p.ry || 1); p.map = t; }
+    delete p.rx; delete p.ry; delete p.rad;
+    if (p.envMapIntensity == null) p.envMapIntensity = 0.55;
+    return new THREE.MeshStandardMaterial(p);
+  };
+  const shade = (c, k) => '#' + new THREE.Color(c).multiplyScalar(k).getHexString();
+  const FAB = (w, d, rad) => ({map:'fabric', rx:Math.max(1, w / 24), ry:Math.max(1, d / 24), rad:rad || 0, roughness:0.95, envMapIntensity:0.3});
+  const WOOD = (w) => ({map:'wood', rx:Math.max(1, w / 48), ry:1, roughness:0.6});
+  function B(g, x, z, w, d, y0, y1, c, o) {
+    const W = Math.max(w, .2), Hh = Math.max(y1 - y0, .2), Dd = Math.max(d, .2), rad = o && o.rad ? Math.min(o.rad, W / 2.2, Hh / 2.2, Dd / 2.2) : 0;
+    const geo = rad > 0.3 && THREE.RoundedBoxGeometry ? new THREE.RoundedBoxGeometry(W, Hh, Dd, 3, rad) : new THREE.BoxGeometry(W, Hh, Dd);
+    const m = new THREE.Mesh(geo, M(c, o)); m.position.set(x, (y0 + y1) / 2, z); m.castShadow = m.receiveShadow = true; g.add(m); return m; }
+  function C(g, x, z, r, y0, y1, c, o) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, Math.max(y1 - y0, .2), 24), M(c, o)); m.position.set(x, (y0 + y1) / 2, z); m.castShadow = m.receiveShadow = true; g.add(m); return m; }
+  function S(g, x, z, r, y, c) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), M(c, {roughness:0.85})); m.position.set(x, y, z); m.castShadow = true; g.add(m); return m; }
+  function itemMesh(i) {
+    const g = new THREE.Group(), w = i.w, d = i.d, h = i.h, c = hex(i.color), e = i.elev || 0, cat = i.cat, dk = shade(c, 0.72);
+    if (cat === 'bed') { const fr = i.frame || dk; B(g,0,0,w,d,0,12,fr,WOOD(w)); if (h >= 20) B(g,0,-d/2+1.5,w,3,0,Math.max(h,40),fr,FAB(w,40,1)); B(g,0,1,w-2,d-6,12,22,'#f6f5f2',FAB(w,d,2.5)); B(g,0,d*0.1,w+1.5,d*0.7,20.5,24.5,c,FAB(w,d,2)); B(g,-w/4,-d/2+11,w/2-4,14,22,29,'#fbfbf9',FAB(20,14,3.2)); B(g,w/4,-d/2+11,w/2-4,14,22,29,'#fbfbf9',FAB(20,14,3.2)); B(g,0,-d/2+18,w*0.38,7,23,30,shade(c,0.9),FAB(12,7,2.5)); B(g,0,d*0.38,w+2.5,d*0.14,21,25.2,shade(c,0.85),FAB(w,12,2)); }
+    else if (cat === 'sofa') { [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b]) => C(g,a*(w/2-3),b*(d/2-3),1,0,3,'#2b2b2b')); B(g,0,0,w,d,3,16,c,FAB(w,d,2)); B(g,0,-d/2+4,w,8,14,h,c,FAB(w,h,3)); B(g,-w/2+3,0,6,d,14,h*0.72,c,FAB(6,d,2.8)); B(g,w/2-3,0,6,d,14,h*0.72,c,FAB(6,d,2.8)); const n = w > 70 ? 3 : 2; for (let k = 0; k < n; k++) { const cw = (w - 13) / n; B(g,-w/2+6.5+cw*(k+0.5),3,cw-0.6,d-10,15,21,shade(c,1.03),FAB(cw,d,2.6)); B(g,-w/2+6.5+cw*(k+0.5),-d/2+10,cw-1.5,6,19,h-1,shade(c,1.05),FAB(cw,12,3)); } }
+    else if (['accent chair','dining chair','stool'].includes(cat)) { const sh = cat === 'stool' ? h - 2 : 17; [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b]) => C(g,a*(w/2-2),b*(d/2-2),0.8,0,sh,dk)); B(g,0,0,w,d,sh,sh+3,c,FAB(w,d,1.4)); if (cat !== 'stool') B(g,0,-d/2+1.5,w,3,sh+3,h,c,FAB(w,h,1.2)); }
+    else if (cat === 'office chair') { C(g,0,0,12,1,2.5,'#2a2b2e'); C(g,0,0,1.5,2.5,18,'#3a3b3e'); B(g,0,0,20,19,18,21,c); B(g,0,-9,19,2,21,h-5,c); B(g,0,-9.5,12,2,h-5,h,c); }
+    else if (['desk','coffee table','dining table','side table','console table'].includes(cat)) {
+      if (i.round) { C(g,0,0,w/2,h-1.5,h,c,WOOD(w)); C(g,0,0,1.5,0,h-1.5,dk); C(g,0,0,w/3,0,1,dk); }
+      else { B(g,0,0,w,d,h-1.5,h,c,WOOD(w)); [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b]) => B(g,a*(w/2-2),b*(d/2-2),2,2,0,h-1.5,dk)); }
+    }
+    else if (['dresser','nightstand','media console','sideboard','vanity'].includes(cat)) { B(g,0,0,w,d,e,e+h,c,WOOD(w)); const n = Math.max(1, Math.round(h / 11)); for (let k = 0; k < n; k++) { const y = e + 2 + k * (h - 2) / n; B(g,0,d/2+0.2,w-4,0.4,y,y+(h-2)/n-2,shade(c,0.9),WOOD(w)); C(g,0,d/2+0.8,0.7,y+(h-2)/n/2-1.4,y+(h-2)/n/2,'#c9b48a',{metalness:0.6,roughness:0.35}); } }
+    else if (['bookcase','shelf'].includes(cat)) { B(g,-w/2+0.75,0,1.5,d,0,h,c,WOOD(4)); B(g,w/2-0.75,0,1.5,d,0,h,c,WOOD(4)); const n = Math.max(2, Math.round(h / 14)); for (let k = 0; k <= n; k++) { const y = k * (h - 1) / n; B(g,0,0,w-3,d,y,y+1,c,WOOD(w)); } }
+    else if (['rug','runner','bath mat'].includes(cat)) { B(g,0,0,w,d,0.1,0.6,c,cat === 'bath mat' ? FAB(w/4,d/4) : {map:'rug', rx:1, ry:1, roughness:1, envMapIntensity:0.2}).castShadow = false; }
+    else if (cat === 'floor lamp') { C(g,0,0,6,0,1,'#2b2b2b'); C(g,0,0,0.8,1,h-12,'#2b2b2b'); C(g,0,0,Math.max(w/2,7),h-14,h,c,{emissive:new THREE.Color('#ffd9a0'), emissiveIntensity:0.35, roughness:0.9}); }
+    else if (cat === 'table lamp') { C(g,0,0,Math.max(w*0.22,3),e,e+h*0.55,dk); C(g,0,0,w/2,e+h*0.55,e+h,c,{emissive:new THREE.Color('#ffd9a0'), emissiveIntensity:0.35, roughness:0.9}); }
+    else if (cat === 'pendant') { const y = e || 64; C(g,0,0,0.3,y+h,H,'#333'); C(g,0,0,w/2,y,y+h,c); }
+    else if (cat === 'plant') {
+      const pot = Math.min(w * 0.3, 8), top = e + Math.min(h * 0.3, 14);
+      if (/tree/i.test(i.name) && /christmas|pine|fir/i.test(i.name)) {
+        C(g,0,0,1.5,0,10,'#5a3f2e'); const lv = 5;
+        for (let k = 0; k < lv; k++) { const y0 = 8 + k * (h - 10) / lv, rr = (w / 2) * (1 - k / (lv + 0.6)); const m = new THREE.Mesh(new THREE.ConeGeometry(rr, (h - 10) / lv * 1.6, 18), M(shade(c, 0.85 + k * 0.05), {roughness:0.95})); m.position.y = y0 + (h - 10) / lv * 0.8; m.castShadow = true; g.add(m); }
+      } else {
+        C(g,0,0,pot,e,top,'#efeeea',{roughness:0.6}); C(g,0,0,pot*0.92,top-0.4,top,'#3b2e25');
+        const tall = h > w * 1.4, n = tall ? 22 : 14, cc = new THREE.Color(c);
+        for (let k = 0; k < n; k++) {
+          const a = k * 2.399, t = (k + 0.5) / n, spread = (w * 0.45) * (tall ? Math.sin(Math.min(1, t * 1.3) * Math.PI * 0.9) * 0.9 + 0.15 : 0.35 + 0.65 * t);
+          const y = tall ? top + (e + h - top) * (0.15 + 0.82 * t) : top + 1 + (h - (top - e)) * 0.7 * (1 - t * 0.6);
+          const leaf = new THREE.Mesh(new THREE.SphereGeometry(Math.max(2.2, w * (tall ? 0.11 : 0.15)), 10, 8), M('#' + cc.clone().multiplyScalar(0.7 + ((k * 37) % 10) / 20).getHexString(), {roughness:0.8, side:THREE.DoubleSide}));
+          leaf.scale.set(1.5, 0.35, 0.9); leaf.position.set(Math.cos(a) * spread, y, Math.sin(a) * spread); leaf.rotation.set(0.5 * Math.sin(k), a, 0.4 * Math.cos(k * 1.7)); leaf.castShadow = true; g.add(leaf);
+          if (!tall) C(g, Math.cos(a) * spread * 0.5, Math.sin(a) * spread * 0.5, 0.25, top, y, '#4d6b3a');
+        }
+        if (tall) C(g,0,0,0.6,top,e+h*0.9,'#5a4632');
+      }
+    }
+    else if (cat === 'mirror') {
+      const y = e || 38, mm = {metalness:1, roughness:0.04, envMapIntensity:1.2, clippingPlanes:[clip]};
+      if (/round/i.test(i.name)) { const ring = new THREE.Mesh(new THREE.CylinderGeometry(w / 2, w / 2, 1.2, 48), M(c, {clippingPlanes:[clip]})); ring.rotation.x = Math.PI / 2; ring.position.set(0, y + h / 2, 0); g.add(ring); const gl = new THREE.Mesh(new THREE.CircleGeometry(w / 2 - 1.2, 48), M('#d9e1e6', mm)); gl.position.set(0, y + h / 2, 0.65); g.add(gl); }
+      else { B(g,0,0,w,Math.max(d,1),y,y+h,/black|frame/i.test(i.name) || hex(c) < '#40' ? c : '#e8e8e4',{clippingPlanes:[clip]}); B(g,0,Math.max(d,1)/2+0.05,w-2,0.1,y+1,y+h-1,'#d9e1e6',mm); }
+    }
+    else if (cat === 'art') { const y = e || 38; B(g,0,0,w,Math.max(d,1),y,y+h,'#2a2724',{clippingPlanes:[clip]}); if (!(i.photo && goodUrl(i.photo))) B(g,0,Math.max(d,1)/2+0.05,w-2.5,0.1,y+1.25,y+h-1.25,c,{clippingPlanes:[clip], map:'fabric', rx:1, ry:1}); }
+    else if (cat === 'curtains') { B(g,0,0,w,2,0,h,c,Object.assign(FAB(w/3,h),{clippingPlanes:[clip]})); }
+    else if (cat === 'shower') { B(g,0,0,w,d,0,2,'#f6f4f0'); B(g,0,0,w,d,2,h,c,{transparent:true, opacity:0.3, clippingPlanes:[clip]}); }
+    else if (cat === 'toilet') { B(g,0,-d/2+4,w,8,0,h,c); B(g,0,4,w-4,d-10,0,16,c); }
+    else if (cat === 'counter') { B(g,0,-0.5,w,d-1,0,h-1.5,'#f6f4f0'); B(g,0,0.5,w,d+1,h-1.5,h,c,{roughness:0.35, map:'granite', rx:w/30, ry:1}); for (let k = 0; k < Math.floor(w / 18); k++) { B(g,-w/2+9+k*18,d/2-0.3,16,0.5,5,h-6,'#ecebe6'); C(g,-w/2+15+k*18,d/2+0.3,0.6,h-10,h-9,'#c9ccd0',{metalness:0.7,roughness:0.3}); } }
+    else if (cat === 'cabinet') { B(g,0,0,w,d,e,e+h,c); const n = Math.max(1, Math.round(w / 15)); for (let k = 0; k < n; k++) { const dw = w / n; B(g,-w/2+dw*(k+0.5),d/2+0.2,dw-1.5,0.5,e+1.5,e+h-1.5,shade(c,0.96)); C(g,-w/2+dw*(k+0.5)+(k%2?-1:1)*(dw/2-3),d/2+0.8,0.6,e+(e?2:h-10),e+(e?3:h-9),'#c9ccd0',{metalness:0.7,roughness:0.3}); } }
+    else if (cat === 'appliance' && /range|stove/i.test(i.name)) { B(g,0,0,w,d,0,h,c,{roughness:0.4}); B(g,0,-d/2+2,w,4,h,h+8,c); [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a2,b2]) => C(g,a2*w/4,b2*d/5+2,3.5,h,h+0.6,'#1d1e21')); B(g,0,d/2+0.2,w-4,0.4,4,h-8,'#2b2d31'); }
+    else if (cat === 'appliance' && /refrig|fridge/i.test(i.name)) { B(g,0,0,w,d,0,h,c,{roughness:0.35}); B(g,0,d/2+0.1,w-1,0.3,h*0.62,h*0.63,'#d0d0cc'); }
+    else if (['bedding','pillows'].includes(cat)) { /* shown in lists only */ }
+    else { B(g,0,0,w,d,e,e+h,c); }
+    if (i.photo && goodUrl(i.photo) && ['art','rug','runner','bath mat','curtains'].includes(cat)) {
+      const t = new THREE.TextureLoader().load(i.photo); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8;
+      const mat = new THREE.MeshStandardMaterial({map:t, roughness:cat === 'art' ? 0.6 : 1, envMapIntensity:0.3, clippingPlanes:[clip]});
+      let pm;
+      if (cat === 'art') { const y = e || 38; pm = new THREE.Mesh(new THREE.PlaneGeometry(w - 1.5, h - 1.5), mat); pm.position.set(0, y + h / 2, Math.max(d, 1) / 2 + 0.3); }
+      else if (cat === 'curtains') { pm = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); pm.position.set(0, h / 2, 1.2); }
+      else { pm = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat); pm.rotation.x = -Math.PI / 2; pm.position.y = 0.7; pm.receiveShadow = true; }
+      g.add(pm);
+    }
+    if (!['art','mirror','curtains','rug','runner','bath mat','bedding','pillows','pendant'].includes(cat) && !e) {
+      const fw = cat === 'plant' ? w * 0.8 : w + 6, fd = cat === 'plant' ? w * 0.8 : d + 6;
+      const sm = new THREE.Mesh(new THREE.PlaneGeometry(fw, fd), new THREE.MeshBasicMaterial({map:tex('blob'), color:0x000000, transparent:true, opacity:0.32, depthWrite:false}));
+      sm.rotation.x = -Math.PI / 2; sm.position.y = 0.75; sm.renderOrder = 1; g.add(sm);
+    }
+    g.position.set(i.x ?? room.w / 2, 0, i.z ?? room.d / 2);
+    g.rotation.y = (i.rot || 0) * Math.PI / 180;
+    g.userData.item = i;
+    return g;
+  }
+  function buildShell(r) {
+    const T = 4.5, wm = M(hex(r.wall), {roughness:0.92, side:THREE.DoubleSide, clippingPlanes:[clip], map:'wall', rx:2, ry:2});
+    const trimM = M('#f7f6f2', {roughness:0.5, clippingPlanes:[clip]});
+    const fl = r.floorColor || {wood:'#a98563', tile:'#d9d5cd', carpet:'#c9c1b4'}[r.floor] || '#a98563';
+    B(root, r.w/2, r.d/2, r.w, r.d, -0.5, 0, fl, {map:{wood:'planks', tile:'tile', carpet:'carpet'}[r.floor] || 'planks', rx:r.w/48, ry:r.d/48, roughness:r.floor === 'tile' ? 0.35 : 0.6});
+    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(r.w, r.d), M('#fbfaf6', {roughness:0.95, clippingPlanes:[clip]}));
+    ceil.rotation.x = Math.PI / 2; ceil.position.set(r.w / 2, r.h, r.d / 2); root.add(ceil);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(7, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M('#f5f2ea', {emissive:new THREE.Color('#fff1d8'), emissiveIntensity:0.5, clippingPlanes:[clip]}));
+    dome.scale.y = -0.45; dome.position.set(r.w / 2, r.h, r.d / 2); root.add(dome);
+    B(root, r.w/2, r.d/2, r.w + 40, r.d + 40, -1.5, -0.5, '#cfcac1');
+    const defs = {N:{a:[0,0],u:[1,0],n:[0,-1],L:r.w}, S:{a:[0,r.d],u:[1,0],n:[0,1],L:r.w}, W:{a:[0,0],u:[0,1],n:[-1,0],L:r.d}, E:{a:[r.w,0],u:[0,1],n:[1,0],L:r.d}};
+    Object.entries(defs).forEach(([k, D]) => {
+      const piece = (s0, s1, h0, h1) => {
+        if (s1 - s0 < 0.1 || h1 - h0 < 0.1) return;
+        const A = [D.a[0] + D.u[0]*s0, D.a[1] + D.u[1]*s0], Bp = [D.a[0] + D.u[0]*s1, D.a[1] + D.u[1]*s1], Cp = [A[0] + D.n[0]*T, A[1] + D.n[1]*T];
+        const x0 = Math.min(A[0], Bp[0], Cp[0]), x1 = Math.max(A[0], Bp[0], Cp[0]), z0 = Math.min(A[1], Bp[1], Cp[1]), z1 = Math.max(A[1], Bp[1], Cp[1]);
+        const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, h1 - h0, z1 - z0), wm); m.position.set((x0+x1)/2, (h0+h1)/2, (z0+z1)/2); m.castShadow = m.receiveShadow = true; root.add(m);
+        if (h0 === 0) trim(Math.max(0, s0), Math.min(D.L, s1), 0, Math.min(4, h1), 0.6);
+      };
+      const trim = (s0, s1, y0, y1, t) => {
+        if (s1 - s0 < 0.2) return;
+        const A = [D.a[0] + D.u[0]*s0 - D.n[0]*t, D.a[1] + D.u[1]*s0 - D.n[1]*t], Bp = [D.a[0] + D.u[0]*s1, D.a[1] + D.u[1]*s1];
+        const x0 = Math.min(A[0], Bp[0]), x1 = Math.max(A[0], Bp[0], A[0] + D.n[0]*t), z0 = Math.min(A[1], Bp[1]), z1 = Math.max(A[1], Bp[1], A[1] + D.n[1]*t);
+        const m = new THREE.Mesh(new THREE.BoxGeometry(Math.max(x1 - x0, 0.3), y1 - y0, Math.max(z1 - z0, 0.3)), trimM); m.position.set((x0+x1)/2, (y0+y1)/2, (z0+z1)/2); m.receiveShadow = true; root.add(m);
+      };
+      const cuts = r.openings.filter(o => o.wall === k).map(o => ({s:Math.max(0, o.at), e:Math.min(D.L, o.at + o.w), sill:o.type === 'window' ? (o.sill ?? 8) : 0, head:o.type === 'window' ? (o.head ?? 88) : o.type === 'open' ? r.h : 80, o})).sort((a, b) => a.s - b.s);
+      let cur = -T;
+      cuts.forEach(c => {
+        piece(cur, c.s, 0, r.h); piece(c.s, c.e, 0, c.sill); piece(c.s, c.e, c.head, r.h); cur = c.e;
+        if (c.o.type !== 'open') { trim(c.s - 3, c.s, c.sill, c.head + 3, 0.9); trim(c.e, c.e + 3, c.sill, c.head + 3, 0.9); trim(c.s - 3, c.e + 3, c.head, c.head + 3, 0.9); }
+        if (c.o.type === 'window') trim(c.s - 4, c.e + 4, c.sill - 1, c.sill, 3);
+        const mid = (c.s + c.e) / 2, P0 = [D.a[0] + D.u[0]*mid + D.n[0]*T/2, D.a[1] + D.u[1]*mid + D.n[1]*T/2], along = D.u[0] ? [c.e - c.s, 0.6] : [0.6, c.e - c.s];
+        if (c.o.type === 'window') {
+          B(root, P0[0], P0[1], along[0], along[1], c.sill, c.head, '#cfe0ea', {transparent:true, opacity:0.18, roughness:0.05, envMapIntensity:1, clippingPlanes:[clip]});
+          const sky = new THREE.Mesh(new THREE.PlaneGeometry(c.e - c.s + 40, c.head - c.sill + 40), new THREE.MeshBasicMaterial({map:tex('sky'), clippingPlanes:[clip]}));
+          const out = [D.a[0] + D.u[0]*mid + D.n[0]*(T + 30), D.a[1] + D.u[1]*mid + D.n[1]*(T + 30)];
+          sky.position.set(out[0], (c.sill + c.head) / 2, out[1]); sky.lookAt(out[0] - D.n[0], (c.sill + c.head) / 2, out[1] - D.n[1]); root.add(sky);
+          B(root, P0[0], P0[1], D.u[0] ? 1.4 : 1, D.u[0] ? 1 : 1.4, c.sill, c.head, '#f4f4f1', {clippingPlanes:[clip]});
+          if (RAL) { const L = new THREE.RectAreaLight(0xfff4e4, 2.2, c.e - c.s, c.head - c.sill); const ins = [D.a[0] + D.u[0]*mid - D.n[0]*0.5, D.a[1] + D.u[1]*mid - D.n[1]*0.5]; L.position.set(ins[0], (c.sill + c.head) / 2, ins[1]); L.lookAt(ins[0] - D.n[0] * 10, (c.sill + c.head) / 2 - 2, ins[1] - D.n[1] * 10); root.add(L); }
+        }
+        if (c.o.type === 'front') B(root, P0[0], P0[1], along[0] || 1.5, along[1] || 1.5, 0, 80, '#3a3f47', {clippingPlanes:[clip]});
+        if (c.o.type === 'closet') B(root, P0[0], P0[1], D.u[0] ? along[0] : 1.5, D.u[0] ? 1.5 : along[1], 0, 80, '#f7f5f1', {clippingPlanes:[clip]});
+      });
+      piece(cur, D.L + T, 0, r.h);
+    });
+  }
+  function dispose() { root.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); scene.remove(root); root = new THREE.Group(); scene.add(root); groups = []; }
+  function fit(top) {
+    camera.fov = 45; camera.updateProjectionMatrix();
+    const m = Math.max(room.w, room.d);
+    controls.target.set(room.w / 2, 0, room.d / 2);
+    if (top) camera.position.set(room.w / 2, m * 1.9, room.d / 2 + 0.01);
+    else camera.position.set(room.w / 2 + m * 0.85, m * 1.15, room.d / 2 + m * 1.2);
+    light();
+    controls.update();
+  }
+  function light() {
+    const win = room.openings.find(o => o.type === 'window');
+    let p = [room.w / 2 + 160, 340, room.d / 2 + 200];
+    if (win) { const c = win.at + win.w / 2; p = win.wall === 'N' ? [c, 150, -170] : win.wall === 'S' ? [c, 150, room.d + 170] : win.wall === 'W' ? [-170, 150, c] : [room.w + 170, 150, c]; }
+    sun.position.set(p[0], p[1], p[2]); sun.target.position.set(room.w / 2, 0, room.d / 2);
+    fill.position.set(room.w / 2, room.h - 12, room.d / 2);
+  }
+  function eye() {
+    if (!room) return;
+    const ins = 10, corners = [[ins, ins], [room.w - ins, ins], [ins, room.d - ins], [room.w - ins, room.d - ins]];
+    const pts = items.filter(i => i.x != null && !['rug','runner','bath mat','art','mirror','curtains'].includes(i.cat));
+    const score = c => { const tgt = [room.w - c[0], room.d - c[1]]; let near = 1e9, seen = 0; pts.forEach(i => { const dd = Math.hypot(i.x - c[0], i.z - c[1]) - Math.max(i.w, i.d) / 2; near = Math.min(near, dd); const v1 = [tgt[0] - c[0], tgt[1] - c[1]], v2 = [i.x - c[0], i.z - c[1]]; if ((v1[0]*v2[0] + v1[1]*v2[1]) > 0) seen++; }); return Math.min(near, 40) * 2 + seen * 6; };
+    const best = corners.slice().sort((a, b) => score(b) - score(a))[0];
+    camera.fov = 64; camera.updateProjectionMatrix();
+    camera.position.set(best[0], 60, best[1]); controls.target.set(room.w - best[0] * 1 + (best[0] < room.w / 2 ? -room.w * 0.1 : room.w * 0.1), 38, room.d - best[1] + (best[1] < room.d / 2 ? -room.d * 0.1 : room.d * 0.1));
+    controls.target.x = Math.min(room.w - 6, Math.max(6, controls.target.x)); controls.target.z = Math.min(room.d - 6, Math.max(6, controls.target.z));
+    cut = false; cutBtn.setAttribute('aria-pressed', 'false'); clip.constant = 500;
+    light(); controls.update();
+  }
+  function info() {
+    camera.updateMatrixWorld();
+    const v = new THREE.Vector3(), out = {pos:{x:camera.position.x, y:camera.position.y, z:camera.position.z}, target:{x:controls.target.x, z:controls.target.z}, fov:camera.fov, items:[], walls:[]};
+    const where = (x, y, z) => { v.set(x, y, z).project(camera); const vis = v.z < 1 && Math.abs(v.x) < 1.15 && Math.abs(v.y) < 1.2; return {vis, lr:v.x < -0.33 ? 'left' : v.x > 0.33 ? 'right' : 'center'}; };
+    items.forEach(i => { if (i.x == null) return; const w = where(i.x, (i.elev || 0) + i.h / 2, i.z); const dist = Math.hypot(i.x - camera.position.x, i.z - camera.position.z); out.items.push({i, vis:w.vis, lr:w.lr, dist}); });
+    const mids = {N:[room.w/2, room.d/2 - room.d/2], S:[room.w/2, room.d], W:[0, room.d/2], E:[room.w, room.d/2]};
+    Object.entries(mids).forEach(([k, m]) => { const w = where(m[0], 50, m[1]); out.walls.push({wall:k, vis:w.vis, lr:w.lr}); });
+    return out;
+  }
+  function snap() { renderer.render(scene, camera); return new Promise(r => renderer.domElement.toBlob(r, 'image/jpeg', 0.88)); }
+  function select(i) {
+    sel = i; if (helper) { scene.remove(helper); helper = null; }
+    bar.textContent = '';
+    if (!i) return;
+    const g = groups.find(x => x.userData.item === i); if (g) { helper = new THREE.BoxHelper(g, 0x2f5cff); scene.add(helper); }
+    const t = document.createElement('span'); t.className = 'vtag';
+    t.textContent = `${i.name} · ${Math.round(i.w)} × ${Math.round(i.d)} × ${Math.round(i.h)} in`;
+    bar.append(t);
+    if (editable && i.status !== 'fixed') {
+      const rb = document.createElement('button'); rb.className = 'btn'; rb.textContent = 'Rotate';
+      rb.onclick = () => { i.rot = ((i.rot || 0) + 90) % 360; g.rotation.y = i.rot * Math.PI / 180; helper.update(); onEdit && onEdit(i); };
+      bar.append(rb);
+    }
+  }
+  function show(r, list, opts) {
+    room = r; items = list; editable = !!(opts && opts.editable); onEdit = opts && opts.onEdit;
+    dispose(); buildShell(r);
+    list.forEach(i => { const g = itemMesh(i); groups.push(g); root.add(g); });
+    if (lastId !== r.id) { lastId = r.id; fit(false); }
+    if (sel && !list.includes(sel)) select(null); else select(sel);
+  }
+  cutBtn.onclick = () => { cut = !cut; cutBtn.setAttribute('aria-pressed', String(cut)); clip.constant = cut ? 44 : 500; };
+  topBtn.onclick = () => { if (room) fit(true); };
+  eyeBtn.onclick = () => eye();
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), floor = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hp = new THREE.Vector3();
+  let drag = null;
+  const aim = e => { const b = renderer.domElement.getBoundingClientRect(); ndc.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); ray.setFromCamera(ndc, camera); };
+  el.addEventListener('pointerdown', e => {
+    if (e.target !== renderer.domElement) return;
+    aim(e);
+    const hit = ray.intersectObjects(groups, true)[0];
+    if (!hit) return;
+    let o = hit.object; while (o && !o.userData.item) o = o.parent;
+    if (!o) return;
+    select(o.userData.item);
+    if (!editable || o.userData.item.status === 'fixed' || !ray.ray.intersectPlane(floor, hp)) return;
+    drag = {g:o, dx:o.position.x - hp.x, dz:o.position.z - hp.z}; controls.enabled = false;
+  }, true);
+  addEventListener('pointermove', e => { if (!drag) return; aim(e); if (ray.ray.intersectPlane(floor, hp)) { drag.g.position.x = Math.round(hp.x + drag.dx); drag.g.position.z = Math.round(hp.z + drag.dz); helper && helper.update(); } });
+  addEventListener('pointerup', () => { if (!drag) return; const i = drag.g.userData.item; i.x = drag.g.position.x; i.z = drag.g.position.z; drag = null; controls.enabled = true; onEdit && onEdit(i); });
+  const ro = new ResizeObserver(() => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); });
+  ro.observe(el);
+  (function loop() { controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
+  return {el, show, select, eye, info, snap};
+})();
+
+/* ---------- rendering ---------- */
+const content = document.getElementById('content'), stepsEl = document.getElementById('steps'), roombar = document.getElementById('roombar');
+const NAV = [['Floor plan', [0]], ['Rooms today', [1]], ['Design studio', [2, 4, 5]], ['Budget', [3]], ['Shop', [6]]];
+const ORDER = [0, 1, 2, 4, 5, 3, 6];
+const VNAME = {0:'Floor plan', 1:'Rooms today', 2:'Vision', 4:'Designs', 5:'Staging', 3:'Budget', 6:'Shop'};
+const inStudio = () => [2, 4, 5].includes(ui.step);
+function renderNav() {
+  stepsEl.innerHTML = NAV.map(([n, v], i) => `<button data-act="nav" data-i="${i}" ${v.includes(ui.step) ? 'aria-current="step"' : ''}><b>${i + 1}</b>${n}</button>`).join('');
+  roombar.style.display = ui.step === 0 || ui.step === 6 ? 'none' : '';
+  roombar.innerHTML = P.rooms.map(r => `<button class="chip" data-act="room" data-id="${esc(r.id)}" aria-pressed="${r.id === R().id}">${esc(r.name)}${r.approved ? ' ✓' : ''}</button>`).join('');
+}
+function studioBar(r) {
+  const done = {2:!!(r.vision.style || (r.vision.text && !/^Example, edit me/.test(r.vision.text))), 4:r.chosen != null, 5:!!r.approved};
+  return `<div class="substeps">${[[2,'Vision','How you use it and the look'],[4,'Designs','Iterate on layouts'],[5,'Staging','See it and approve']].map(([k, n, d], j) => `<button data-act="step" data-i="${k}" ${ui.step === k ? 'aria-current="step"' : ''}><b>${done[k] ? '✓' : j + 1}</b><span>${n}<small>${d}</small></span></button>`).join('<i aria-hidden="true">→</i>')}</div>`;
+}
+const thumbs = (list, key) => `<div class="thumbs">${list.filter(m => goodUrl(m.url)).map((m, k) => `<figure><img src="${esc(m.url)}" alt="" loading="lazy"><button class="btn" data-act="rmmedia" data-key="${key}" data-k="${k}" aria-label="Remove">✕</button></figure>`).join('')}</div>`;
+const busy = k => ui.busy === k ? 'disabled' : '';
+const label = (k, idle, work) => ui.busy === k ? work : idle;
+const foot = () => { const k = ORDER.indexOf(ui.step), pv = ORDER[k - 1], nx = ORDER[k + 1]; return `<div class="foot">${pv != null ? `<button class="btn" data-act="step" data-i="${pv}">Back: ${VNAME[pv]}</button>` : '<span></span>'}${nx != null ? `<button class="btn pri" data-act="step" data-i="${nx}">Next: ${VNAME[nx]}</button>` : ''}</div>`; };
+const ri = () => P.rooms.indexOf(R());
+
+function render() {
+  renderNav();
+  const r = R(), I = ri();
+  let h = '';
+  if (ui.step === 0) {
+    h = `<div class="grid"><div>${P.plan && goodUrl(P.plan) ? `<div class="card plan"><img src="${esc(P.plan)}" alt="Floor plan"></div>` : `<label class="drop">Upload your floor plan<br>(photo, sketch or listing image)<input type="file" accept="image/*" data-act="plan" style="max-width:260px;margin-top:10px"></label>`}</div>
+    <div class="card"><h2>Floor plan</h2><p class="mut">Upload a plan and Claude reads each room's size. Check the numbers, then add doors and windows per room in the next step.</p>
+      <div class="row"><label style="flex:1">Replace plan image<input type="file" accept="image/*" data-act="plan"></label></div>
+      <div class="row" style="margin-top:10px"><button class="btn pri" data-act="readplan" ${busy('plan')} ${P.plan ? '' : 'disabled'}>${label('plan', 'Read rooms from plan', 'Reading plan…')}</button></div>
+      <h3>Rooms</h3>
+      <table><thead><tr><th>Room</th><th class="num">Width</th><th class="num">Depth</th><th class="num">Ceiling</th><th></th></tr></thead><tbody>
+      ${P.rooms.map((x, k) => `<tr><td><input value="${esc(x.name)}" data-path="rooms.${k}.name" aria-label="Room name"></td><td class="n"><input type="number" value="${x.w}" data-path="rooms.${k}.w" aria-label="Width"></td><td class="n"><input type="number" value="${x.d}" data-path="rooms.${k}.d" aria-label="Depth"></td><td class="n"><input type="number" value="${x.h}" data-path="rooms.${k}.h" aria-label="Ceiling"></td><td><button class="btn" data-act="rmroom" data-k="${k}" aria-label="Remove room">✕</button></td></tr>`).join('')}
+      </tbody></table>
+      <div class="row" style="margin-top:10px"><button class="btn" data-act="addroom">Add room</button><button class="btn" data-act="newproject">Start a new project</button><button class="btn" data-act="sample">Load my apartment sample</button></div>
+      <p class="mut" style="margin-top:10px">Sizes in inches, interior wall to wall.</p></div></div>`;
+  }
+  if (ui.step === 1) {
+    const todayR = (r.renders || []).find(x => x.source === 'Room today'), photo1 = (r.photos.find(m => goodUrl(m.url)) || {}).url;
+    h = `<div class="grid"><div><div id="vslot"></div><p class="mut" style="margin-top:8px">Drag furniture to move it. Select a piece to rotate it.</p>
+      <div class="row" style="margin-top:8px"><button class="btn" data-act="eyeview">Photo view</button><button class="btn pri" data-act="realtoday" ${busy('rt')}>${label('rt', todayR ? 'Re-render photoreal' : 'Make it photoreal', 'Rendering… about 30 s')}</button></div>
+      <p class="mut" style="margin-top:6px">Photoreal renders your room as it is today, tidied and staged like a listing photo, from the current camera. Uses your Vercel AI credits.</p>
+      ${todayR ? `<h3>Today, staged</h3>${cmpHtml(photo1 || todayR.snap, photo1 ? 'Your photo' : '3D layout', todayR.url, 'Staged')}` : ''}</div>
+    <div class="card"><h2>${esc(r.name)} today</h2><p class="mut">Add photos or a walkthrough video. Claude lists the furniture with estimated sizes and places it in the model. Fix anything it gets wrong in the list below.</p>
+      ${thumbs(r.photos, 'photos')}
+      <div class="row" style="margin-top:10px"><label style="flex:1">Photos or video<input type="file" accept="image/*,video/*" multiple data-act="photos"></label></div>
+      <div class="row" style="margin-top:10px"><button class="btn pri" data-act="detect" ${busy('detect')} ${r.photos.length ? '' : 'disabled'}>${label('detect', r.items.some(i => i.status === 'existing') ? 'Re-detect furniture (replaces list)' : 'Detect furniture', 'Reading photos…')}</button></div>
+      <h3>Room</h3>
+      <div class="row"><label>Wall color<input type="color" value="${hex(r.wall)}" data-path="rooms.${I}.wall"></label>
+        <label>Floor<select data-path="rooms.${I}.floor">${['wood','tile','carpet'].map(f => `<option ${r.floor === f ? 'selected' : ''}>${f}</option>`).join('')}</select></label>
+        <label>Floor color<input type="color" value="${hex(r.floorColor || '#a98563')}" data-path="rooms.${I}.floorColor"></label>
+        <label class="n">Width<input type="number" value="${r.w}" data-path="rooms.${I}.w" style="width:80px"></label><label>Depth<input type="number" value="${r.d}" data-path="rooms.${I}.d" style="width:80px"></label></div>
+      <h3>Furniture and fixtures</h3>
+      <table><thead><tr><th>Item</th><th>Type</th><th class="num">W</th><th class="num">D</th><th class="num">H</th><th></th><th></th></tr></thead><tbody>
+      ${r.items.map((x, k) => `<tr><td><input value="${esc(x.name)}" data-path="rooms.${I}.items.${k}.name" aria-label="Name"></td><td><select data-path="rooms.${I}.items.${k}.cat" aria-label="Type">${CATS.map(c => `<option ${x.cat === c ? 'selected' : ''}>${c}</option>`).join('')}</select></td>
+        ${['w','d','h'].map(f => `<td class="n"><input type="number" value="${Math.round(x[f] * 10) / 10}" data-path="rooms.${I}.items.${k}.${f}" aria-label="${f}"></td>`).join('')}
+        <td><input type="color" value="${hex(x.color)}" data-path="rooms.${I}.items.${k}.color" aria-label="Color"></td><td><button class="btn" data-act="rmitem" data-k="${k}" aria-label="Remove">✕</button></td></tr>`).join('')}
+      </tbody></table>
+      <div class="row" style="margin-top:8px"><button class="btn" data-act="additem">Add item</button></div>
+      <details style="margin-top:14px"><summary><b>Doors and windows</b></summary>
+        <table><thead><tr><th>Wall</th><th>Type</th><th class="num">From</th><th class="num">Width</th><th></th></tr></thead><tbody>
+        ${r.openings.map((o, k) => `<tr><td><select data-path="rooms.${I}.openings.${k}.wall">${['N','E','S','W'].map(w => `<option ${o.wall === w ? 'selected' : ''}>${w}</option>`).join('')}</select></td><td><select data-path="rooms.${I}.openings.${k}.type">${['door','window','closet','front','open'].map(t => `<option ${o.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select></td><td class="n"><input type="number" value="${o.at}" data-path="rooms.${I}.openings.${k}.at"></td><td class="n"><input type="number" value="${o.w}" data-path="rooms.${I}.openings.${k}.w"></td><td><button class="btn" data-act="rmopen" data-k="${k}" aria-label="Remove">✕</button></td></tr>`).join('')}
+        </tbody></table><button class="btn" data-act="addopen" style="margin-top:8px">Add door or window</button>
+        <p class="mut">"From" is inches from the west end (north and south walls) or the north end (east and west walls).</p></details>
+    </div></div>`;
+  }
+  if (ui.step === 2) {
+    const v = r.vision, st = v.style, mode = v.mode || (v.inspo.length ? 'know' : 'explore'), q = v.quiz || {words:[], colors:[], life:[]};
+    const left = mode === 'know' ? `<div class="card"><h2>Your inspiration</h2><p class="mut">Add Pinterest screenshots, magazine pages, catalog pages (RH, CB2, Crate & Barrel) or photos of rooms you love. Claude reads them into a style profile.</p>
+      ${v.inspo.length ? thumbs(v.inspo, 'inspo') : '<div class="drop" style="min-height:180px">No inspiration yet</div>'}
+      <div class="row" style="margin-top:10px"><label style="flex:1">Add images<input type="file" accept="image/*" multiple data-act="inspo"></label></div>
+      <div class="row" style="margin-top:10px"><button class="btn pri" data-act="style" ${busy('style')}>${label('style', st ? 'Update style profile' : 'Build style profile', 'Reading inspiration…')}</button></div>
+    </div>` : `<div class="card"><h2>Find your style</h2><p class="mut">Not sure yet? Answer three quick questions and Claude suggests style directions that fit you and this room. Preview any of them in your room.</p>
+      ${QUIZ.map(([k, qn, opts]) => `<h3>${qn}</h3><div class="row">${opts.map(o => `<button class="chip" data-act="quiz" data-g="${k}" data-k="${esc(o)}" aria-pressed="${(q[k] || []).includes(o)}">${esc(o)}</button>`).join('')}</div>`).join('')}
+      <div class="row" style="margin-top:14px"><button class="btn pri" data-act="findstyles" ${busy('find')}>${label('find', v.matches && v.matches.length ? 'Suggest again' : 'Suggest styles for me', 'Finding styles…')}</button></div>
+      ${v.matches && v.matches.length ? `<h3>Suggested for you</h3><div class="styles">${v.matches.map(x => styleCard(r, x)).join('')}</div>` : ''}
+      <details style="margin-top:16px" ${v.matches && v.matches.length ? '' : 'open'}><summary><b>Browse all styles</b></summary><div class="styles" style="margin-top:10px">${STYLES.map(x => styleCard(r, x)).join('')}</div></details>
+    </div>`;
+    h = `<div class="row" style="margin-bottom:12px"><button class="chip" data-act="vmode" data-k="know" aria-pressed="${mode === 'know'}">I know my style</button><button class="chip" data-act="vmode" data-k="explore" aria-pressed="${mode === 'explore'}">Help me find it</button></div>
+    <div class="grid">${left}
+    <div class="card">      <h3 style="margin-top:0">Tell us about this room</h3>
+      <p class="mut">Talk it through: how you use the room, what bugs you, what you love, what has to stay. Claude turns it into your vision.</p>
+      <div class="row">${DICT ? `<button class="btn mic" data-act="dict" data-on="${ui.dictOn ? 'true' : 'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="dictlbl">${ui.dictOn ? 'Stop' : 'Dictate'}</span></button>` : '<span class="mut">Use your keyboard\'s mic to dictate here.</span>'}<button class="btn pri" data-act="writevision" ${busy('wv')}>${label('wv', 'Write my vision', 'Writing…')}</button></div>
+      <textarea id="transcript" style="margin-top:8px;min-height:90px" data-path="rooms.${I}.vision.transcript" placeholder="Example: This is where we hang out every night and watch TV. Two of us, sometimes friends over. I love the sectional and the rug. The corner by the door is a mess of shoes and baskets, and the TV on the dresser looks temporary.">${esc(v.transcript || '')}</textarea>
+      <div id="dictlive" class="mut" style="min-height:18px"></div>
+      <h3>Your vision</h3>
+      <textarea data-path="rooms.${I}.vision.text" placeholder="Claude writes this from what you said, or type it yourself.">${esc(v.text)}</textarea>
+${st ? `<h3>Style direction${st.name ? ': ' + esc(st.name) : ''}</h3><p>${esc(st.summary)}</p><div class="row">${(st.palette || []).map(c => `<span class="sw" style="background:${hex(c)}" title="${esc(colorName(c))}"></span>`).join('')}</div>
+        <div class="tags" style="margin-top:8px">${(st.keywords || []).concat(st.materials || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : '<h3>Style direction</h3><p class="mut">None yet. Build a profile from your inspiration or pick a style.</p>'}
+      <div class="row sp" style="margin-top:18px"><h3 style="margin:0">Keep, remove or replace</h3><button class="btn" data-act="recs" ${busy('recs')}>${label('recs', 'Ask Claude', 'Reviewing…')}</button></div>
+      <p class="mut">Checked pieces stay in every design and staging photo. Claude can recommend what to remove or replace based on your photos and vision.</p>
+      ${r.items.filter(x => x.status !== 'fixed').map(x => `<div class="krow"><label><input type="checkbox" data-keep="${esc(x.id)}" ${x.keep ? 'checked' : ''}>${esc(x.name)}${x.rec ? `<span class="rec ${esc(x.rec.action)}">${esc(x.rec.action)}</span>` : ''}</label>${x.rec && x.rec.reason ? `<div class="mut" style="margin-left:30px">${esc(x.rec.reason)}</div>` : ''}</div>`).join('') || '<p class="mut">No furniture listed for this room yet.</p>'}
+      ${v.missing && v.missing.length ? `<h3>What the room is missing</h3><div class="tags">${v.missing.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
+    </div></div>`;
+  }
+  if (ui.step === 3) {
+    const b = r.budget;
+    h = `<div class="grid"><div class="card"><h2>${esc(r.name)} budget</h2>
+      <div class="row"><label>Minimum ($)<input type="number" value="${b.min}" data-path="rooms.${I}.budget.min" style="width:130px"></label><label>Maximum ($)<input type="number" value="${b.max}" data-path="rooms.${I}.budget.max" style="width:130px"></label></div>
+      <h3>Tier by category</h3>
+      ${GROUPS.map(([g, n]) => `<div class="row sp" style="padding:6px 0;border-top:1px solid var(--line)"><b style="font-size:14px">${n}</b><div class="row">${P.tiers.map(t => `<button class="chip" data-act="tier" data-g="${g}" data-t="${t.id}" aria-pressed="${b.tiers[g] === t.id}">${esc(t.name)}</button>`).join('')}</div></div>`).join('')}
+      <h3>Sourcing</h3>
+      <label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-size:14px"><input type="checkbox" data-act="local" ${P.prefs.localFirst ? 'checked' : ''}>Prefer local and independent shops where it makes sense (art, vintage, plants, accent pieces)</label>
+      <div class="row" style="margin-top:8px"><label>ZIP code for local shops<input value="${esc(P.zip)}" data-path="zip" inputmode="numeric" style="width:140px"></label></div>
+      <label style="margin-top:8px">Never suggest (comma separated)<input value="${esc(P.prefs.exclude.join(', '))}" data-act="exclude"></label>
+    </div>
+    <div class="card"><div class="row sp"><h3 style="margin:0">Approved designs</h3><button class="btn pri" data-act="fitall" ${busy('fitall')}>${label('fitall', 'Fit all to budget', 'Re-sourcing…')}</button></div>
+      <p class="mut">Your approved look stays the same. Fitting swaps products and retailers to match each room's tiers and budget.</p>
+      ${P.rooms.map(x => { const o = x.chosen != null && x.options[x.chosen], tot = o ? o.items.filter(i => i.status === 'new').reduce((a, i) => a + (i.price || 0), 0) : 0; return `<div class="item" style="grid-template-columns:minmax(0,1fr) auto"><div><b style="font-size:14px">${esc(x.name)}</b><div class="mut">${o ? esc(o.title) + (x.approved ? ' · approved' : ' · not approved yet') + (x.fitAt ? ' · fitted' : '') : 'No design yet'}</div>${o ? `<div class="meter ${tot > x.budget.max ? 'over' : ''}" style="margin-top:6px"><i style="width:${Math.min(100, tot / Math.max(1, x.budget.max) * 100)}%"></i></div>` : ''}</div><div style="text-align:right">${o ? `<div class="num">${money(tot)} / ${money(x.budget.max)}</div><button class="btn" data-act="fit" data-id="${esc(x.id)}" ${busy('fit' + x.id)}>${label('fit' + x.id, 'Fit', '…')}</button>` : ''}</div></div>`; }).join('')}
+    </div>
+    <div class="card" style="grid-column:1/-1"><h3 style="margin-top:0">Tiers</h3><p class="mut">Edit the brands in each tier. Designs only pull from the tier you pick per category.</p>
+      <div class="tiers">${P.tiers.map((t, k) => `<div class="card" style="padding:12px"><b>${esc(t.name)}</b><div class="mut">${esc(t.note)}</div><label style="margin-top:6px">Brands<textarea style="min-height:70px" data-tierbrands="${k}">${esc(t.brands.join(', '))}</textarea></label></div>`).join('')}</div>
+    </div></div>`;
+  }
+  if (ui.step === 4) {
+    const k = Math.min(ui.opt[r.id] ?? r.chosen ?? 0, Math.max(0, r.options.length - 1)), o = r.options[k];
+    const total = o ? o.items.filter(x => x.status === 'new').reduce((a, x) => a + (x.price || 0), 0) : 0, over = o && total > r.budget.max;
+    h = `<div class="grid"><div>${o ? '<div id="vslot"></div>' : `<div class="drop">Generate design options for ${esc(r.name)} to see them here in 3D.</div>`}</div>
+    <div class="card"><div class="row sp"><h2>${esc(r.name)} designs</h2><button class="btn pri" data-act="gen" ${busy('gen')}>${label('gen', r.options.length ? 'Regenerate' : 'Generate 3 options', 'Designing…')}</button></div>
+      ${r.options.length ? `<div class="opts">${r.options.map((x, j) => `<button class="chip" data-act="opt" data-k="${j}" aria-pressed="${j === k}">${esc(x.title)}${r.chosen === j ? ' ✓' : ''}</button>`).join('')}</div>` : '<p class="mut">Uses your room, vision, inspiration, keep list, tiers and budget.</p>'}
+      ${o ? `<p>${esc(o.summary)}</p>
+        <div class="row sp"><b class="num">${money(total)} new pieces</b><span class="mut">Budget ${money(r.budget.min)} to ${money(r.budget.max)}</span></div>
+        <div class="meter ${over ? 'over' : ''}"><i style="width:${Math.min(100, total / Math.max(1, r.budget.max) * 100)}%"></i></div>
+        ${o.source === 'sample' ? '<div class="note">Sample design from the built-in generator. Prices are typical ranges, not live quotes.</div>' : o.source === 'curated' ? '<div class="note">Real products with links to each product page. Prices were checked Nov 29, 2026 and can change; some sizes are approximate. Add a screenshot of each product to show it in 3D and in staging.</div>' : '<div class="note">Prices are estimates. Links search the retailer for the piece.</div>'}
+        ${o.items.map((x, j) => itemRow(x, j, r)).join('')}
+        <div class="row" style="margin-top:14px"><button class="btn pri" data-act="choose" data-k="${k}">${r.chosen === k ? 'Chosen design ✓' : 'Use this design'}</button></div>` : ''}
+    </div></div>`;
+  }
+  if (ui.step === 5) {
+    const src = stageSrc(r), renders = r.renders || [], cur = renders.find(x => x.id === ui.shot[r.id]) || renders[0];
+    const beforeKey = ui.before[r.id] || 'model', photo = r.photos[0];
+    const beforeUrl = cur ? (beforeKey === 'model' ? cur.snap : beforeKey) : null;
+    const openai = ui.model.startsWith('openai/');
+    h = `<div class="grid"><div><div id="vslot"></div><p class="mut" style="margin-top:8px">Frame the shot like a listing photo: Eye level, then orbit or zoom. Drag furniture to adjust. The render follows this camera, layout and every size.</p></div>
+    <div class="card"><h2>Staging photos</h2><p class="mut">Turn the room as it is today, or any design option, into a listing-quality photo.</p>
+      <h3>Stage</h3><div class="row">${[['today', 'Room today']].concat(r.options.map((o, j) => [String(j), o.title + (r.chosen === j ? ' ✓' : '')])).map(([k, n]) => `<button class="chip" data-act="src" data-k="${k}" aria-pressed="${src.key === k}">${esc(n)}</button>`).join('')}</div>
+      ${!r.options.length ? '<p class="mut" style="margin-top:6px">Generate options in Designs to stage them.</p>' : ''}
+      <h3>Light</h3><div class="row">${[['day','Daylight'],['evening','Evening']].map(([k, n]) => `<button class="chip" data-act="mood" data-k="${k}" aria-pressed="${ui.mood === k}">${n}</button>`).join('')}</div>
+      <div class="row" style="margin-top:12px"><label>Image model<select data-act="model">${(IS_WEB ? [['google/gemini-3.1-flash-image','Nano Banana 2 (about 7¢)'],['google/gemini-3-pro-image','Nano Banana Pro (about 13¢)']] : [['openai/gpt-image-2','GPT Image 2'],['bfl/flux-3-image','FLUX 3 Image (about 5¢)'],['bytedance/seedream-5.5','Seedream 5.5 (about 2¢)']]).map(([k, n]) => `<option value="${k}" ${ui.model === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+        ${openai ? `<label>Quality<select data-act="quality">${['low','medium','high'].map(q => `<option ${ui.quality === q ? 'selected' : ''}>${q}</option>`).join('')}</select></label>` : ''}</div>
+      <div class="row" style="margin-top:12px"><button class="btn pri" data-act="render" ${busy('render')}>${label('render', 'Render staging photo', 'Rendering… about 30 s')}</button><button class="btn" data-act="copyprompt">Copy prompt</button></div>
+      ${r.approved ? `<div class="approved">Approved: ${esc(r.approved.name || '')}. ${nextRoom(r) ? `<button class="btn" data-act="nextroom">Next room: ${esc(nextRoom(r).name)}</button>` : `<button class="btn pri" data-act="step" data-i="3">All rooms approved. Go to Budget</button>`} <button class="btn" data-act="unapprove">Undo</button></div>` : `<div class="row" style="margin-top:12px"><button class="btn pri" data-act="approve">Approve ${esc(src.name)}</button><span class="mut">Approving locks this design for Budget and Shop.</span></div>`}
+      <p class="mut" style="margin-top:8px">Renders run on your connected Vercel AI Gateway and use its credits. The image model follows your layout, sizes and colors but invents small details, so buy from the 3D sizes and the list, not the picture.</p>
+      ${cur ? `<h3>${esc(cur.source)} · ${esc(cur.mood === 'evening' ? 'Evening' : 'Daylight')}</h3>
+        <div class="cmp" style="--cut:50%">${beforeUrl && goodUrl(beforeUrl) ? `<img src="${esc(beforeUrl)}" alt="Before">` : ''}<div class="after"><img src="${esc(cur.url)}" alt="Staged render"></div><div class="bar"></div><span class="lb" style="left:8px">${beforeKey === 'model' ? '3D layout' : 'Your photo'}</span><span class="lb" style="right:8px">Staged</span><input type="range" min="0" max="100" value="50" class="cmpr" aria-label="Compare before and after"></div>
+        <div class="row" style="margin-top:8px"><span class="mut">Compare with</span><button class="chip" data-act="before" data-k="model" aria-pressed="${beforeKey === 'model'}">3D layout</button>${r.photos.slice(0, 4).filter(m => goodUrl(m.url)).map((m, j) => `<button class="chip" data-act="before" data-k="${esc(m.url)}" aria-pressed="${beforeKey === m.url}">Photo ${j + 1}</button>`).join('')}<button class="btn" data-act="rmrender" data-k="${esc(cur.id)}">Delete</button></div>
+        ${IS_WEB && src.key !== 'today' ? `<div class="row" style="margin-top:10px"><button class="btn pri" data-act="findprod" data-k="${esc(cur.id)}" ${busy('fp')}>${label('fp', 'Find real products in this photo', 'Searching…')}</button><span class="mut">Reverse image search on each new piece</span></div>
+          ${Object.entries(ui.matches || {}).map(([id, m]) => { const it3 = findItem(r, id); if (!it3) return ''; return `<div class="card" style="margin-top:10px;padding:12px"><div class="row">${m.crop ? `<img src="${esc(m.crop)}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px">` : ''}<div><b style="font-size:14px">${esc(it3.name)}</b>${m.best ? `<div class="mut">Looks like: ${esc(m.best)}</div>` : ''}</div></div>
+            ${m.list.length ? m.list.map((p, n) => `<div class="row sp" style="padding:6px 0;border-top:1px solid var(--line)"><div style="display:flex;gap:8px;align-items:center;min-width:0">${p.img && /^https:/.test(p.img) ? `<img src="${esc(p.img)}" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:6px" referrerpolicy="no-referrer">` : ''}<div style="min-width:0"><a href="${esc(p.url)}" target="_blank" rel="noopener" style="font-size:14px">${esc(p.title || domainOf(p.url))}</a><div class="mut">${esc(retailerOf(domainOf(p.url)))}</div></div></div><button class="btn" data-act="usematch" data-id="${esc(id)}" data-n="${n}">Use</button></div>`).join('') : `<p class="mut" style="margin:6px 0 0">${m.error ? 'Search failed for this piece.' : 'No store pages found. Try Swap, or paste a product link in Designs.'}</p>`}</div>`; }).join('')}` : ''}
+        ${renders.length > 1 ? `<div class="gal">${renders.map(x => `<button data-act="shot" data-k="${esc(x.id)}" aria-pressed="${x === cur}" aria-label="${esc(x.source)}"><img src="${esc(x.url)}" alt=""></button>`).join('')}</div>` : ''}` : '<div class="drop" style="min-height:180px;margin-top:14px">Your staging photos appear here</div>'}
+    </div></div>`;
+  }
+  if (ui.step === 6) {
+    const lines = [];
+    P.rooms.forEach(x => { const o = x.chosen != null && x.options[x.chosen]; if (o) o.items.filter(i => i.status === 'new').forEach(i => lines.push({room:x.name, i})); });
+    const byShop = {};
+    lines.forEach(l => { (byShop[l.i.retailer || 'Other'] = byShop[l.i.retailer || 'Other'] || []).push(l); });
+    const total = lines.reduce((a, l) => a + (l.i.price || 0), 0), bought = lines.filter(l => l.i.bought).reduce((a, l) => a + (l.i.price || 0), 0);
+    h = `<div class="card"><div class="row sp"><h2>Shopping list</h2><button class="btn" data-act="copy">Copy list</button></div>
+      ${lines.length ? `<div class="row sp"><b class="num">${money(total)} across ${lines.length} pieces</b><span class="mut num">${money(bought)} bought</span></div>
+      <div class="meter"><i style="width:${total ? bought / total * 100 : 0}%"></i></div>
+      <div class="note">Checkout happens on each store's site. Local shop links open a map search near your ZIP.</div>
+      ${Object.entries(byShop).map(([shop, ls]) => `<h3>${esc(shop)} <span class="mut num">${money(ls.reduce((a, l) => a + (l.i.price || 0), 0))}</span></h3>
+        ${ls.map(l => `<div class="item"><input type="checkbox" data-bought="${esc(l.i.id)}" ${l.i.bought ? 'checked' : ''} aria-label="Bought"><div style="display:flex;gap:10px">${l.i.photo && goodUrl(l.i.photo) ? `<img class="pth" src="${esc(l.i.photo)}" alt="" style="width:44px;height:44px;border-radius:8px;object-fit:cover">` : ''}<div><b style="font-size:14px">${esc(l.i.name)}</b><div class="mut">${esc(l.room)} · ${Math.round(l.i.w)} × ${Math.round(l.i.d)} × ${Math.round(l.i.h)} in · <a href="${esc(shopLink(l.i))}" target="_blank" rel="noopener">${isReal(l.i) ? 'Product page' : l.i.retailer === 'Local shop' ? 'Find nearby' : 'Shop'}</a></div></div></div><span class="num">${money(l.i.price)}</span></div>`).join('')}`).join('')}`
+      : '<p class="mut">No approved designs yet. Approve a staging for each room in the Design studio.</p>'}
+    </div>`;
+  }
+  if (inStudio()) { ui.ds = ui.step; h = studioBar(r) + h; }
+  content.innerHTML = h + foot();
+  mountViewer();
+}
+function cmpHtml(before, bl, after, al) {
+  return `<div class="cmp" style="--cut:50%">${before && goodUrl(before) ? `<img src="${esc(before)}" alt="${esc(bl)}">` : ''}<div class="after"><img src="${esc(after)}" alt="${esc(al)}"></div><div class="bar"></div><span class="lb" style="left:8px">${esc(bl)}</span><span class="lb" style="right:8px">${esc(al)}</span><input type="range" min="0" max="100" value="50" class="cmpr" aria-label="Compare"></div>`;
+}
+function itemRow(x, j, r) {
+  const tag = x.status === 'fixed' ? 'Built-in' : x.status === 'existing' ? 'You own this' : esc(x.retailer || '');
+  const alts = ui.alts[x.id];
+  return `<div class="item">${x.photo && goodUrl(x.photo) ? `<img class="pth" src="${esc(x.photo)}" alt="">` : `<span class="sw" style="background:${hex(x.color)}"></span>`}<div><b style="font-size:14px">${esc(x.name)}</b><div class="mut">${tag} · ${Math.round(x.w)} × ${Math.round(x.d)} × ${Math.round(x.h)} in${x.status === 'new' ? ` · <a href="${esc(shopLink(x))}" target="_blank" rel="noopener">${isReal(x) ? 'Product page' : x.retailer === 'Local shop' ? 'Find nearby' : 'Shop'}</a>` : ''}${x.look ? `<br>${esc(x.look)}` : ''}</div>
+      ${x.status === 'new' ? `<div class="row" style="margin-top:6px"><label class="btn" style="display:inline-flex;align-items:center;font-size:13px;min-height:34px">${busy('ph' + x.id) ? 'Reading photo…' : x.photo ? 'Replace product photo' : 'Add product photo'}<input type="file" accept="image/*" data-act="itemphoto" data-id="${esc(x.id)}" style="display:none"></label><input placeholder="Paste product page link" value="${esc(x.url || '')}" data-act="itemurl" data-id="${esc(x.id)}" style="flex:1;min-width:160px;font-size:14px"></div>` : ''}</div>
+    <div class="row" style="justify-content:flex-end">${x.status === 'new' ? `<span class="num">${money(x.price)}</span><button class="btn" data-act="swap" data-k="${j}" ${busy('swap' + x.id)}>${label('swap' + x.id, 'Swap', '…')}</button>` : ''}</div>
+    ${alts ? `<div class="alts">${alts.map((a, n) => `<div class="row sp"><span style="font-size:14px">${esc(a.name)} <span class="mut">· ${esc(a.retailer)} · ${money(a.price)}</span></span><button class="btn" data-act="pickalt" data-k="${j}" data-n="${n}">Use</button></div>`).join('')}<button class="btn" data-act="closealt" data-k="${j}">Keep current</button></div>` : ''}</div>`;
+}
+const isReal = i => typeof i.url === 'string' && /^https:\/\/[^\s"'<>]+$/.test(i.url);
+function shopLink(i) {
+  if (isReal(i)) return i.url;
+  const q = i.search || i.name;
+  if (i.retailer === 'Local shop') return 'https://www.google.com/maps/search/' + encodeURIComponent(q + (P.zip ? ' near ' + P.zip : ' near me'));
+  const key = Object.keys(DOMAINS).find(k => (i.retailer || '').toLowerCase().startsWith(k.toLowerCase()));
+  return 'https://www.google.com/search?q=' + encodeURIComponent((key ? 'site:' + DOMAINS[key] + ' ' : (i.retailer || '') + ' ') + q);
+}
+function mountViewer() {
+  const slot = document.getElementById('vslot');
+  if (!slot) return;
+  slot.append(V.el);
+  const r = R();
+  if (ui.step === 1) V.show(r, r.items, {editable:true, onEdit:() => save()});
+  if (ui.step === 4) { const k = Math.min(ui.opt[r.id] ?? r.chosen ?? 0, r.options.length - 1); V.show(r, r.options[k].items, {editable:true, onEdit:() => save()}); }
+  if (ui.step === 5) { V.show(r, stageSrc(r).items, {editable:true, onEdit:() => save()}); if (!ui.eyed[r.id]) { ui.eyed[r.id] = 1; V.eye(); } }
+}
+const refreshViewer = () => { if (document.getElementById('vslot')) mountViewer(); };
+
+/* ---------- actions ---------- */
+function setPath(path, val) {
+  const ks = path.split('.'); let o = P;
+  for (let k = 0; k < ks.length - 1; k++) o = o[ks[k]];
+  o[ks[ks.length - 1]] = val;
+}
+content.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.path && t.type !== 'file') {
+    const v = t.type === 'number' ? Number(t.value) || 0 : t.value;
+    setPath(t.dataset.path, v); save();
+    if (t.type === 'color' || t.tagName === 'SELECT') refreshViewer();
+  }
+  if (t.classList.contains('cmpr')) { t.parentElement.style.setProperty('--cut', t.value + '%'); return; }
+  if (t.dataset.act === 'model') { ui.model = t.value; render(); return; }
+  if (t.dataset.act === 'quality') { ui.quality = t.value; return; }
+  if (t.dataset.tierbrands) { P.tiers[+t.dataset.tierbrands].brands = t.value.split(',').map(s => s.trim()).filter(Boolean); save(); }
+  if (t.dataset.act === 'itemurl') { const it2 = findItem(R(), t.dataset.id); if (it2) { it2.url = t.value.trim(); save(); } return; }
+  if (t.dataset.act === 'exclude') { P.prefs.exclude = t.value.split(',').map(s => s.trim()).filter(Boolean); save(); }
+});
+content.addEventListener('change', async e => {
+  const t = e.target, r = R();
+  if (t.dataset.path && t.type === 'number') { refreshViewer(); if (ui.step === 0) renderNav(); }
+  if (t.dataset.path && /\.name$/.test(t.dataset.path)) renderNav();
+  if (t.dataset.keep) { const x = r.items.find(i => i.id === t.dataset.keep); if (x) { x.keep = t.checked; save(); } }
+  if (t.dataset.bought) { P.rooms.forEach(x => x.options.forEach(o => o.items.forEach(i => { if (i.id === t.dataset.bought) i.bought = t.checked; }))); save(); render(); }
+  if (t.dataset.act === 'local') { P.prefs.localFirst = t.checked; save(); }
+  if (t.type === 'file' && t.files.length) {
+    const files = [...t.files];
+    if (t.dataset.act === 'plan') { P.plan = await store(await shrink(files[0], 1800)); save(); render(); }
+    if (t.dataset.act === 'photos') { saveEl.textContent = 'Processing media…'; await addMedia(files, r.photos); save(); render(); }
+    if (t.dataset.act === 'inspo') { await addMedia(files, r.vision.inspo); save(); render(); }
+    if (t.dataset.act === 'itemphoto') { const it2 = findItem(r, t.dataset.id); if (it2) await run('ph' + it2.id, () => productPhoto(r, it2, files[0])); }
+  }
+});
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]');
+  if (!b || b.tagName === 'INPUT') return;
+  const a = b.dataset.act, r = R(), k = +b.dataset.k;
+  if (a === 'dict') {
+    if (!DICT) return;
+    if (DICT.active()) { DICT.stop().catch(() => {}); return; }
+    ui.dictRoom = r.id;
+    DICT.start().catch(err => { ui.dictOn = false; flash(err && err.code === 'not_granted' ? 'Microphone not allowed. You can type instead.' : err && err.code === 'unavailable' ? 'Dictation is not available here. You can type instead.' : err && err.code === 'rate_limited' ? 'Dictation is busy. Try again shortly.' : 'Dictation stopped.'); });
+    return;
+  }
+  if (a === 'step') { ui.step = +b.dataset.i; render(); scrollTo({top:0}); return; }
+  if (a === 'nav') { const v = NAV[+b.dataset.i][1]; ui.step = v.length > 1 ? (ui.ds ?? v[0]) : v[0]; render(); scrollTo({top:0}); return; }
+  if (a === 'room') { ui.room = b.dataset.id; V.select(null); render(); return; }
+  if (a === 'addroom') { P.rooms.push(blankRoom('New room', 120, 120)); save(); render(); }
+  if (a === 'rmroom') { if (P.rooms.length > 1) { P.rooms.splice(k, 1); ui.room = P.rooms[0].id; save(); render(); } }
+  if (a === 'newproject') { if (b.dataset.sure) { P = sampleProject(); P.rooms = [blankRoom('Living room', 180, 150)]; P.name = 'New project'; ui.room = P.rooms[0].id; save(); render(); } else { b.dataset.sure = '1'; b.textContent = 'Tap again to clear everything'; } return; }
+  if (a === 'sample') { P = sampleProject(); ui.room = 'bed1'; save(); render(); }
+  if (a === 'rmmedia') { const list = b.dataset.key === 'photos' ? r.photos : r.vision.inspo; list.splice(k, 1); save(); render(); }
+  if (a === 'rmitem') { r.items.splice(k, 1); save(); render(); }
+  if (a === 'additem') { const n = it({name:'New item', cat:'other', w:24, d:24, h:30, color:'#b8b2a8', x:null, z:null}); r.items.push(n); autoPlace(r, r.items); save(); render(); }
+  if (a === 'addopen') { r.openings.push({wall:'N', at:20, w:30, type:'door'}); save(); render(); }
+  if (a === 'rmopen') { r.openings.splice(k, 1); save(); render(); }
+  if (a === 'tier') { r.budget.tiers[b.dataset.g] = b.dataset.t; save(); render(); }
+  if (a === 'opt') { ui.opt[r.id] = k; V.select(null); render(); }
+  if (a === 'choose') { r.chosen = k; save(); render(); }
+  if (a === 'closealt') { const o = r.options[ui.opt[r.id] ?? r.chosen ?? 0]; delete ui.alts[o.items[k].id]; render(); }
+  if (a === 'pickalt') { const o = r.options[ui.opt[r.id] ?? r.chosen ?? 0], cur = o.items[k], alt = ui.alts[cur.id][+b.dataset.n]; delete ui.alts[cur.id]; Object.assign(alt, {x:cur.x, z:cur.z, rot:cur.rot, elev:cur.elev, id:uid()}); o.items[k] = alt; save(); render(); }
+  if (a === 'copy') {
+    const txt = P.rooms.filter(x => x.chosen != null && x.options[x.chosen]).map(x => x.name + '\n' + x.options[x.chosen].items.filter(i => i.status === 'new').map(i => `- ${i.name} (${i.retailer}) ${money(i.price)} ${shopLink(i)}`).join('\n')).join('\n\n');
+    try { await navigator.clipboard.writeText(txt); b.textContent = 'Copied'; } catch(err) { b.textContent = 'Copy blocked here'; }
+    return;
+  }
+  if (a === 'src') { ui.src[r.id] = b.dataset.k; V.select(null); render(); return; }
+  if (a === 'mood') { ui.mood = b.dataset.k; render(); return; }
+  if (a === 'shot') { ui.shot[r.id] = b.dataset.k; render(); return; }
+  if (a === 'before') { ui.before[r.id] = b.dataset.k; render(); return; }
+  if (a === 'rmrender') { r.renders = (r.renders || []).filter(x => x.id !== b.dataset.k); save(); render(); return; }
+  if (a === 'copyprompt') { try { await navigator.clipboard.writeText(stagingPrompt(r)); b.textContent = 'Prompt copied'; } catch(err) { b.textContent = 'Copy blocked here'; } return; }
+  if (a === 'eyeview') { V.eye(); return; }
+  if (a === 'findprod') { const rd = (r.renders || []).find(x => x.id === b.dataset.k); if (rd) { ui.matches = {}; await run('fp', () => findProducts(r, rd)); } return; }
+  if (a === 'usematch') { await run('um', () => useMatch(r, b.dataset.id, +b.dataset.n)); return; }
+  if (a === 'writevision') { if (DICT && DICT.active()) await DICT.stop().catch(() => {}); await run('wv', () => writeVision(r)); return; }
+  if (a === 'approve') { const src = stageSrc(r), cur = (r.renders || []).find(x => x.id === ui.shot[r.id]) || (r.renders || [])[0]; r.approved = {key:src.key, name:src.name, render:cur ? cur.id : null, at:Date.now()}; if (src.key !== 'today') r.chosen = +src.key; save(); render(); return; }
+  if (a === 'unapprove') { r.approved = null; save(); render(); return; }
+  if (a === 'nextroom') { const n = nextRoom(r); if (n) { ui.room = n.id; ui.step = 2; V.select(null); render(); scrollTo({top:0}); } return; }
+  if (a === 'fit') { const t = P.rooms.find(x => x.id === b.dataset.id); if (t) await run('fit' + t.id, () => resource(t)); return; }
+  if (a === 'fitall') { await run('fitall', async () => { for (const t of P.rooms) if (t.chosen != null && t.options[t.chosen]) await resource(t); }); return; }
+  if (a === 'realtoday') { const prev = ui.src[r.id]; ui.src[r.id] = 'today'; try { await run('rt', () => stage(r)); } finally { if (prev === undefined) delete ui.src[r.id]; else ui.src[r.id] = prev; } return; }
+  if (a === 'vmode') { r.vision.mode = b.dataset.k; save(); render(); return; }
+  if (a === 'quiz') { const q = r.vision.quiz = r.vision.quiz || {words:[], colors:[], life:[]}, g = b.dataset.g, k = b.dataset.k; q[g] = q[g] || []; q[g] = q[g].includes(k) ? q[g].filter(x => x !== k) : q[g].concat(k); save(); render(); return; }
+  if (a === 'pickstyle') { const x = styleByKey(r, b.dataset.k); if (x) { pickStyle(r, x); save(); render(); } return; }
+  if (a === 'findstyles') await run('find', () => findStyles(r));
+  if (a === 'preview') { const x = styleByKey(r, b.dataset.k); if (x) await run('pv' + x.key, () => previewStyle(r, x)); }
+  if (a === 'recs') await run('recs', () => recommend(r));
+  if (a === 'render') await run('render', () => stage(r));
+  if (a === 'readplan') await run('plan', readPlan);
+  if (a === 'detect') await run('detect', () => detect(r));
+  if (a === 'style') await run('style', () => buildStyle(r));
+  if (a === 'gen') await run('gen', () => generate(r));
+  if (a === 'swap') { const o = r.options[ui.opt[r.id] ?? r.chosen ?? 0]; await run('swap' + o.items[k].id, () => swap(r, o.items[k])); }
+});
+async function run(key, fn) {
+  ui.busy = key; render();
+  try { await fn(); }
+  catch(err) {
+    const c = err && err.code;
+    flash(c === 'rate_limited' ? 'Claude is busy. Try again in a minute.'
+      : err && err.message === 'offline' ? 'Claude is not available in this view.'
+      : c === 'no_mcp' || c === 'not_granted' || c === 'capability_disabled' ? 'Connectors are not available in this view. Use Copy prompt with any image tool.'
+      : c === 'server_not_connected' ? 'Add the Vercel connector in claude.ai Settings, Connectors, then try again.'
+      : c === 'needs_reauth' ? 'Reconnect Vercel in claude.ai Settings, Connectors.'
+      : c === 'not_in_manifest' || c === 'approval_required' || c === 'consent_required' ? 'Rendering needs your OK to use Vercel. Tap Render again and allow it.'
+      : c === 'no_team' ? 'No Vercel team found for AI Gateway.'
+      : c === 'no_image' ? 'The image model answered without an image. Try another model.'
+      : c === 'tool_error' ? 'The image model refused: ' + String(err.message || '').slice(0, 160)
+      : c === 'web_error' ? (err.error === 'missing_key' ? 'Reverse image search needs GOOGLE_VISION_API_KEY set in Vercel.' : err.status === 401 || err.status === 403 ? 'Sign in to Vercel to use this app.' : 'Server error: ' + String(err.message || '').slice(0, 160))
+      : 'That did not work. Try again.');
+  }
+  ui.busy = ''; save(); render();
+}
+function flash(msg) { aiEl.textContent = msg; setTimeout(() => setAI(), 6000); }
+
+/* ---------- AI flows ---------- */
+async function readPlan() {
+  const j = await ask('Read this apartment or house floor plan. List each room with interior dimensions in inches: width is west to east, depth is north to south (top of the image is north). Use the labeled dimensions; estimate from scale where a dimension is missing. Skip closets under 30 in deep and hallways. Return JSON only: {"rooms":[{"name":"","width_in":0,"depth_in":0}]}', [P.plan]);
+  const rooms = (j.rooms || []).filter(x => x && x.name).map(x => blankRoom(String(x.name).slice(0, 40), num(x.width_in, 120), num(x.depth_in, 120)));
+  if (rooms.length) { P.rooms = rooms; ui.room = rooms[0].id; }
+}
+async function detect(r) {
+  const j = await ask(`You are measuring a room for an interior design app. ${roomBrief(r)} From these photos (frames may come from a walkthrough video), list every piece of furniture, lighting, rug and wall decor in the room now. Ignore clothes, clutter and small loose items. Estimate real sizes in inches. Choose the wall each piece sits against (north, south, east, west, or center) using the windows and doors as landmarks, and its position along that wall as a percent (0 = west end for north/south walls, 0 = north end for east/west walls). Also give the wall paint color and floor type. Return JSON only: {"wall_color_hex":"#rrggbb","floor":"wood|carpet|tile","items":[{"name":"","category":"one of: ${CATS.join(', ')}","width_in":0,"depth_in":0,"height_in":0,"color_hex":"#rrggbb","wall":"north","position_pct":50,"elevation_in":0}]}`, r.photos.map(p => p.url));
+  const fixed = r.items.filter(i => i.status === 'fixed');
+  const found = (j.items || []).map(o => {
+    const i = normItem(o, r, 'existing'); i.x = null; i.z = null;
+    const pct = Math.min(100, Math.max(0, Number(o.position_pct) || 50)) / 100, wl = String(o.wall || '').toLowerCase();
+    if (wl === 'north') { i.x = pct * r.w; i.z = i.d / 2 + 1; i.rot = 0; }
+    if (wl === 'south') { i.x = pct * r.w; i.z = r.d - i.d / 2 - 1; i.rot = 180; }
+    if (wl === 'west') { i.z = pct * r.d; i.x = i.d / 2 + 1; i.rot = 90; }
+    if (wl === 'east') { i.z = pct * r.d; i.x = r.w - i.d / 2 - 1; i.rot = 270; }
+    if (wl === 'center') { i.x = r.w / 2; i.z = r.d / 2; }
+    if (i.x != null) { i.x = Math.min(r.w - 2, Math.max(2, i.x)); i.z = Math.min(r.d - 2, Math.max(2, i.z)); }
+    return i;
+  });
+  r.items = fixed.concat(autoPlace(r, found));
+  if (/^#[0-9a-f]{6}$/i.test(j.wall_color_hex || '')) r.wall = j.wall_color_hex;
+  if (['wood','tile','carpet'].includes(j.floor)) r.floor = j.floor;
+}
+async function buildStyle(r) {
+  const j = await ask(`Interior design brief for a ${r.name}. Owner's description: "${r.vision.text || 'none given'}". The images are the owner's inspiration. Describe the style they are drawn to. Return JSON only: {"summary":"two plain sentences","keywords":["6 short style words"],"palette":["5 hex colors"],"materials":["4 to 5 materials"]}`, r.vision.inspo.map(m => m.url));
+  r.vision.style = {summary:String(j.summary || '').slice(0, 400), keywords:(j.keywords || []).slice(0, 8).map(String), palette:(j.palette || []).filter(c => /^#[0-9a-f]{6}$/i.test(c)).slice(0, 6), materials:(j.materials || []).slice(0, 6).map(String)};
+}
+function tierText(r) {
+  return GROUPS.map(([g, n]) => { const t = P.tiers.find(x => x.id === r.budget.tiers[g]) || P.tiers[1]; return `${n}: ${t.name} tier, retailers ${t.brands.join(', ')}`; }).join('. ');
+}
+async function generate(r) {
+  if (!AI) { r.options = sampleOptions(r); ui.opt[r.id] = 0; return; }
+  const kept = r.items.filter(i => i.status === 'fixed' || i.keep);
+  const keptTxt = kept.map(i => `${i.name} (${i.cat}, ${i.w}x${i.d}x${i.h} in at x ${Math.round(i.x)}, z ${Math.round(i.z)}, rot ${i.rot}${i.status === 'fixed' ? ', built-in' : ''})`).join('; ') || 'nothing';
+  const st = r.vision.style;
+  const prompt = `You are an interior designer. Design 3 distinct options for this room. ${roomBrief(r)}
+Keep these pieces exactly where they are: ${keptTxt}.
+${r.items.some(i => i.rec && i.rec.action === 'replace') ? 'Replace with a better piece of the same type: ' + r.items.filter(i => i.rec && i.rec.action === 'replace').map(i => i.name).join(', ') + '.' : ''} ${r.items.some(i => i.rec && i.rec.action === 'remove') ? 'Removed from the room: ' + r.items.filter(i => i.rec && i.rec.action === 'remove').map(i => i.name).join(', ') + '.' : ''}
+Owner's vision: "${r.vision.text || 'not given'}". ${st ? `Style profile: ${st.summary} Keywords: ${st.keywords.join(', ')}. Palette: ${st.palette.join(', ')}. Materials: ${st.materials.join(', ')}.` : ''}
+Budget for new pieces: $${r.budget.min} to $${r.budget.max} total. Stay inside the maximum.
+Sourcing by category. ${tierText(r)}. Use only those retailers for each category.${P.prefs.localFirst ? ` Where it suits the piece (art, vintage, plants, accent pieces), you may use retailer "Local shop" with a search_query that would find it at independent stores${P.zip ? ' near ' + P.zip : ''}.` : ''} Never use ${P.prefs.exclude.join(', ') || 'marketplaces'}.
+Each option needs a complete layout: place every new piece with x_in and z_in as its center (x from the west wall, z from the north wall), rot_deg 0 means its back is against the north wall facing south, 90 back against west wall facing east, 180 back against south wall, 270 back against east wall. Keep doorways and closet fronts clear, leave 30 in walkways, don't overlap kept pieces. Table lamps get elevation_in equal to the surface they sit on; wall art gets elevation_in for its bottom edge. Give realistic current prices for the named retailer. Include rugs, lighting, wall decor and textiles, not only furniture.
+Return JSON only: {"options":[{"title":"2 to 3 words","summary":"one sentence","items":[${ITEM_SCHEMA}]}]}`;
+  let j;
+  try { j = await ask(prompt, (r.vision.inspo || []).slice(0, 3).map(m => m.url)); }
+  catch(err) { if (err && err.code === 'rate_limited') throw err; r.options = sampleOptions(r); ui.opt[r.id] = 0; flash('Claude could not finish the designs, so these are sample designs.'); return; }
+  const opts = (j.options || []).slice(0, 3).map(o => {
+    const items = kept.map(i => Object.assign({}, i, {status:i.status === 'fixed' ? 'fixed' : 'existing'})).concat((o.items || []).map(x => normItem(x, r, 'new')));
+    return {id:uid(), title:String(o.title || 'Option').slice(0, 40), summary:String(o.summary || '').slice(0, 300), items:autoPlace(r, items), source:'ai'};
+  });
+  r.options = opts.length ? opts : sampleOptions(r);
+  ui.opt[r.id] = 0;
+}
+async function swap(r, cur) {
+  const g = catGroup(cur.cat), t = P.tiers.find(x => x.id === r.budget.tiers[g]) || P.tiers[1];
+  if (!AI) {
+    ui.alts[cur.id] = t.brands.slice(0, 3).map((br, n) => Object.assign({}, cur, {id:uid(), name:cur.name.replace(/^\w+/, ['Oak','Walnut','Linen'][n]), retailer:br, price:Math.round(cur.price * [0.85, 1.1, 1.3][n] / 5) * 5}));
+    return;
+  }
+  const j = await ask(`Suggest 3 alternatives to replace this piece in a ${r.name}: ${cur.name} (${cur.cat}), ${cur.w}x${cur.d}x${cur.h} in, about $${cur.price} from ${cur.retailer}. ${r.vision.style ? 'Style: ' + r.vision.style.summary : ''} Use only these retailers: ${t.brands.join(', ')}${P.prefs.localFirst ? ', or "Local shop"' : ''}. Never ${P.prefs.exclude.join(', ')}. Keep size within 15 percent. Return JSON only: {"alternatives":[${ITEM_SCHEMA}]}`);
+  ui.alts[cur.id] = (j.alternatives || []).slice(0, 3).map(x => normItem(x, r, 'new'));
+}
+
+/* ---------- style explorer ---------- */
+const QUIZ = [
+  ['words', 'Which words feel like home?', ['Calm','Cozy','Bright','Moody','Natural','Polished','Playful','Minimal','Collected','Beachy']],
+  ['colors', 'Colors you are drawn to', ['Whites and creams','Warm neutrals','Earthy greens','Blues','Black accents','Bold color']],
+  ['life', 'How you use this room', ['Work from home','Hosting','Kids and pets','Reading and relaxing','Small space']]
+];
+const STYLES = [
+  {key:'coastal', name:'Coastal', summary:'Airy whites, sandy neutrals and soft blues with linen, rattan and weathered wood. Relaxed and light.', palette:['#f7f5ef','#e6dccb','#c9b79c','#a9c2cf','#5b7f95'], materials:['linen','rattan','whitewashed oak','jute','ceramic'], keywords:['airy','relaxed','breezy','light'], pieces:['slipcovered sofa','jute rug','rattan pendant','driftwood side table'], tags:['Bright','Beachy','Calm','Natural','Whites and creams','Blues']},
+  {key:'california', name:'California casual', summary:'Sun-washed neutrals, light oak and natural fibers with easy, durable comfort.', palette:['#f7f3ec','#e9dcc6','#cbb08a','#8fa38a','#6b8aa3'], materials:['light oak','linen','leather','jute','ceramic'], keywords:['easygoing','sunny','natural','livable'], pieces:['deep linen sofa','leather sling chair','oak coffee table','oversized landscape art'], tags:['Bright','Natural','Calm','Beachy','Whites and creams','Kids and pets']},
+  {key:'japandi', name:'Japandi', summary:'Japanese calm meets Scandinavian function: low pieces, pale wood, earthy neutrals and very little clutter.', palette:['#f2eee6','#d8cbb6','#a68a6d','#5e5246','#2b2b2b'], materials:['white oak','paper','linen','stone','black steel'], keywords:['serene','minimal','low-profile','balanced'], pieces:['low platform bed','paper lantern','oak bench','stoneware vases'], tags:['Calm','Minimal','Natural','Warm neutrals','Black accents','Small space']},
+  {key:'scandinavian', name:'Scandinavian', summary:'Bright and functional with pale wood, soft wool textiles and a cozy hygge feel.', palette:['#fafaf8','#e8e4dc','#c9b89c','#9aa3a6','#3d4246'], materials:['birch','wool','linen','sheepskin','white lacquer'], keywords:['bright','functional','cozy','clean'], pieces:['light wood shelving','wool throw','globe pendant','simple armchair'], tags:['Bright','Minimal','Cozy','Whites and creams','Small space','Work from home']},
+  {key:'organic', name:'Organic modern', summary:'Soft curves, boucle and travertine in warm whites, with greenery and natural texture.', palette:['#f5f1ea','#e3d6c4','#c2a98b','#8a8f6a','#4a4038'], materials:['boucle','travertine','light oak','linen','clay'], keywords:['soft','curved','warm','natural'], pieces:['curved boucle chair','travertine side table','plaster lamp','olive tree'], tags:['Calm','Cozy','Natural','Whites and creams','Warm neutrals','Earthy greens']},
+  {key:'midcentury', name:'Mid-century modern', summary:'Walnut, tapered legs and clean lines with mustard, olive and teal accents.', palette:['#f3ede2','#8b5a3c','#c9a23a','#6f7a4a','#2e3b3f'], materials:['walnut','teak','leather','brass','wool'], keywords:['retro','clean-lined','warm wood','graphic'], pieces:['walnut credenza','leather lounge chair','sputnik light','abstract print'], tags:['Polished','Collected','Playful','Warm neutrals','Bold color','Work from home']},
+  {key:'boho', name:'Boho', summary:'Layered patterns, vintage rugs, plants and rattan in warm terracotta and earth tones.', palette:['#f3e9dc','#d7a67c','#c47a4f','#7a8c5a','#5a3f2e'], materials:['rattan','macrame','vintage wool','terracotta','jute'], keywords:['layered','eclectic','warm','relaxed'], pieces:['vintage rug','rattan chair','floor cushions','trailing plants'], tags:['Playful','Collected','Cozy','Natural','Earthy greens','Bold color']},
+  {key:'farmhouse', name:'Modern farmhouse', summary:'White walls, black hardware, reclaimed wood and cozy cotton textiles.', palette:['#f6f4ef','#d9d2c5','#9c7652','#3b3b3b','#7a8c5a'], materials:['reclaimed wood','black iron','cotton','galvanized metal','ceramic'], keywords:['homey','rustic','crisp','welcoming'], pieces:['reclaimed wood table','black iron lighting','plaid throw','open shelving'], tags:['Cozy','Collected','Warm neutrals','Black accents','Hosting','Kids and pets']},
+  {key:'transitional', name:'Transitional', summary:'Classic shapes with modern restraint: tailored upholstery, soft grays and a touch of brass.', palette:['#f4f2ee','#d4cfc6','#a7a29a','#5b6670','#b08d57'], materials:['linen','walnut','brass','marble','velvet'], keywords:['tailored','timeless','calm','refined'], pieces:['track-arm sofa','marble coffee table','brass floor lamp','framed botanicals'], tags:['Polished','Calm','Warm neutrals','Hosting']},
+  {key:'industrial', name:'Industrial', summary:'Black steel, worn leather, dark wood and concrete with exposed-bulb lighting.', palette:['#e7e4df','#9a9ea3','#5e3f2a','#3a3d42','#1d1e21'], materials:['black steel','leather','reclaimed wood','concrete','glass'], keywords:['raw','urban','sturdy','masculine'], pieces:['leather sofa','steel and wood shelving','factory pendant','metal desk'], tags:['Moody','Polished','Black accents','Work from home']},
+  {key:'moody', name:'Moody modern', summary:'Deep painted walls, warm low lighting, rich wood and lots of texture.', palette:['#2f3330','#4a5244','#6e4b3a','#c9a57a','#e8e1d6'], materials:['walnut','mohair','plaster','aged brass','wool'], keywords:['dramatic','enveloping','rich','intimate'], pieces:['dark accent wall','velvet sofa','brass picture lights','walnut side tables'], tags:['Moody','Cozy','Polished','Earthy greens','Reading and relaxing']},
+  {key:'deco', name:'Art deco glam', summary:'Velvet, brass and jewel tones with bold geometric shapes and a little sparkle.', palette:['#f1ebe3','#1f3a3a','#7a2e3a','#b08d57','#111111'], materials:['velvet','brass','marble','lacquer','smoked glass'], keywords:['glamorous','bold','geometric','luxe'], pieces:['channel-tufted velvet sofa','brass bar cart','fluted side table','arched mirror'], tags:['Moody','Polished','Playful','Bold color','Black accents','Hosting']}
+];
+function styleCard(r, x) {
+  const pv = (r.vision.previews || {})[x.key], on = r.vision.style && r.vision.style.key === x.key;
+  return `<div class="sc" data-on="${on}">${pv && goodUrl(pv) ? `<img src="${esc(pv)}" alt="${esc(x.name)} preview of your room">` : `<div class="mb">${x.palette.slice(0, 5).map(c => `<span style="background:${hex(c)}"></span>`).join('')}</div>`}
+    <div class="bd"><b>${esc(x.name)}${x.based_on ? ` <span class="mut" style="font-weight:400">· ${esc(x.based_on)}</span>` : ''}</b>${x.why ? `<div class="why">${esc(x.why)}</div>` : ''}<p>${esc(x.summary)}</p>
+      <div class="tags">${(x.materials || []).slice(0, 4).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+      <div class="row"><button class="btn ${on ? '' : 'pri'}" data-act="pickstyle" data-k="${esc(x.key)}">${on ? 'Chosen ✓' : 'Use this style'}</button><button class="btn" data-act="preview" data-k="${esc(x.key)}" ${busy('pv' + x.key)}>${label('pv' + x.key, pv ? 'New preview' : 'Preview in my room', 'Rendering…')}</button></div></div></div>`;
+}
+const styleByKey = (r, k) => (r.vision.matches || []).concat(STYLES).find(x => x.key === k);
+async function findStyles(r) {
+  const q = r.vision.quiz || {}, picks = [].concat(q.words || [], q.colors || [], q.life || []);
+  const local = () => STYLES.map(x => ({x, n:x.tags.filter(t => picks.includes(t)).length})).sort((a, b) => b.n - a.n).slice(0, 3)
+    .map(({x, n}) => Object.assign({}, x, {key:'m-' + x.key, why:n ? 'Matches ' + x.tags.filter(t => picks.includes(t)).join(', ').toLowerCase() + '.' : 'A versatile place to start.'}));
+  if (!AI) { r.vision.matches = local(); return; }
+  const kept = r.items.filter(i => i.status !== 'fixed' && i.keep).map(i => `${i.name} (${colorName(i.color)})`).join(', ') || 'nothing yet';
+  let j;
+  try {
+    j = await ask(`You are an interior designer helping someone who doesn't know their style yet. Room: ${r.name}, ${ftin(r.w)} by ${ftin(r.d)}. Pieces they're likely keeping: ${kept}. Their answers: words that feel like home: ${(q.words || []).join(', ') || 'none'}; colors: ${(q.colors || []).join(', ') || 'none'}; how they use the room: ${(q.life || []).join(', ') || 'not said'}. Their note: "${r.vision.text || ''}". The photos show the room today.
+Suggest 3 distinct style directions that fit this person, the room and what they're keeping. Base each on one of these known styles, or a blend of two: ${STYLES.map(x => x.name).join(', ')}. Give each a short custom name.
+Return JSON only: {"directions":[{"name":"2 to 4 words","based_on":"style name(s)","why":"one sentence tied to their answers and room","summary":"two plain sentences","palette":["5 hex colors"],"materials":["4 to 5"],"keywords":["4 to 6"],"pieces":["3 to 4 key pieces"]}]}`, r.photos.map(p => p.url));
+  } catch(err) { if (err && err.code === 'rate_limited') throw err; r.vision.matches = local(); return; }
+  const ds = (j.directions || []).slice(0, 3).map((d, n) => ({key:'ai-' + uid(), name:String(d.name || 'Style ' + (n + 1)).slice(0, 40), based_on:String(d.based_on || '').slice(0, 50), why:String(d.why || '').slice(0, 200), summary:String(d.summary || '').slice(0, 300),
+    palette:(d.palette || []).filter(c => /^#[0-9a-f]{6}$/i.test(c)).slice(0, 5), materials:(d.materials || []).slice(0, 5).map(String), keywords:(d.keywords || []).slice(0, 6).map(String), pieces:(d.pieces || []).slice(0, 4).map(String)}));
+  r.vision.matches = ds.length ? ds.map(d => d.palette.length ? d : Object.assign(d, {palette:STYLES[0].palette})) : local();
+}
+function pickStyle(r, x) {
+  r.vision.style = {key:x.key, name:x.name, summary:x.summary, palette:x.palette, materials:x.materials, keywords:(x.keywords || []).concat(x.pieces || []).slice(0, 8)};
+}
+function roomWords(r) {
+  return ['N','E','S','W'].map(w => { const ops = r.openings.filter(o => o.wall === w); return ops.length ? `the ${WALLN[w]} wall has ${ops.map(o => o.type === 'window' ? `a ${o.w} in window` : o.type === 'closet' ? 'sliding closet doors' : o.type === 'open' ? 'an open passage' : 'a doorway').join(' and ')}` : ''; }).filter(Boolean).join('; ');
+}
+async function previewStyle(r, x) {
+  const kept = r.items.filter(i => i.status === 'fixed' || i.keep).map(i => `${i.name} (${Math.round(i.w)} x ${Math.round(i.d)} in, ${colorName(i.color)})`).join('; ');
+  const prompt = `Photorealistic interior design photograph of a ${r.name.toLowerCase().replace(/\s*\d+$/, '')} designed in ${x.name} style. ${x.summary} Palette: ${x.palette.map(colorName).join(', ')}. Materials: ${(x.materials || []).join(', ')}. Signature pieces: ${(x.pieces || []).join(', ')}.
+The room is ${ftin(r.w)} wide by ${ftin(r.d)} deep with an 8 ft ceiling and ${colorName(r.floorColor || '#a98563')} wide-plank floors; ${roomWords(r)}. It is a modest apartment room, so keep furniture at realistic apartment scale and do not enlarge the room.
+${kept ? 'Build the design around these pieces the owner is keeping: ' + kept + '.' : ''}
+Shot at eye level with a wide-angle lens from the doorway, bright natural daylight, soft shadows, magazine-quality interior photography. No people, no text, no watermark.`.slice(0, 3990);
+  const photo = (r.photos.find(m => goodUrl(m.url)) || {}).url;
+  const p2 = IS_WEB && photo ? 'The image is a real photo of this room. Restyle it as described, keeping its exact walls, windows, doors, floor plan and camera angle. ' + prompt : prompt;
+  const url = await store(await genImage(p2, IS_WEB && photo ? [photo] : []));
+  r.vision.previews = r.vision.previews || {}; r.vision.previews[x.key] = url;
+}
+
+/* ---------- product photos ---------- */
+function findItem(r, id) { for (const o of r.options) { const i = o.items.find(x => x.id === id); if (i) return i; } return r.items.find(x => x.id === id); }
+function avgColor(blob) {
+  return new Promise(res => { const u = URL.createObjectURL(blob), im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 24; const g = c.getContext('2d'); g.drawImage(im, 0, 0, 24, 24); const d = g.getImageData(0, 0, 24, 24).data; let r = 0, gg = 0, b = 0, n = 0; for (let k = 0; k < d.length; k += 4) { const L = d[k] + d[k+1] + d[k+2]; if (L > 705 || L < 20) continue; r += d[k]; gg += d[k+1]; b += d[k+2]; n++; } URL.revokeObjectURL(u); res(n ? '#' + [r, gg, b].map(v => Math.round(v / n).toString(16).padStart(2, '0')).join('') : null); }; im.onerror = () => res(null); im.src = u; });
+}
+const FLAT = ['art','rug','runner','bath mat','curtains','pillows','bedding'];
+async function productPhoto(r, i, file) {
+  const blob = await shrink(file, 1200);
+  i.photo = await store(blob);
+  if (!FLAT.includes(i.cat)) { const c = await avgColor(blob); if (c) i.color = c; }
+  if (AI) {
+    try {
+      const j = await ask(`This is a product photo of "${i.name}" (${i.cat}) from ${i.retailer || 'a store'}. Describe how it looks for an interior designer and a photo renderer: shape, materials, colors and standout details, in one plain sentence under 30 words. Also give its main color. Return JSON only: {"look":"","color_hex":"#rrggbb"}`, [i.photo]);
+      if (j.look) i.look = String(j.look).slice(0, 220);
+      if (!FLAT.includes(i.cat) && /^#[0-9a-f]{6}$/i.test(j.color_hex || '')) i.color = j.color_hex;
+    } catch(e) {}
+  }
+}
+
+/* ---------- dictation, approval, re-sourcing ---------- */
+const nextRoom = r => { const i = P.rooms.indexOf(r); return P.rooms.slice(i + 1).concat(P.rooms.slice(0, i)).find(x => !x.approved && x !== r); };
+async function writeVision(r) {
+  const t = (r.vision.transcript || '').trim();
+  if (!t) { flash('Say or type a few sentences about the room first.'); return; }
+  if (!AI) { r.vision.text = t; return; }
+  const kept = r.items.filter(i => i.status !== 'fixed').map(i => i.name).join(', ');
+  const j = await ask(`Turn what this person said about their ${r.name} into a short, clear design brief in their own voice. Room is ${ftin(r.w)} by ${ftin(r.d)}. Pieces currently in it: ${kept || 'none'}.
+What they said: "${t.slice(0, 4000)}"
+Write 4 to 6 short lines, each starting with a label: "How we use it:", "Keep:", "Fix:", "Feel:", "Must have:" and, only if they mentioned it, "Avoid:". Use only what they said or clearly implied; don't invent preferences. Plain words, no em dashes.
+Return JSON only: {"vision":"the lines separated by newlines","keep":["names of current pieces they want to keep, matching the list exactly"],"style_words":["up to 5"]}`);
+  r.vision.text = String(j.vision || t).slice(0, 1500);
+  const keep = (j.keep || []).map(String);
+  if (keep.length) r.items.forEach(i => { if (i.status !== 'fixed' && keep.includes(i.name)) { i.keep = true; i.rec = i.rec || {action:'keep', reason:'You said you want to keep this.'}; } });
+  if ((j.style_words || []).length) { const q = r.vision.quiz = r.vision.quiz || {words:[], colors:[], life:[]}; QUIZ[0][2].forEach(w => { if (j.style_words.map(x => String(x).toLowerCase()).includes(w.toLowerCase()) && !q.words.includes(w)) q.words.push(w); }); }
+}
+function findNeed(cat) { for (const k of Object.keys(NEEDS)) { const n = NEEDS[k].find(x => x[0] === cat); if (n) return n; } return null; }
+async function resource(r) {
+  const o = r.options[r.chosen]; if (!o) return;
+  const news = o.items.filter(i => i.status === 'new'); if (!news.length) return;
+  const tierOf = i => { const g = i.group || catGroup(i.cat), id = r.budget.tiers[g] || 't2', ti = Math.max(0, P.tiers.findIndex(t => t.id === id)); return {ti, t:P.tiers[ti] || P.tiers[1]}; };
+  let done = false;
+  if (AI) {
+    try {
+      const j = await ask(`Re-source this approved room design so it fits the owner's budget and price tiers, keeping the same look. Room: ${r.name}. Budget for new pieces: $${r.budget.min} to $${r.budget.max} total; stay under the maximum.
+Pieces (keep each piece's type, size within 10 percent, color and role; change only the product, retailer and price): ${news.map(i => { const {t} = tierOf(i); return `[${i.id}] ${i.name} (${i.cat}, ${Math.round(i.w)}x${Math.round(i.d)}x${Math.round(i.h)} in, ${colorName(i.color)}) tier ${t.name}: ${t.brands.join(', ')}`; }).join('; ')}.
+${P.prefs.localFirst ? 'Where it suits the piece you may use retailer "Local shop".' : ''} Never use ${P.prefs.exclude.join(', ')}. Give realistic current prices.
+Return JSON only: {"items":[{"id":"","name":"","retailer":"","est_price_usd":0,"search_query":""}]}`);
+      (j.items || []).forEach(x => { const i = news.find(y => y.id === x.id); if (!i) return; i.name = String(x.name || i.name).slice(0, 80); i.retailer = String(x.retailer || i.retailer).slice(0, 60); i.price = Math.max(0, Number(x.est_price_usd) || i.price); i.search = String(x.search_query || i.search || i.name).slice(0, 120); });
+      done = (j.items || []).length > 0;
+    } catch(err) { if (err && err.code === 'rate_limited') throw err; }
+  }
+  if (!done) {
+    news.forEach((i, k) => { const {ti, t} = tierOf(i), n = findNeed(i.cat); i.tierIx = ti; if (n) i.price = Math.round(n[5][Math.min(ti, 3)] / 5) * 5; if (i.retailer !== 'Local shop') i.retailer = t.brands[k % t.brands.length] || i.retailer; });
+    let total = news.reduce((a, i) => a + i.price, 0), guard = 0;
+    while (total > r.budget.max && guard++ < 60) { const c = news.filter(i => i.tierIx > 0 && findNeed(i.cat)).sort((a, b) => b.price - a.price)[0]; if (!c) break; c.tierIx--; c.price = Math.round(findNeed(c.cat)[5][c.tierIx] / 5) * 5; c.retailer = P.tiers[c.tierIx].brands[0] || c.retailer; total = news.reduce((a, i) => a + i.price, 0); }
+    news.forEach(i => delete i.tierIx);
+  }
+  r.fitAt = Date.now();
+}
+
+/* ---------- staging ---------- */
+function stageSrc(r) {
+  const k = ui.src[r.id] ?? (r.chosen != null ? String(r.chosen) : r.options.length ? String(Math.min(ui.opt[r.id] ?? 0, r.options.length - 1)) : 'today');
+  const o = k !== 'today' && r.options[+k];
+  return o ? {key:k, items:o.items, name:o.title} : {key:'today', items:r.items, name:'Room today'};
+}
+const NAMED = [['bright white','#f7f7f4'],['warm white','#f1efe8'],['cream','#efe6d2'],['beige','#d8c8ad'],['greige','#c9c1b4'],['light gray','#cfd2d4'],['mid gray','#9a9ea3'],['charcoal','#3a3d42'],['warm gray','#8d8a85'],['near-black gray','#2b2c2f'],['black','#1d1e21'],['navy','#1f2a3a'],['dusty blue','#7d8da2'],['blue','#5b7fa6'],['sage green','#9caf88'],['olive','#7a8c5a'],['forest green','#4f7a44'],['terracotta','#c47a4f'],['rust','#a85a32'],['blush pink','#d6b4a2'],['mustard','#c9a23a'],['light oak','#c9a57a'],['natural oak','#b48a62'],['honey wood','#9b6c40'],['walnut','#5e3f2a'],['tan','#b8946a'],['stainless steel','#c5c8cc']];
+function colorName(h) {
+  const v = hex(h), rgb = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)), a = rgb(v);
+  let best = NAMED[0], bd = 1e9;
+  NAMED.forEach(n => { const b = rgb(n[1]), d = (a[0]-b[0])**2 + (a[1]-b[1])**2 + (a[2]-b[2])**2; if (d < bd) { bd = d; best = n; } });
+  return best[0];
+}
+const ftin = n => { const f = Math.floor(n / 12), i = Math.round(n % 12); return i ? `${f} ft ${i} in` : `${f} ft`; };
+const WALLN = {N:'north', S:'south', E:'east', W:'west'};
+function stagingPrompt(r) {
+  const src = stageSrc(r), inf = V.info(), st = r.vision.style;
+  const dx = inf.target.x - inf.pos.x, dz = inf.target.z - inf.pos.z, ang = (Math.atan2(dx, -dz) * 180 / Math.PI + 360) % 360;
+  const dir = ['north','northeast','east','southeast','south','southwest','west','northwest'][Math.round(ang / 45) % 8];
+  const third = (v, L, a, b) => v < L / 3 ? a : v > L * 2 / 3 ? b : '';
+  const spot = [third(inf.pos.z, r.d, 'north', 'south'), third(inf.pos.x, r.w, 'west', 'east')].filter(Boolean).join('');
+  const kind = r.name.toLowerCase().replace(/\s*\d+$/, '');
+  const walls = inf.walls.filter(w => w.vis).map(w => {
+    const ops = r.openings.filter(o => o.wall === w.wall).map(o => o.type === 'window' ? `a ${o.w} in wide window` : o.type === 'closet' ? `${o.w} in wide white sliding closet doors` : o.type === 'open' ? 'a wide open passage' : `a ${o.w} in doorway`).join(' and ');
+    return `the ${WALLN[w.wall]} wall (${w.lr === 'center' ? 'straight ahead' : 'on the ' + w.lr})${ops ? ' with ' + ops : ''}`;
+  });
+  const vis = inf.items.filter(x => x.vis && !['bedding','pillows'].includes(x.i.cat)).sort((a, b) => a.dist - b.dist);
+  const near = x => x.dist < 70 ? 'in the foreground' : x.dist < 140 ? 'in the middle of the frame' : 'in the background';
+  const lines = vis.map(x => {
+    const i = x.i, wl = i.z < 14 ? 'north' : i.z > r.d - 14 ? 'south' : i.x < 14 ? 'west' : i.x > r.w - 14 ? 'east' : '';
+    return `- ${i.name}${i.status === 'new' && i.retailer && i.retailer !== 'Local shop' ? ' from ' + i.retailer : ''} (${i.cat}), ${Math.round(i.w)} x ${Math.round(i.d)} x ${Math.round(i.h)} in, ${i.look ? i.look : colorName(i.color)}${i.elev ? `, sitting ${Math.round(i.elev)} in off the floor` : ''}, ${x.lr === 'center' ? 'center' : x.lr} ${near(x)}${wl ? `, against the ${wl} wall` : ''}`;
+  });
+  const mood = ui.mood === 'evening' ? 'Warm evening light from lamps, soft glow, windows showing dark blue dusk' : 'Bright natural daylight through the windows, soft realistic shadows';
+  const head = `Photorealistic real estate listing photograph of a professionally staged ${kind}. Shot with a full-frame camera and 16mm wide-angle lens at chest height (about 5 ft), standing ${spot ? 'near the ' + spot + ' corner' : 'inside the room'} looking ${dir}. ${mood}. Straight vertical lines, true-to-scale proportions, magazine-quality interior photography, high dynamic range. No people, no text, no watermark.`;
+  const roomTxt = `The room is ${ftin(r.w)} wide by ${ftin(r.d)} deep with ${r.h === 96 ? 'an 8 ft' : 'a ' + ftin(r.h)} white ceiling. Walls are painted ${colorName(r.wall)} (${hex(r.wall)}) with white baseboards and trim. Floor: ${r.floor === 'tile' ? 'light porcelain tile' : r.floor === 'carpet' ? 'neutral wall-to-wall carpet' : colorName(r.floorColor || '#a98563') + ' wide-plank wood-look flooring'}. Visible: ${walls.join('; ') || 'the far walls'}.`;
+  const style = src.key === 'today' ? `Show the room as it is today, with its current furniture only, neatly staged: bed made with crisp bedding, surfaces cleared, no clothes, bags or clutter, cords hidden.` : `Design: ${src.name}. ${st ? st.summary + ' Palette: ' + st.palette.map(colorName).join(', ') + '.' : ''}`;
+  const rule = `Furniture in view, use exactly these pieces at these sizes and positions and nothing larger:\n${lines.join('\n') || '- none'}\nOnly add small decor accents (books, a vase, a throw blanket, a framed print). Keep every window, door and closet exactly as described.`;
+  return [head, roomTxt, style, rule].join('\n\n').slice(0, 3990);
+}
+function b64Blob(b64, type) { const bin = atob(b64), u = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k); return new Blob([u], {type}); }
+function findImage(res) {
+  for (const c of (res.content || [])) if (c.type === 'image' && c.data) return b64Blob(c.data, c.mimeType || 'image/jpeg');
+  let found = null;
+  const walk = (o, d) => {
+    if (found || d > 6 || o == null) return;
+    if (typeof o === 'string') {
+      if (o.startsWith('data:image/')) { const m = o.match(/^data:(image\/[a-z]+);base64,(.+)$/); if (m) found = b64Blob(m[2], m[1]); }
+      else if (o.length > 2000 && /^[A-Za-z0-9+/=\s]+$/.test(o.slice(0, 200))) found = b64Blob(o.replace(/\s/g, ''), 'image/jpeg');
+      return;
+    }
+    if (typeof o === 'object') for (const k of Object.keys(o)) walk(o[k], d + 1);
+  };
+  walk(res.payload !== undefined ? res.payload : res.structuredContent, 0);
+  if (!found) (res.content || []).forEach(c => { if (!found && c.type === 'text') { try { walk(JSON.parse(c.text), 0); } catch(e) {} } });
+  return found;
+}
+async function genImage(prompt, refs) {
+  if (IS_WEB) {
+    const images = []; for (const x of (refs || []).slice(0, 6)) { const d = await toDataURL(x); if (d) images.push(d); }
+    const j = await api('image', {prompt, images, model:ui.model, aspect:'3:2'});
+    return await (await fetch(j.image)).blob();
+  }
+  if (!MCP) throw {code:'no_mcp'};
+  if (!P.vercelTeam) {
+    const res = await MCP.callTool('Vercel', 'list_teams', {limit:20});
+    const pl = res.payload || {}, teams = (pl.result && pl.result.teams) || pl.teams || [];
+    if (!teams.length || !teams[0].id) throw {code:'no_team'};
+    P.vercelTeam = String(teams[0].id);
+  }
+  const input = {teamId:P.vercelTeam, prompt, model:ui.model, n:1, outputFormat:'jpeg'};
+  if (ui.model.startsWith('openai/')) { input.size = '1536x1024'; input.quality = ui.quality; }
+  const res = await MCP.callTool('Vercel', 'generate_ai_gateway_image', input, {cache:false});
+  const img = findImage(res);
+  if (!img) throw {code:'no_image'};
+  return img;
+}
+function nanoPrompt(r, base, hasPhoto, prods) {
+  let n = 1; const parts = [];
+  if (hasPhoto) parts.push(`Image ${n++} is a real photo of this room as it is now. Use its exact walls, paint, trim, windows, doors, floor, ceiling and natural light.`);
+  parts.push(`Image ${n++} is a 3D layout render. Match its camera angle and field of view, and the exact position, size and shape of every piece of furniture in it. Make everything photorealistic: real materials, textures, fabric folds, wood grain, soft contact shadows and natural light. Do not copy the flat, model-like look of the render.`);
+  prods.forEach(p => parts.push(`Image ${n++} is the product photo of "${p.name}". Reproduce this exact product faithfully (shape, color, material, details) in its place.`));
+  return `Create a photorealistic real estate listing photograph of this room, professionally staged, magazine quality, indistinguishable from a real photo.\n${parts.join('\n')}\n\n${base}`.slice(0, 11000);
+}
+async function stage(r) {
+  if (!MCP && !IS_WEB) throw {code:'no_mcp'};
+  const src = stageSrc(r);
+  let prompt = stagingPrompt(r);
+  const snapBlob = await V.snap();
+  let refs = [];
+  if (IS_WEB) {
+    const photo = (r.photos.find(m => goodUrl(m.url)) || {}).url;
+    const inf = V.info(), vis = new Set(inf.items.filter(x => x.vis).map(x => x.i));
+    const prods = src.items.filter(i => i.status === 'new' && i.photo && goodUrl(i.photo) && vis.has(i)).slice(0, 4);
+    refs = [photo, snapBlob, ...prods.map(p => p.photo)].filter(Boolean);
+    prompt = nanoPrompt(r, prompt, !!photo, prods);
+  }
+  const img = await genImage(prompt, refs);
+  const url = await store(img), snap = snapBlob ? await store(snapBlob) : null;
+  r.renders = r.renders || [];
+  const rec = {id:uid(), url, snap, source:src.name, mood:ui.mood, model:ui.model, at:Date.now()};
+  r.renders.unshift(rec); r.renders = r.renders.slice(0, 12); ui.shot[r.id] = rec.id;
+}
+async function recommend(r) {
+  const list = r.items.filter(i => i.status !== 'fixed');
+  if (!list.length) return;
+  if (!AI) {
+    list.forEach(i => { i.rec = {action:'keep', reason:'Connect Claude for a recommendation.'}; });
+    return;
+  }
+  const st = r.vision.style;
+  const j = await ask(`You are an interior designer deciding what to keep in a ${r.name} redesign. ${roomBrief(r)} Owner's vision: "${r.vision.text || 'not given'}". ${st ? 'Style they like: ' + st.summary : ''} Budget for new pieces: $${r.budget.min} to $${r.budget.max}.
+Current pieces: ${list.map(i => `[${i.id}] ${i.name} (${i.cat}, ${Math.round(i.w)}x${Math.round(i.d)}x${Math.round(i.h)} in, ${colorName(i.color)})`).join('; ')}.
+The photos show the room today. For each piece choose keep (works with the vision, worth keeping to save budget), remove (clutter, doesn't belong, blocks flow or light) or replace (the room needs this kind of piece but this one is the wrong size, style or condition). Be practical and budget-aware. Then list what the room is missing.
+Return JSON only: {"items":[{"id":"","action":"keep|remove|replace","reason":"one short sentence"}],"missing":["up to 4 short items"]}`, r.photos.map(p => p.url));
+  (j.items || []).forEach(x => {
+    const i = list.find(y => y.id === x.id); if (!i) return;
+    const action = ['keep','remove','replace'].includes(x.action) ? x.action : 'keep';
+    i.rec = {action, reason:String(x.reason || '').slice(0, 200)}; i.keep = action === 'keep';
+  });
+  r.vision.missing = (j.missing || []).slice(0, 4).map(x => String(x).slice(0, 60));
+}
+
+function wireDict(dict) {
+  DICT = dict;
+  dict.onPartial(({text}) => { const el = document.getElementById('dictlive'); if (el) el.textContent = text; });
+  dict.onFinal(({text}) => { const rr = P.rooms.find(x => x.id === ui.dictRoom) || R(); const cur = rr.vision.transcript || ''; rr.vision.transcript = cur ? cur + text : text.replace(/^\s+/, ''); const ta = document.getElementById('transcript'); if (ta && rr === R()) ta.value = rr.vision.transcript; const el = document.getElementById('dictlive'); if (el) el.textContent = ''; save(); });
+  dict.onState(({state, reason}) => { ui.dictOn = state !== 'idle'; const bt = document.querySelector('[data-act="dict"]'); if (bt) { bt.dataset.on = String(ui.dictOn); const lb = bt.querySelector('#dictlbl'); if (lb) lb.textContent = state === 'starting' ? 'Starting…' : state === 'finishing' ? 'Finishing…' : ui.dictOn ? 'Stop' : 'Dictate'; } if (state === 'idle' && reason === 'unavailable') { DICT = null; render(); } });
+  if (ui.step === 2) render();
+}
+
+/* ---------- reverse image search ---------- */
+const SKIP_DOMAINS = /pinterest|instagram|facebook|reddit|tiktok|youtube|twitter|x\.com|houzz\.com\/photos|wikipedia|blogspot|wordpress/i;
+const domainOf = u => { try { return new URL(u).hostname.replace(/^www\d?\./, ''); } catch(e) { return ''; } };
+function retailerOf(d) { const k = Object.keys(DOMAINS).find(n => d.endsWith(DOMAINS[n])); return k || d; }
+function allowedMatch(p) {
+  const d = domainOf(p.url); if (!d || SKIP_DOMAINS.test(d) || SKIP_DOMAINS.test(p.url)) return false;
+  return !P.prefs.exclude.some(x => d.includes(x.toLowerCase().replace(/[^a-z]/g, '')));
+}
+async function cropBlob(url, box) {
+  const b = await blobOf(url); const bmp = await createImageBitmap(b);
+  const [y0, x0, y1, x1] = box.map(v => Math.max(0, Math.min(1000, Number(v) || 0)) / 1000);
+  const pad = 0.03, sx = Math.max(0, x0 - pad) * bmp.width, sy = Math.max(0, y0 - pad) * bmp.height, sw = Math.min(1, x1 + pad) * bmp.width - sx, sh = Math.min(1, y1 + pad) * bmp.height - sy;
+  if (sw < 24 || sh < 24) return null;
+  const c = document.createElement('canvas'); const k = Math.min(1, 900 / Math.max(sw, sh)); c.width = Math.round(sw * k); c.height = Math.round(sh * k);
+  c.getContext('2d').drawImage(bmp, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  return new Promise(res => c.toBlob(res, 'image/jpeg', 0.9));
+}
+async function findProducts(r, render) {
+  const src = stageSrc(r), news = src.items.filter(i => i.status === 'new' && !['curtains','bedding','pillows'].includes(i.cat));
+  if (!news.length) { flash('No new pieces in this design to search for.'); return; }
+  const j = await ask(`Find each of these pieces in the image and give a tight bounding box as box_2d [ymin, xmin, ymax, xmax] on a 0 to 1000 scale. Skip pieces you cannot see. Pieces: ${news.map(i => `[${i.id}] ${i.name} (${i.cat}, ${colorName(i.color)})`).join('; ')}.
+Return JSON only: {"items":[{"id":"","box_2d":[0,0,0,0]}]}`, [render.url], 'google/gemini-3.5-flash');
+  ui.matches = ui.matches || {};
+  for (const x of (j.items || []).slice(0, 8)) {
+    const i = news.find(y => y.id === x.id); if (!i || !Array.isArray(x.box_2d) || x.box_2d.length !== 4) continue;
+    const crop = await cropBlob(render.url, x.box_2d); if (!crop) continue;
+    try {
+      const res = await api('search', {image:await toDataURL(crop)});
+      const pages = (res.pages || []).filter(allowedMatch);
+      const known = pages.filter(p => Object.values(DOMAINS).some(d => domainOf(p.url).endsWith(d)));
+      ui.matches[i.id] = {crop:await toDataURL(crop), best:(res.best || [])[0] || '', list:known.concat(pages.filter(p => !known.includes(p))).slice(0, 5), similar:(res.similar || []).slice(0, 4)};
+    } catch(err) { if (err && err.error === 'missing_key') throw err; ui.matches[i.id] = {error:true, list:[]}; }
+    render_();
+  }
+}
+const render_ = () => render();
+async function useMatch(r, itemId, n) {
+  const m = ui.matches && ui.matches[itemId], p = m && m.list[n], i = findItem(r, itemId);
+  if (!p || !i) return;
+  i.url = p.url; i.retailer = retailerOf(domainOf(p.url)); if (p.title) i.name = p.title.slice(0, 80); i.search = p.title || i.name;
+  i.priceNote = 'Check price on product page';
+  if (p.img) { try { const j = await api('proxy', {url:p.img}); const b = await (await fetch(j.image)).blob(); await productPhoto(r, i, new File([b], 'p.jpg', {type:b.type})); } catch(e) {} }
+  delete ui.matches[itemId];
+}
+
+/* ---------- capabilities ---------- */
+function setAI() { aiEl.textContent = AI ? '· Claude connected' : '· Sample mode (Claude not connected)'; }
+setAI();
+render();
+if (IS_WEB) {
+  AI = webAI(); AI_IMG = true;
+  const d = webDict(); if (d) wireDict(d);
+  document.querySelector('header .sub').textContent = 'MVP web app · Claude, Nano Banana and Google reverse image search';
+  setAI(); aiEl.textContent = '· Claude + Nano Banana connected';
+  const strip = () => P.rooms.forEach(r => { r.photos = r.photos.filter(m => !/^photos\//.test(m.url)); });
+  strip();
+  IDB.get('project').then(t => { if (t) { try { const s2 = JSON.parse(t); if (s2 && s2.rooms) { P = migrate(s2); strip(); if (!P.rooms.some(r => r.id === ui.room)) ui.room = P.rooms[0].id; } } catch(e) {} } saveEl.textContent = 'Saved in this browser'; render(); }).catch(() => {});
+} else (async () => {
+  try {
+    const [db, user, assets, sample, mcp, dict] = await Promise.all(['db', 'user', 'assets', 'sample', 'mcp', 'dictation'].map(n => claude.use(n).catch(() => null)));
+    ASSETS = assets; MCP = mcp;
+    if (dict) wireDict(dict);
+    if (false) {
+      dict.onPartial(({text}) => { const el = document.getElementById('dictlive'); if (el) el.textContent = text; });
+      dict.onFinal(({text}) => { const rr = P.rooms.find(x => x.id === ui.dictRoom) || R(); const cur = rr.vision.transcript || ''; rr.vision.transcript = cur ? cur + text : text.replace(/^\s+/, ''); const ta = document.getElementById('transcript'); if (ta && rr === R()) ta.value = rr.vision.transcript; const el = document.getElementById('dictlive'); if (el) el.textContent = ''; save(); });
+      dict.onState(({state, reason}) => { ui.dictOn = state !== 'idle'; const bt = document.querySelector('[data-act="dict"]'); if (bt) { bt.dataset.on = String(ui.dictOn); const lb = bt.querySelector('#dictlbl'); if (lb) lb.textContent = state === 'starting' ? 'Starting…' : state === 'finishing' ? 'Finishing…' : ui.dictOn ? 'Stop' : 'Dictate'; } if (state === 'idle' && reason === 'unavailable') { DICT = null; render(); } });
+      if (ui.step === 2) render();
+    }
+    if (sample) { AI = sample; try { const l = await sample.limits(); AI_IMG = !!(l && l.images); } catch(e) { AI_IMG = false; } }
+    setAI();
+    if (db && user) {
+      const id = await user.id();
+      if (id) {
+        DB = db; DOCREF = db.doc('data/users/' + id + '/project');
+        const snap = await Promise.race([DOCREF.get(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 10000))]);
+        if (snap.exists) { const s = JSON.parse(snap.data().project || 'null'); if (s && s.rooms) { const was = s.v; P = migrate(s); if (was !== P.v) save(); if (!P.rooms.some(r => r.id === ui.room)) ui.room = P.rooms[0].id; render(); } }
+        saveEl.textContent = 'Saved to your account';
+      }
+    }
+  } catch(e) { DOCREF = null; }
+})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "home-design-studio",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "ai": "latest"
+  }
+}
