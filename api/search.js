@@ -3,8 +3,18 @@ import { body, isDataImage, fail } from './_util.js';
 const clean = s => String(s || '').replace(/<[^>]+>/g, '').slice(0, 200);
 
 export default async function handler(req, res) {
-  if (req.method !== 'POST') return fail(res, 405, 'method_not_allowed');
   const key = process.env.GOOGLE_VISION_API_KEY;
+  if (req.method === 'GET' && req.query && req.query.check !== undefined) {
+    // Health check: confirms the key is set and Vision accepts it, using a 1x1 test image. Returns no data.
+    if (!key) return res.status(200).json({ ok: false, error: 'missing_key' });
+    const px = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==';
+    try {
+      const r = await fetch('https://vision.googleapis.com/v1/images:annotate?key=' + encodeURIComponent(key), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ requests: [{ image: { content: px }, features: [{ type: 'WEB_DETECTION', maxResults: 1 }] }] }) });
+      const j = await r.json();
+      return res.status(200).json(r.ok && !j.error ? { ok: true } : { ok: false, error: 'vision_error', message: clean(j.error && j.error.message) });
+    } catch (e) { return res.status(200).json({ ok: false, error: 'vision_error' }); }
+  }
+  if (req.method !== 'POST') return fail(res, 405, 'method_not_allowed');
   if (!key) return fail(res, 503, 'missing_key');
   const { image } = body(req);
   if (!isDataImage(image)) return fail(res, 400, 'bad_image');
