@@ -210,7 +210,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .stage .st-cap{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:110px 24px 22px;background:linear-gradient(rgba(12,11,10,0),rgba(12,11,10,.55) 45%,rgba(12,11,10,.85));pointer-events:none;text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .stage .st-cap>*{pointer-events:auto}
 .stage .st-cap h3{font:400 34px/1.05 "Bodoni Moda",serif;margin:0 0 6px;color:#f7f3ec;text-transform:none;letter-spacing:0}
-.stage .st-cap .segs{display:flex;width:max-content;max-width:100%;margin-top:14px;flex-wrap:wrap}.stage .st-cap span{display:block}
+.stage .st-cap .segs{display:inline-flex;max-width:100%;margin-top:14px;flex-wrap:wrap}.stage .st-cap span{display:block}
 .stage .arrow{position:absolute;top:50%;z-index:5;transform:translateY(-50%);width:44px;height:64px;border:0;background:rgba(20,19,17,.45);color:#f1ece4;font:300 34px/1 Jost,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
 .stage .arrow:hover{background:rgba(20,19,17,.8)}.stage .arrow.l{left:0}.stage .arrow.r{right:0}
 .stage .st-hint{position:absolute;left:24px;bottom:22px;z-index:4;font-size:12.5px;letter-spacing:.04em;color:rgba(241,236,228,.7)}
@@ -234,6 +234,35 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .show-note{margin-top:12px;font-size:13px}
 @media(max-width:760px){.stage{height:78vh;min-height:520px}.stage .st-top{flex-direction:column;padding:16px 16px 30px}.stage .st-act{justify-content:flex-start}.stage .st-t h2{font-size:24px}.stage .st-cap{padding:50px 16px 16px}.stage .st-cap h3{font-size:26px}.stage .mini{width:96px;right:12px;bottom:12px;padding:6px}.stage.inroom .mini{display:none}.stage .pin{font-size:10px;padding:6px 9px 6px 7px}.stage .st-hint{display:none}.stage .arrow{width:34px;height:52px;font-size:28px}.stage .shot.cmpv .lb{top:150px}}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);max-width:min(560px,92vw);padding:14px 18px;background:#151515;color:#f1ece4;font-size:14px;line-height:1.45;border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:99}#toast.on{opacity:1;transform:translate(-50%,0)}
+.grp{border-top:1px solid var(--line);margin-top:6px}.grp>summary{display:flex;justify-content:space-between;align-items:center;padding:12px 0 8px;cursor:pointer;list-style:none;font:500 12px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase}.grp>summary::-webkit-details-marker{display:none}.grp>summary::before{content:'+';margin-right:8px;color:var(--acc)}.grp[open]>summary::before{content:'–'}.grp>summary span:first-child{flex:1}
+.move{display:grid;gap:2px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}.pair button{position:relative;padding:0;border:1px solid var(--line);background:none;cursor:pointer;border-radius:3px;overflow:hidden}.pair button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}.pair img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.pair span{position:absolute;left:6px;bottom:6px;font:500 10px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#fff;padding:4px 6px}
+
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line)}.tabs button{background:none;border:0;padding:10px 0;font:500 12px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.match .m-top{display:grid;gap:8px;margin-bottom:12px}
+.match .m-body{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+.slots{display:grid;gap:6px;max-height:72vh;overflow:auto;padding-right:4px}
+.slot{display:flex;gap:10px;align-items:center;text-align:left;padding:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:3px;cursor:pointer}
+.slot[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--acc)}
+.slot img,.slot .sw{width:44px;height:44px;flex:none;object-fit:cover;border-radius:2px}
+.slot b{display:block;font-size:13.5px;font-weight:500;line-height:1.3}.slot small{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.deck{min-height:520px}
+.dk-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.dk-h small{font:500 10.5px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}.dk-h h3{font:400 24px/1.15 "Bodoni Moda",serif;margin:6px 0 4px;text-transform:none;letter-spacing:0}
+.dk-q{display:flex;gap:8px;margin-top:14px}.dk-q input{flex:1}
+.dk-empty{display:grid;place-items:center;text-align:center;gap:12px;min-height:300px;padding:24px;margin-top:14px;border:1px dashed var(--line);border-radius:3px}.dk-empty p{max-width:420px;margin:0}
+.mcard{margin-top:14px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.mimg{display:block;background:#fff;border:1px solid var(--line);border-radius:3px;aspect-ratio:1;max-height:420px;overflow:hidden}
+.mimg img{width:100%;height:100%;object-fit:contain;display:block;animation:scin .35s ease both}
+.mcard.noimg .mimg{background:var(--bg)}
+.mmeta{display:grid;gap:8px;align-content:start;justify-items:start;text-align:left}.mmeta .num{text-align:left}.mlink{color:var(--ink);font-size:13px;text-underline-offset:3px}.mmeta small{font:500 10.5px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}.mmeta b{font-size:17px;font-weight:500;line-height:1.35}.mmeta .num{font-size:18px}
+.mact{display:flex;gap:12px;margin-top:14px}
+.mb{display:grid;place-items:center;gap:4px;width:84px;height:84px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:24px;cursor:pointer;transition:transform .15s,background .2s}
+.mb span{font:500 10px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.mb:hover{transform:scale(1.05)}.mb.like{color:#b4534a}.mb.use{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.mprog{font-size:12px;color:var(--mut)}
+.likes{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.lk{display:grid;gap:4px}.lk img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:3px}.lk small{font-size:11.5px;color:var(--mut)}.lk .btn{min-height:30px;font-size:12px;padding:4px 10px}
+@media(max-width:900px){.match .m-body{grid-template-columns:1fr}.slots{display:flex;overflow-x:auto;max-height:none;padding-bottom:6px}.slot{flex:none;width:220px}.mcard{grid-template-columns:1fr}.mb{width:72px;height:72px}}
 </style>
 </head>
 <body>
@@ -255,10 +284,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 {
 /* ---------- constants ---------- */
 const STEPS = ['Floor plan', 'Rooms today', 'Vision', 'Budget', 'Design options', 'Staging', 'Shop'];
-const CATS = ['bed','sofa','accent chair','dining chair','stool','office chair','desk','coffee table','dining table','side table','console table','dresser','nightstand','media console','sideboard','cabinet','bookcase','shelf','rug','runner','bath mat','floor lamp','table lamp','pendant','plant','art','mirror','curtains','bedding','pillows','appliance','counter','vanity','toilet','shower','other'];
+const CATS = ['bed','sofa','accent chair','dining chair','stool','office chair','desk','coffee table','dining table','side table','console table','dresser','nightstand','media console','sideboard','cabinet','bookcase','shelf','rug','runner','bath mat','floor lamp','table lamp','pendant','sconce','plant','art','mirror','decor','basket','curtains','bedding','pillows','throw','bench','ottoman','appliance','counter','vanity','toilet','shower','other'];
 const GROUPS = [['furniture','Furniture'],['lighting','Lighting'],['decor','Decor and art'],['textiles','Rugs and textiles']];
-const catGroup = c => ['floor lamp','table lamp','pendant'].includes(c) ? 'lighting' : ['art','mirror','plant'].includes(c) ? 'decor' : ['rug','runner','bath mat','curtains','bedding','pillows'].includes(c) ? 'textiles' : 'furniture';
-const DOMAINS = {'IKEA':'ikea.com','Target':'target.com','Article':'article.com','H&M Home':'hm.com','Crate & Barrel':'crateandbarrel.com','CB2':'cb2.com','West Elm':'westelm.com','Pottery Barn':'potterybarn.com','RH':'rh.com','Design Within Reach':'dwr.com','Lulu and Georgia':'luluandgeorgia.com','Schoolhouse':'schoolhouse.com','Anthropologie':'anthropologie.com','Room & Board':'roomandboard.com'};
+const catGroup = c => ['floor lamp','table lamp','pendant','sconce'].includes(c) ? 'lighting' : ['art','mirror','plant','decor','basket'].includes(c) ? 'decor' : ['rug','runner','bath mat','curtains','bedding','pillows','throw'].includes(c) ? 'textiles' : 'furniture';
+const DGROUPS = [['own','Pieces you own'],['furniture','Accent furniture'],['lighting','Lighting'],['art','Art and mirrors'],['plant','Plants'],['decor','Decor and styling'],['textiles','Textiles']];
+const dgroup = i => i.status !== 'new' ? 'own' : ['art','mirror'].includes(i.cat) ? 'art' : i.cat === 'plant' ? 'plant' : ['decor','basket'].includes(i.cat) ? 'decor' : catGroup(i.cat);
+const DOMAINS = {'IKEA':'ikea.com','Target':'target.com','Article':'article.com','H&M Home':'hm.com','Crate & Barrel':'crateandbarrel.com','CB2':'cb2.com','West Elm':'westelm.com','Pottery Barn':'potterybarn.com','RH':'rh.com','Design Within Reach':'dwr.com','Lulu and Georgia':'luluandgeorgia.com','Schoolhouse':'schoolhouse.com','Anthropologie':'anthropologie.com','McGee & Co':'mcgeeandco.com','Minted':'minted.com','Juniper Print Shop':'juniperprintshop.com','The Sill':'thesill.com','Bloomscape':'bloomscape.com','Rejuvenation':'rejuvenation.com','Parachute':'parachutehome.com','Room & Board':'roomandboard.com'};
 const H = 96;
 const uid = () => Math.random().toString(36).slice(2, 9);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -455,7 +486,7 @@ const IDB = {
 
 /* ---------- state + persistence ---------- */
 let P = sampleProject();
-const ui = {sc:{room:null, view:'staged', layer:'design', tour:false, pending:null}, step:0, room:'bed1', opt:{}, alts:{}, busy:'', src:{}, mood:'day', model:IS_WEB ? 'google/gemini-3.1-flash-image' : 'openai/gpt-image-2', quality:'medium', shot:{}, before:{}, eyed:{}};
+const ui = {shopTab:null, slot:null, shopRoom:'all', shopCat:'all', cands:{}, sc:{room:null, view:'staged', layer:'design', tour:false, pending:null}, step:0, room:'bed1', opt:{}, alts:{}, busy:'', src:{}, mood:'day', model:IS_WEB ? 'google/gemini-3.1-flash-image' : 'openai/gpt-image-2', quality:'medium', shot:{}, before:{}, eyed:{}};
 const blobs = new Map();
 let MCP = null, DICT = null, DB = null, DOCREF = null, ASSETS = null, AI = null, AI_IMG = false, saveTimer = null, saving = false, pending = false;
 const saveEl = document.getElementById('save'), aiEl = document.getElementById('ai');
@@ -569,7 +600,7 @@ function normItem(o, r, status) {
 /* ---------- auto layout ---------- */
 const frontOf = rot => [Math.round(Math.sin(rot * Math.PI / 180)), Math.round(Math.cos(rot * Math.PI / 180))];
 function footprint(i) { const sw = i.rot % 180 !== 0; return {w:sw ? i.d : i.w, d:sw ? i.w : i.d}; }
-function wallMount(c) { return ['art','mirror','curtains'].includes(c); }
+function wallMount(c) { return ['art','mirror','curtains','sconce'].includes(c); }
 function autoPlace(r, items) {
   const occ = {N:[], S:[], E:[], W:[]}, wocc = {N:[], S:[], E:[], W:[]};
   r.openings.forEach(o => { occ[o.wall].push([o.at - 4, o.at + o.w + 4]); wocc[o.wall].push([o.at, o.at + o.w]); });
@@ -602,7 +633,7 @@ function autoPlace(r, items) {
   const rank = i => { const k = order.indexOf(i.cat); return k < 0 ? (i.cat === 'table lamp' ? 99 : 50) : k; };
   const todo = items.filter(i => i.x == null).sort((a, b) => rank(a) - rank(b));
   todo.forEach(i => {
-    const anchor = c => items.find(o => o.cat === c && o.x != null);
+    const anchor = c => items.find(o => o.cat === c && o.x != null && o.status !== 'removed');
     if (['rug','runner','bath mat'].includes(i.cat)) {
       const a = anchor('bed') || anchor('sofa');
       if (a && i.cat === 'rug') { const f = frontOf(a.rot); i.x = a.x + f[0] * 12; i.z = a.z + f[1] * 12; i.rot = a.rot % 180 ? 90 : 0; }
@@ -626,6 +657,27 @@ function autoPlace(r, items) {
       const win = r.openings.find(o => o.type === 'window' && !used.some(u => u.win === o));
       if (win) { i.win = win; i.w = win.w + 16; put(i, win.wall, win.at - 8); delete i.win; return; }
     }
+    if (i.cat === 'sconce') {
+      const b = anchor('bed') || anchor('sofa') || anchor('desk');
+      if (b) {
+        const n = items.filter(o => o.cat === 'sconce' && o.x != null && o !== i).length, f = frontOf(b.rot), side = [f[1], -f[0]], sgn = n % 2 ? -1 : 1, off = b.w / 2 + 10;
+        i.x = b.x + side[0] * sgn * off - f[0] * (b.d / 2 - 1); i.z = b.z + side[1] * sgn * off - f[1] * (b.d / 2 - 1); i.rot = b.rot; i.elev = i.elev || 52; return;
+      }
+    }
+    if (i.cat === 'art' && i.w >= 24 && !items.some(o => o !== i && o.cat === 'art' && o._over)) {
+      const b = anchor('bed') || anchor('sofa') || anchor('sideboard') || anchor('media console') || anchor('dresser');
+      if (b) { const f = frontOf(b.rot); i.x = b.x - f[0] * (b.d / 2 - 0.5); i.z = b.z - f[1] * (b.d / 2 - 0.5); i.rot = b.rot; i.elev = i.elev || Math.max(b.h + 8, b.cat === 'bed' ? 48 : 40); i._over = 1; return; }
+    }
+    if (['throw','pillows'].includes(i.cat)) {
+      const b = anchor('bed') || anchor('sofa');
+      if (b) { const f = frontOf(b.rot), along = i.cat === 'throw' ? b.d / 2 - 14 : -(b.d / 2 - 10); i.x = b.x + f[0] * along; i.z = b.z + f[1] * along; i.rot = b.rot; i.elev = b.cat === 'bed' ? (i.cat === 'throw' ? 23 : 24) : 17; if (i.cat === 'throw') i.w = Math.min(i.w, b.w); return; }
+    }
+    if (i.cat === 'decor') {
+      const surf = ['dresser','console table','sideboard','media console','nightstand','coffee table','side table','desk','shelf','bookcase','vanity','counter'];
+      const ss = items.filter(o => surf.includes(o.cat) && o.x != null);
+      if (ss.length) { const s2 = ss.map(o => ({o, n:items.filter(d2 => d2 !== i && d2.cat === 'decor' && d2._on === o.id).length})).sort((a, b) => a.n - b.n)[0], o = s2.o, f = frontOf(o.rot), sd = [f[1], -f[0]], off = (s2.n % 2 ? -1 : 1) * Math.min(o.w / 2 - i.w / 2 - 1, 6 + s2.n * 4);
+        i.x = o.x + sd[0] * off; i.z = o.z + sd[1] * off; i.elev = ['bookcase','shelf'].includes(o.cat) ? Math.round(o.h * 0.5) : o.h; i._on = o.id; return; }
+    }
     if (i.cat === 'table lamp') {
       const s = items.find(o => ['nightstand','side table','dresser','console table','media console','desk','sideboard'].includes(o.cat) && o.x != null && !items.some(l => l !== i && l.cat === 'table lamp' && l.x === o.x && l.z === o.z));
       if (s) { i.x = s.x; i.z = s.z; i.elev = s.h; return; }
@@ -637,6 +689,7 @@ function autoPlace(r, items) {
     }
     i.x = r.w / 2; i.z = r.d / 2;
   });
+  items.forEach(i => { delete i._over; delete i._on; });
   return items;
 }
 
@@ -653,6 +706,32 @@ const LOOKS = [
   {title:'Natural textured', summary:'Woven textures, linen and greenery, with a layered rug and softer shapes.', wood:'#9c7652', fabric:'#d9cfbf', accent:'#7a8c5a', word:'rattan', mult:0.92},
   {title:'Modern contrast', summary:'Walnut and black accents against white walls, sharper lines and one statement piece.', wood:'#5e3f2a', fabric:'#cfd2d4', accent:'#1f2a3a', word:'walnut', mult:1.12}
 ];
+const KIT = {
+  bedroom:[['art','Large framed print over the bed',40,1.5,30,[35,120,320,900]],['sconce','Plug-in wall sconce',6,8,12,[25,70,180,450],2],['plant','Fiddle leaf fig in woven basket',22,22,60,[40,90,180,350]],['plant','Trailing pothos',10,10,14,[15,30,60,120]],['curtains','Linen curtain panels',56,2,84,[30,90,240,600]],['pillows','Accent pillow set',44,8,18,[30,70,160,380]],['throw','Chunky knit throw',50,14,2,[25,60,150,350]],['decor','Ceramic vase with dried stems',8,8,18,[15,40,90,220]],['decor','Stack of design books',10,8,5,[20,40,80,160]],['decor','Candle pair on a tray',10,6,8,[15,35,70,150]],['basket','Woven storage basket',16,16,14,[20,45,110,260]]],
+  living:[['art','Large abstract canvas',44,1.5,32,[45,150,420,1200]],['art','Framed photograph',20,1.5,26,[25,70,180,450]],['floor lamp','Arc floor lamp',16,16,64,[40,140,380,1100]],['plant','Olive tree in planter',24,24,64,[50,110,220,450]],['plant','Snake plant',10,10,26,[20,40,80,160]],['pillows','Throw pillow set',48,8,20,[35,80,180,420]],['throw','Linen throw blanket',50,14,2,[25,60,150,350]],['decor','Large ceramic bowl',12,12,4,[20,45,110,260]],['decor','Coffee table books',11,9,5,[20,40,80,160]],['decor','Bud vases with stems',8,6,14,[15,35,80,180]],['basket','Lidded woven basket',18,18,18,[25,60,140,320]],['mirror','Round wall mirror',30,1.5,30,[40,120,320,800]]],
+  kitchen:[['art','Framed kitchen print',18,1.5,24,[20,60,160,420]],['plant','Potted herbs',12,6,10,[15,30,60,120]],['decor','Wood cutting board set',14,10,4,[20,45,100,220]],['decor','Fruit bowl',11,11,4,[15,35,80,180]],['decor','Ceramic utensil crock',6,6,9,[12,25,60,140]]],
+  bath:[['art','Small framed print',14,1.5,18,[15,50,140,350]],['plant','Eucalyptus in a vase',6,6,18,[12,25,50,100]],['decor','Stone vanity tray',10,6,2,[15,30,70,160]],['decor','Folded towel set',12,8,6,[25,50,120,260]],['basket','Woven hamper',16,16,22,[25,55,130,300]]],
+  office:[['art','Framed print',24,1.5,32,[25,90,260,700]],['table lamp','Desk lamp',8,8,18,[25,70,180,450]],['plant','Rubber plant',14,14,36,[25,60,120,240]],['decor','Desk tray and books',10,8,5,[15,35,80,180]],['basket','Woven basket',14,14,12,[20,40,100,220]]]
+};
+function kitItems(r, oi, L) {
+  const out = [];
+  (KIT[rtype(r.name)] || KIT.living).forEach(n => {
+    if (n[0] === 'curtains' && (!r.openings.some(o => o.type === 'window') || r.items.some(i => i.cat === 'curtains' && i.status !== 'removed'))) return;
+    for (let q = 0; q < (n[6] || 1); q++) {
+      const [cat, name, w, d, h, prices] = n, g = catGroup(cat), tid = r.budget.tiers[g] || 't2', ti = Math.max(0, P.tiers.findIndex(t => t.id === tid)), tier = P.tiers[ti] || P.tiers[1];
+      const local = P.prefs.localFirst && ['art','plant','decor','basket'].includes(cat) && (out.length + oi) % 3 === 0;
+      const color = ['pillows','throw','curtains'].includes(cat) ? L.fabric : cat === 'plant' ? '#5f8a4e' : ['decor','sconce','table lamp','floor lamp'].includes(cat) ? L.accent : cat === 'basket' ? '#b89a6e' : L.wood;
+      out.push({id:uid(), status:'new', keep:true, cat, group:g, name, retailer:local ? 'Local shop' : tier.brands[out.length % tier.brands.length], price:Math.round(prices[Math.min(ti, 3)] * L.mult / 5) * 5, w, d, h, color, x:null, z:null, rot:0, elev:0, search:(local ? 'handmade ' : L.word + ' ') + name.toLowerCase()});
+    }
+  });
+  return out;
+}
+function sampleRefresh(r) {
+  const L = Object.assign({}, LOOKS[0], r.vision.style && r.vision.style.palette ? {accent:r.vision.style.palette[3] || LOOKS[0].accent, fabric:r.vision.style.palette[1] || LOOKS[0].fabric} : {});
+  const own = r.items.filter(i => !(i.rec && i.rec.action === 'remove')).map(i => Object.assign({}, i, {status:i.status === 'fixed' ? 'fixed' : 'existing'}));
+  const items = own.concat(kitItems(r, 0, L));
+  return {id:uid(), kind:'refresh', title:'Refresh', summary:'Keeps the furniture you own and layers in lighting, art, plants, textiles and styled decor.', moves:[], items:autoPlace(r, items), source:'sample'};
+}
 const rtype = n => /bed/i.test(n) ? 'bedroom' : /kitchen/i.test(n) ? 'kitchen' : /bath/i.test(n) ? 'bath' : /office|study/i.test(n) ? 'office' : 'living';
 function sampleOptions(r) {
   const kept = r.items.filter(i => i.status === 'fixed' || i.keep);
@@ -682,6 +761,7 @@ function sampleOptions(r) {
       total = fresh().reduce((s, i) => s + i.price, 0);
     }
     items.forEach(i => { delete i._p; delete i._t; delete i._m; });
+    kitItems(r, oi, L).filter(x => !items.some(y => y.cat === x.cat && !['decor','plant','art'].includes(x.cat))).forEach(x => items.push(x));
     return {id:uid(), title:L.title, summary:L.summary, items:autoPlace(r, items), source:'sample'};
   });
 }
@@ -809,7 +889,18 @@ function makeViewer() {
     else if (cat === 'cabinet') { B(g,0,0,w,d,e,e+h,c); const n = Math.max(1, Math.round(w / 15)); for (let k = 0; k < n; k++) { const dw = w / n; B(g,-w/2+dw*(k+0.5),d/2+0.2,dw-1.5,0.5,e+1.5,e+h-1.5,shade(c,0.96)); C(g,-w/2+dw*(k+0.5)+(k%2?-1:1)*(dw/2-3),d/2+0.8,0.6,e+(e?2:h-10),e+(e?3:h-9),'#c9ccd0',{metalness:0.7,roughness:0.3}); } }
     else if (cat === 'appliance' && /range|stove/i.test(i.name)) { B(g,0,0,w,d,0,h,c,{roughness:0.4}); B(g,0,-d/2+2,w,4,h,h+8,c); [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a2,b2]) => C(g,a2*w/4,b2*d/5+2,3.5,h,h+0.6,'#1d1e21')); B(g,0,d/2+0.2,w-4,0.4,4,h-8,'#2b2d31'); }
     else if (cat === 'appliance' && /refrig|fridge/i.test(i.name)) { B(g,0,0,w,d,0,h,c,{roughness:0.35}); B(g,0,d/2+0.1,w-1,0.3,h*0.62,h*0.63,'#d0d0cc'); }
-    else if (['bedding','pillows'].includes(cat)) { /* shown in lists only */ }
+    else if (cat === 'sconce') { const y = e || 56; B(g,0,0,4,1,y-3,y+3,'#2b2b2b'); B(g,0,3,1,6,y,y+1,'#2b2b2b'); C(g,0,6,Math.max(w/2,3),y-2,y+h-4,c,{emissive:new THREE.Color('#ffd9a0'), emissiveIntensity:0.55, clippingPlanes:[clip]}); }
+    else if (cat === 'decor') {
+      if (/book/i.test(i.name)) { [0,1,2].forEach(k => B(g,(k-1)*0.6,0,w-k,d-k*0.5,e+k*1.6,e+k*1.6+1.5,['#e9e2d3','#c47a4f','#2f3b44'][k])); }
+      else if (/tray|bowl/i.test(i.name)) C(g,0,0,w/2,e,e+Math.min(h,3),c,{roughness:0.4});
+      else if (/candle/i.test(i.name)) { C(g,-1.5,0,1.4,e,e+h*0.8,'#f4efe6'); C(g,1.8,0,1.4,e,e+h*0.55,'#f4efe6'); }
+      else { const vh = Math.max(4, h * 0.6); C(g,0,0,Math.max(w*0.32,1.5),e,e+vh,c,{roughness:0.35}); if (/stem|branch|flower|dried/i.test(i.name)) for (let k = 0; k < 5; k++) { const m = C(g,Math.cos(k*1.3)*1.2,Math.sin(k*1.3)*1.2,0.15,e+vh,e+h,'#7a6a4f'); m.rotation.z = (k-2)*0.12; } }
+    }
+    else if (cat === 'basket') { C(g,0,0,w/2,e,e+h,c,{map:'fabric', rx:2, ry:1, roughness:1}); C(g,0,0,w/2-0.8,e+h-0.6,e+h,shade(c,0.6)); }
+    else if (cat === 'throw') { B(g,0,0,w,d,e,e+Math.max(h,1.5),c,FAB(w,d,0.6)); }
+    else if (cat === 'ottoman' || cat === 'bench') { B(g,0,0,w,d,e+(cat === 'bench' ? 0 : 0),e+h,c,cat === 'ottoman' ? FAB(w,d,3) : WOOD(w)); }
+    else if (cat === 'pillows') { const n = Math.max(2, Math.min(4, Math.round(w / 18))); for (let k = 0; k < n; k++) B(g,-w/2+(k+0.5)*w/n,0,w/n-2,5,e,e+h,k % 2 ? c : shade(c,0.85),FAB(8,8,2)); }
+    else if (cat === 'bedding') { /* shown in lists only */ }
     else { B(g,0,0,w,d,e,e+h,c); }
     if (i.photo && goodUrl(i.photo) && ['art','rug','runner','bath mat','curtains'].includes(cat)) {
       const t = new THREE.TextureLoader().load(i.photo); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8;
@@ -893,8 +984,15 @@ function makeViewer() {
     sun.position.set(p[0], p[1], p[2]); sun.target.position.set(room.w / 2, 0, room.d / 2);
     fill.position.set(room.w / 2, room.h - 12, room.d / 2);
   }
-  function eye() {
+  function cornerList() { const ins = 10; return [[ins, ins], [room.w - ins, ins], [ins, room.d - ins], [room.w - ins, room.d - ins]]; }
+  function bestCorner() { if (!room) return 0; const cs = cornerList(), pts = items.filter(i => i.x != null && !['rug','runner','bath mat','art','mirror','curtains'].includes(i.cat));
+    const score = c => { const tgt = [room.w - c[0], room.d - c[1]]; let near = 1e9, seen = 0; pts.forEach(i => { const dd = Math.hypot(i.x - c[0], i.z - c[1]) - Math.max(i.w, i.d) / 2; near = Math.min(near, dd); const v1 = [tgt[0] - c[0], tgt[1] - c[1]], v2 = [i.x - c[0], i.z - c[1]]; if ((v1[0]*v2[0] + v1[1]*v2[1]) > 0) seen++; }); return Math.min(near, 40) * 2 + seen * 6; };
+    return [0, 1, 2, 3].sort((a, b) => score(cs[b]) - score(cs[a]))[0]; }
+  function eye(k) {
     if (!room) return;
+    if (typeof k === 'number') { const c = cornerList()[k]; camera.fov = 64; camera.updateProjectionMatrix(); camera.position.set(c[0], 60, c[1]);
+      let tx = room.w - c[0] + (c[0] < room.w / 2 ? -room.w * 0.1 : room.w * 0.1), tz = room.d - c[1] + (c[1] < room.d / 2 ? -room.d * 0.1 : room.d * 0.1);
+      controls.target.set(Math.min(room.w - 6, Math.max(6, tx)), 38, Math.min(room.d - 6, Math.max(6, tz))); cut = false; cutBtn.setAttribute('aria-pressed', 'false'); clip.constant = 500; light(); controls.update(); return; }
     const ins = 10, corners = [[ins, ins], [room.w - ins, ins], [ins, room.d - ins], [room.w - ins, room.d - ins]];
     const pts = items.filter(i => i.x != null && !['rug','runner','bath mat','art','mirror','curtains'].includes(i.cat));
     const score = c => { const tgt = [room.w - c[0], room.d - c[1]]; let near = 1e9, seen = 0; pts.forEach(i => { const dd = Math.hypot(i.x - c[0], i.z - c[1]) - Math.max(i.w, i.d) / 2; near = Math.min(near, dd); const v1 = [tgt[0] - c[0], tgt[1] - c[1]], v2 = [i.x - c[0], i.z - c[1]]; if ((v1[0]*v2[0] + v1[1]*v2[1]) > 0) seen++; }); return Math.min(near, 40) * 2 + seen * 6; };
@@ -1026,7 +1124,7 @@ function makeViewer() {
     if (r) onPick(r.id);
   });
   (function loop() { if (flyT) flyT(performance.now()); if (el.isConnected) { controls.update(); renderer.render(scene, camera); } requestAnimationFrame(loop); })();
-  return {el, show, select, eye, info, snap, showHome, flyHome, flyRoom, toScreen, poseOf, get flying() { return !!flyT; }};
+  return {el, show, select, eye, bestCorner, info, snap, showHome, flyHome, flyRoom, toScreen, poseOf, get flying() { return !!flyT; }};
 }
 const V = makeViewer();
 let HV = null;
@@ -1156,13 +1254,16 @@ ${st ? `<h3>Style direction${st.name ? ': ' + esc(st.name) : ''}</h3><p>${esc(st
     const k = Math.min(ui.opt[r.id] ?? r.chosen ?? 0, Math.max(0, r.options.length - 1)), o = r.options[k];
     const total = o ? o.items.filter(x => x.status === 'new').reduce((a, x) => a + (x.price || 0), 0) : 0, over = o && total > r.budget.max;
     h = `<div class="grid"><div>${o ? '<div id="vslot"></div>' : `<div class="drop">Generate design options for ${esc(r.name)} to see them here in 3D.</div>`}</div>
-    <div class="card"><div class="row sp"><h2>${esc(r.name)} designs</h2><button class="btn pri" data-act="gen" ${busy('gen')}>${label('gen', r.options.length ? 'Regenerate' : 'Generate 3 options', 'Designing…')}</button></div>
+    <div class="card"><div class="row sp"><h2>${esc(r.name)} designs</h2><div class="row"><button class="btn" data-act="refresh" ${busy('rf')}>${label('rf', 'Refresh what I own', 'Styling…')}</button><button class="btn pri" data-act="gen" ${busy('gen')}>${label('gen', r.options.some(x => x.kind !== 'refresh') ? 'Regenerate' : 'Generate 3 options', 'Designing…')}</button></div></div>
+      <p class="mut" style="margin-top:4px">Refresh keeps your furniture, fixes the layout and adds lighting, art, plants, textiles and decor. Generate designs the room from scratch.</p>
       ${r.options.length ? `<div class="opts">${r.options.map((x, j) => `<button class="chip" data-act="opt" data-k="${j}" aria-pressed="${j === k}">${esc(x.title)}${r.chosen === j ? ' ✓' : ''}</button>`).join('')}</div>` : '<p class="mut">Uses your room, vision, inspiration, keep list, tiers and budget.</p>'}
       ${o ? `<p>${esc(o.summary)}</p>
         <div class="row sp"><b class="num">${money(total)} new pieces</b><span class="mut">Budget ${money(r.budget.min)} to ${money(r.budget.max)}</span></div>
         <div class="meter ${over ? 'over' : ''}"><i style="width:${Math.min(100, total / Math.max(1, r.budget.max) * 100)}%"></i></div>
         ${o.source === 'sample' ? '<div class="note">Sample design from the built-in generator. Prices are typical ranges, not live quotes.</div>' : o.source === 'curated' ? '<div class="note">Real products with links to each product page. Prices were checked Nov 29, 2026 and can change; some sizes are approximate. Add a screenshot of each product to show it in 3D and in staging.</div>' : '<div class="note">Prices are estimates. Links search the retailer for the piece.</div>'}
-        ${o.items.map((x, j) => itemRow(x, j, r)).join('')}
+        ${o.moves && o.moves.length ? `<h3>Layout changes</h3>${o.moves.map(m => `<div class="move"><b>${esc(m.name)}</b><span class="mut">${esc(m.reason)}</span></div>`).join('')}` : o.kind === 'refresh' ? '<p class="mut">Layout kept as is.</p>' : ''}
+        ${DGROUPS.map(([g, gn]) => { const rows = o.items.map((x, j) => [x, j]).filter(([x]) => dgroup(x) === g); if (!rows.length) return ''; const sum = rows.reduce((a, [x]) => a + (x.status === 'new' ? x.price || 0 : 0), 0);
+          return `<details class="grp" ${g === 'own' && rows.length > 4 ? '' : 'open'}><summary><span>${gn}</span><span class="mut num">${rows.length}${sum ? ' · ' + money(sum) : ''}</span></summary>${rows.map(([x, j]) => itemRow(x, j, r)).join('')}</details>`; }).join('')}
         <div class="row" style="margin-top:14px"><button class="btn pri" data-act="choose" data-k="${k}">${r.chosen === k ? 'Chosen design ✓' : 'Use this design'}</button></div>` : ''}
     </div></div>`;
   }
@@ -1178,16 +1279,18 @@ ${st ? `<h3>Style direction${st.name ? ': ' + esc(st.name) : ''}</h3><p>${esc(st
       <h3>Light</h3><div class="row">${[['day','Daylight'],['evening','Evening']].map(([k, n]) => `<button class="chip" data-act="mood" data-k="${k}" aria-pressed="${ui.mood === k}">${n}</button>`).join('')}</div>
       <div class="row" style="margin-top:12px"><label>Image model<select data-act="model">${(IS_WEB ? [['google/gemini-3.1-flash-image','Nano Banana 2 (about 7¢)'],['google/gemini-3-pro-image','Nano Banana Pro (about 13¢)']] : [['openai/gpt-image-2','GPT Image 2'],['bfl/flux-3-image','FLUX 3 Image (about 5¢)'],['bytedance/seedream-5.5','Seedream 5.5 (about 2¢)']]).map(([k, n]) => `<option value="${k}" ${ui.model === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
         ${openai ? `<label>Quality<select data-act="quality">${['low','medium','high'].map(q => `<option ${ui.quality === q ? 'selected' : ''}>${q}</option>`).join('')}</select></label>` : ''}</div>
-      <div class="row" style="margin-top:12px"><button class="btn pri" data-act="render" ${busy('render')}>${label('render', 'Render staging photo', 'Rendering… about 30 s')}</button><button class="btn" data-act="copyprompt">Copy prompt</button></div>
+      <div class="row" style="margin-top:12px"><button class="btn pri" data-act="renderpair" ${busy('pair')}>${label('pair', 'Render both sides of the room', 'Rendering 2 views… about 1 min')}</button><button class="btn" data-act="render" ${busy('render')}>${label('render', 'Render this view only', 'Rendering…')}</button><button class="btn" data-act="copyprompt">Copy prompt</button></div>
+      <p class="mut" style="margin-top:6px">Both sides renders two photos from opposite corners so you see the whole room, with the same furniture, art and decor in each.</p>
       ${r.approved ? `<div class="approved">Approved: ${esc(r.approved.name || '')}. ${nextRoom(r) ? `<button class="btn" data-act="nextroom">Next room: ${esc(nextRoom(r).name)}</button>` : `<button class="btn pri" data-act="step" data-i="3">All rooms approved. Go to Budget</button>`} <button class="btn" data-act="unapprove">Undo</button></div>` : `<div class="row" style="margin-top:12px"><button class="btn pri" data-act="approve">Approve ${esc(src.name)}</button><span class="mut">Approving locks this design for Budget and Shop.</span></div>`}
       <p class="mut" style="margin-top:8px">Renders run on your connected Vercel AI Gateway and use its credits. The image model follows your layout, sizes and colors but invents small details, so buy from the 3D sizes and the list, not the picture.</p>
       ${cur ? `<h3>${esc(cur.source)} · ${esc(cur.mood === 'evening' ? 'Evening' : 'Daylight')}</h3>
+        ${pairOf(r, cur).length > 1 ? `<div class="pair">${pairOf(r, cur).map(x => `<button data-act="shot" data-k="${esc(x.id)}" aria-pressed="${x === cur}"><img src="${esc(x.url)}" alt="View ${x.side}"><span>View ${x.side}</span></button>`).join('')}</div>` : ''}
         <div class="cmp" style="--cut:50%">${beforeUrl && goodUrl(beforeUrl) ? `<img src="${esc(beforeUrl)}" alt="Before">` : ''}<div class="after"><img src="${esc(cur.url)}" alt="Staged render"></div><div class="bar"></div><span class="lb" style="left:8px">${beforeKey === 'model' ? '3D layout' : 'Your photo'}</span><span class="lb" style="right:8px">Staged</span><input type="range" min="0" max="100" value="50" class="cmpr" aria-label="Compare before and after"></div>
         <div class="row" style="margin-top:8px"><span class="mut">Compare with</span><button class="chip" data-act="before" data-k="model" aria-pressed="${beforeKey === 'model'}">3D layout</button>${r.photos.slice(0, 4).filter(m => goodUrl(m.url)).map((m, j) => `<button class="chip" data-act="before" data-k="${esc(m.url)}" aria-pressed="${beforeKey === m.url}">Photo ${j + 1}</button>`).join('')}<button class="btn" data-act="rmrender" data-k="${esc(cur.id)}">Delete</button></div>
         ${IS_WEB && src.key !== 'today' ? `<div class="row" style="margin-top:10px"><button class="btn pri" data-act="findprod" data-k="${esc(cur.id)}" ${busy('fp')}>${label('fp', 'Find real products in this photo', 'Searching…')}</button><span class="mut">Reverse image search on each new piece</span></div>
           ${Object.entries(ui.matches || {}).map(([id, m]) => { const it3 = findItem(r, id); if (!it3) return ''; return `<div class="card" style="margin-top:10px;padding:12px"><div class="row">${m.crop ? `<img src="${esc(m.crop)}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px">` : ''}<div><b style="font-size:14px">${esc(it3.name)}</b>${m.best ? `<div class="mut">Looks like: ${esc(m.best)}</div>` : ''}</div></div>
             ${m.list.length ? m.list.map((p, n) => `<div class="row sp" style="padding:6px 0;border-top:1px solid var(--line)"><div style="display:flex;gap:8px;align-items:center;min-width:0">${p.img && /^https:/.test(p.img) ? `<img src="${esc(p.img)}" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:6px" referrerpolicy="no-referrer">` : ''}<div style="min-width:0"><a href="${esc(p.url)}" target="_blank" rel="noopener" style="font-size:14px">${esc(p.title || domainOf(p.url))}</a><div class="mut">${esc(retailerOf(domainOf(p.url)))}</div></div></div><button class="btn" data-act="usematch" data-id="${esc(id)}" data-n="${n}">Use</button></div>`).join('') : `<p class="mut" style="margin:6px 0 0">${m.error ? 'Search failed for this piece.' : 'No store pages found. Try Swap, or paste a product link in Designs.'}</p>`}</div>`; }).join('')}` : ''}
-        ${renders.length > 1 ? `<div class="gal">${renders.map(x => `<button data-act="shot" data-k="${esc(x.id)}" aria-pressed="${x === cur}" aria-label="${esc(x.source)}"><img src="${esc(x.url)}" alt=""></button>`).join('')}</div>` : ''}` : '<div class="drop" style="min-height:180px;margin-top:14px">Your staging photos appear here</div>'}
+        ${renders.length > 1 ? `<div class="gal">${renders.filter(x => !x.set || x.side <= 1).map(x => `<button data-act="shot" data-k="${esc(x.id)}" aria-pressed="${x === cur}" aria-label="${esc(x.source)}"><img src="${esc(x.url)}" alt=""></button>`).join('')}</div>` : ''}` : '<div class="drop" style="min-height:180px;margin-top:14px">Your staging photos appear here</div>'}
     </div></div>`;
   }
   if (ui.step === 6) {
@@ -1196,7 +1299,10 @@ ${st ? `<h3>Style direction${st.name ? ': ' + esc(st.name) : ''}</h3><p>${esc(st
     const byShop = {};
     lines.forEach(l => { (byShop[l.i.retailer || 'Other'] = byShop[l.i.retailer || 'Other'] || []).push(l); });
     const total = lines.reduce((a, l) => a + (l.i.price || 0), 0), bought = lines.filter(l => l.i.bought).reduce((a, l) => a + (l.i.price || 0), 0);
-    h = `<div class="card"><div class="row sp"><h2>Shopping list</h2><button class="btn" data-act="copy">Copy list</button></div>
+    const tab = ui.shopTab || 'find';
+    const tabs = `<div class="tabs" style="margin-bottom:14px"><button data-act="shoptab" data-k="find" aria-pressed="${tab === 'find'}">Find your pieces</button><button data-act="shoptab" data-k="list" aria-pressed="${tab === 'list'}">Shopping list</button></div>`;
+    if (tab === 'find') h = tabs + matchHtml(); else
+    h = tabs + `<div class="card"><div class="row sp"><h2>Shopping list</h2><button class="btn" data-act="copy">Copy list</button></div>
       ${lines.length ? `<div class="row sp"><b class="num">${money(total)} across ${lines.length} pieces</b><span class="mut num">${money(bought)} bought</span></div>
       <div class="meter"><i style="width:${total ? bought / total * 100 : 0}%"></i></div>
       <div class="note">Checkout happens on each store's site. Local shop links open a map search near your ZIP.</div>
@@ -1219,7 +1325,7 @@ function itemRow(x, j, r) {
   const alts = ui.alts[x.id];
   return `<div class="item">${x.photo && goodUrl(x.photo) ? `<img class="pth" src="${esc(x.photo)}" alt="">` : `<span class="sw" style="background:${hex(x.color)}"></span>`}<div><b style="font-size:14px">${esc(x.name)}</b><div class="mut">${tag} · ${Math.round(x.w)} × ${Math.round(x.d)} × ${Math.round(x.h)} in${x.status === 'new' ? ` · <a href="${esc(shopLink(x))}" target="_blank" rel="noopener">${isReal(x) ? 'Product page' : x.retailer === 'Local shop' ? 'Find nearby' : 'Shop'}</a>` : ''}${x.look ? `<br>${esc(x.look)}` : ''}</div>
       ${x.status === 'new' ? `<div class="row" style="margin-top:6px"><label class="btn" style="display:inline-flex;align-items:center;font-size:13px;min-height:34px">${busy('ph' + x.id) ? 'Reading photo…' : x.photo ? 'Replace product photo' : 'Add product photo'}<input type="file" accept="image/*" data-act="itemphoto" data-id="${esc(x.id)}" style="display:none"></label><input placeholder="Paste product page link" value="${esc(x.url || '')}" data-act="itemurl" data-id="${esc(x.id)}" style="flex:1;min-width:160px;font-size:14px"></div>` : ''}</div>
-    <div class="row" style="justify-content:flex-end">${x.status === 'new' ? `<span class="num">${money(x.price)}</span><button class="btn" data-act="swap" data-k="${j}" ${busy('swap' + x.id)}>${label('swap' + x.id, 'Swap', '…')}</button>` : ''}</div>
+    <div class="row" style="justify-content:flex-end">${x.status === 'new' ? `<span class="num">${money(x.price)}</span><button class="btn" data-act="findreal" data-id="${esc(x.id)}">${isReal(x) ? 'Change' : 'Find real ones'}</button><button class="btn" data-act="swap" data-k="${j}" ${busy('swap' + x.id)}>${label('swap' + x.id, 'Swap', '…')}</button>` : ''}</div>
     ${alts ? `<div class="alts">${alts.map((a, n) => `<div class="row sp"><span style="font-size:14px">${esc(a.name)} <span class="mut">· ${esc(a.retailer)} · ${money(a.price)}</span></span><button class="btn" data-act="pickalt" data-k="${j}" data-n="${n}">Use</button></div>`).join('')}<button class="btn" data-act="closealt" data-k="${j}">Keep current</button></div>` : ''}</div>`;
 }
 const isReal = i => typeof i.url === 'string' && /^https:\/\/[^\s"'<>]+$/.test(i.url);
@@ -1259,7 +1365,8 @@ function scSrc(r) {
   return {items:r.items, name:'Room today', key:'today'};
 }
 const scItems = r => ui.sc.layer === 'today' ? r.items : scSrc(r).items;
-function scShot(r) { const rs = r.renders || []; return (r.approved && rs.find(x => x.id === r.approved.render)) || rs.find(x => x.source !== 'Room today') || rs.find(x => x.source === 'Room today') || null; }
+function scShot(r) { const rs = r.renders || []; const s = (r.approved && rs.find(x => x.id === r.approved.render)) || rs.find(x => x.source !== 'Room today') || rs.find(x => x.source === 'Room today') || null; if (!s) return null; const pr = pairOf(r, s); return pr[0] || s; }
+const scPair = r => pairOf(r, scShot(r));
 const scPhoto = r => (r.photos.find(m => goodUrl(m.url)) || {}).url;
 function miniPlan(lay, cur) {
   const e = lay.ext, rooms = P.rooms.map(x => { const o = lay.offs[x.id]; return `<rect x="${o[0]}" y="${o[1]}" width="${x.w}" height="${x.d}" class="${cur && cur.id === x.id ? 'on' : ''}" data-act="sroom" data-id="${esc(x.id)}"><title>${esc(x.name)}</title></rect>`; }).join('');
@@ -1279,7 +1386,7 @@ function showcaseHtml() {
     const s = scShot(r), photo = scPhoto(r), v = sc.view, src = scSrc(r), k = P.rooms.indexOf(r);
     if (v !== '3d') {
       if (s && v === 'compare' && photo) shot = cmpHtml(photo, 'Today', s.url, 'Staged');
-      else if (s && v !== 'today') shot = `<img class="kb" src="${esc(s.url)}" alt="${esc(r.name)}, staged">`;
+      else if (s && v !== 'today') { const pr = scPair(r), cur2 = pr[Math.min(sc.side || 0, pr.length - 1)] || s; shot = `<img class="kb" src="${esc(cur2.url)}" alt="${esc(r.name)}, staged">`; }
       else if (photo) shot = `<img class="kb" src="${esc(photo)}" alt="${esc(r.name)} today">`;
     }
     const unstaged = !s ? `<div class="unstaged"><small>Not staged yet</small><p>See ${esc(r.name.toLowerCase())} as a finished, styled listing photo.</p><button class="sbtn pri" data-act="scstage" data-id="${esc(r.id)}" ${ui.busy ? 'disabled' : ''}>${label('sc' + r.id, 'Stage this room', 'Staging, about 30 s')}</button></div>` : '';
@@ -1287,7 +1394,7 @@ function showcaseHtml() {
     const views = [['staged', 'Staged', !!s], ['compare', 'Before and after', !!(s && photo)], ['today', 'Today', !!photo], ['3d', 'Walk in 3D', true]].filter(x => x[2]);
     cap = `<button class="arrow l" data-act="scstep" data-k="-1" aria-label="Previous room">‹</button><button class="arrow r" data-act="scstep" data-k="1" aria-label="Next room">›</button>
       <div class="st-cap"><small>${k + 1} of ${n}</small><h3>${esc(r.name)}</h3><span>${ftin(r.w)} × ${ftin(r.d)}${src.key !== 'today' ? ' · ' + esc(src.name) : ''}${s && s.source ? '' : ''}</span>
-      <div class="segs">${views.map(([key, lbl]) => `<button data-act="scview" data-k="${key}" aria-pressed="${(v === key || (key === 'staged' && v === 'staged'))}">${lbl}</button>`).join('')}</div></div>`;
+      ${v === 'staged' && scPair(r).length > 1 ? `<div class="segs" style="margin-right:8px">${scPair(r).map((x, j) => `<button data-act="scside" data-k="${j}" aria-pressed="${(sc.side || 0) === j}">View ${j + 1}</button>`).join('')}</div>` : ''}<div class="segs">${views.map(([key, lbl]) => `<button data-act="scview" data-k="${key}" aria-pressed="${(v === key || (key === 'staged' && v === 'staged'))}">${lbl}</button>`).join('')}</div></div>`;
   }
   const pins = `<div class="pins">${P.rooms.map((x, k) => `<button class="pin" data-act="sroom" data-id="${esc(x.id)}" data-pin="${esc(x.id)}"><b>${k + 1}</b>${esc(x.name)}${scShot(x) ? '<i title="Staged"></i>' : ''}</button>`).join('')}</div>`;
   const top = `<div class="st-top"><div class="st-t"><small>OC Designs Showcase</small><h2>${esc(P.name)}</h2><span>${beds ? beds + ' bed · ' : ''}${baths ? baths + ' bath · ' : ''}about ${sqft.toLocaleString()} sq ft</span></div>
@@ -1329,7 +1436,7 @@ async function goRoom(id, fromTour) {
   if (ui.step !== 7) { ui.step = 7; render(); await sleep(80); }
   ui.sc.room = null; ui.sc.pending = id; render();
   await HV.flyRoom(r, scItems(r));
-  ui.sc.pending = null; ui.sc.room = id; ui.sc.view = scShot(r) ? 'staged' : scPhoto(r) ? 'today' : '3d'; render();
+  ui.sc.pending = null; ui.sc.room = id; ui.sc.side = 0; ui.sc.view = scShot(r) ? 'staged' : scPhoto(r) ? 'today' : '3d'; render();
 }
 async function goHome() {
   if (!HV || HV.flying) return;
@@ -1353,9 +1460,94 @@ async function stageFor(r) {
   if (!box) { box = document.createElement('div'); box.id = 'offv'; box.style.cssText = 'position:fixed;left:-12000px;top:0;width:1200px'; document.body.append(box); }
   box.append(V.el); V.el.style.height = '800px'; V.show(r, src.items, {});
   await sleep(150); V.eye(); await sleep(50);
-  try { await stage(r); }
+  try { await stagePair(r); }
   finally { if (prev === undefined) delete ui.src[r.id]; else ui.src[r.id] = prev; ui.quality = q; V.el.style.height = ''; V.el.remove(); }
   if (ui.sc.room === r.id) ui.sc.view = 'staged';
+}
+
+
+/* ---------- shop: live product matching ---------- */
+const WEB_URL = 'https://oc-designs-prototype.vercel.app';
+const CAT_SOURCES = {art:['minted.com','juniperprintshop.com','luluandgeorgia.com','cb2.com','westelm.com','crateandbarrel.com'], plant:['thesill.com','bloomscape.com','target.com','ikea.com','crateandbarrel.com'], lighting:['rejuvenation.com','schoolhouse.com','cb2.com','westelm.com','crateandbarrel.com','target.com','ikea.com'], textiles:['parachutehome.com','westelm.com','crateandbarrel.com','hm.com','target.com','ikea.com','luluandgeorgia.com'], decor:['mcgeeandco.com','crateandbarrel.com','cb2.com','westelm.com','target.com','hm.com','anthropologie.com'], furniture:['article.com','westelm.com','crateandbarrel.com','cb2.com','ikea.com','target.com','potterybarn.com','roomandboard.com']};
+function shopDesign(x) { if (x.chosen != null && x.options[x.chosen]) return x.options[x.chosen]; const k = ui.opt[x.id]; return k != null && x.options[k] ? x.options[k] : null; }
+function shopSlots() {
+  const out = [];
+  P.rooms.forEach(x => { const o = shopDesign(x); if (o) o.items.filter(i => i.status === 'new' && !['bedding'].includes(i.cat)).forEach(i => out.push({r:x, i})); });
+  return out;
+}
+const slotGroup = i => dgroup(i) === 'own' ? 'furniture' : dgroup(i);
+function slotFind(id) { return shopSlots().find(s => s.i.id === id); }
+function queryFor(r, i) {
+  const st = r.vision.style, words = [];
+  [i.search || i.name, i.search ? '' : colorName(i.color), i.cat === 'decor' || i.cat === 'basket' ? '' : i.cat].forEach(t => String(t || '').toLowerCase().split(/\s+/).forEach(w => { if (w && !words.includes(w) && !/^(the|a|an|of|over|for|with|and|in|set|pair)$/.test(w)) words.push(w); }));
+  if (st && st.name && words.length < 7) words.push(String(st.name).toLowerCase().split(' ')[0]);
+  return words.slice(0, 9).join(' ');
+}
+function domainsFor(r, i) {
+  const g = catGroup(i.cat), tier = P.tiers.find(t => t.id === r.budget.tiers[g]) || P.tiers[1];
+  const fromTier = (tier ? tier.brands : []).map(b => { const k = Object.keys(DOMAINS).find(n => b.toLowerCase().startsWith(n.toLowerCase())); return k && DOMAINS[k]; }).filter(Boolean);
+  const own = DOMAINS[i.retailer] ? [DOMAINS[i.retailer]] : [];
+  const cat = CAT_SOURCES[slotGroup(i) === 'art' ? 'art' : slotGroup(i) === 'plant' ? 'plant' : g] || [];
+  const ex = P.prefs.exclude.map(x => x.toLowerCase().replace(/[^a-z]/g, ''));
+  return [...new Set(own.concat(fromTier, cat))].filter(d => !ex.some(e => d.replace(/[^a-z]/g, '').includes(e))).slice(0, 12);
+}
+async function loadCands(id, more) {
+  const sl = slotFind(id); if (!sl) return;
+  const c = ui.cands[id] = ui.cands[id] || {list:[], k:0, q:queryFor(sl.r, sl.i)};
+  const qEl = document.getElementById('mq'); if (qEl && ui.slot === id) c.q = qEl.value.trim() || c.q;
+  if (!more) { c.list = []; c.k = 0; }
+  c.loading = true; c.err = null; render();
+  try {
+    const j = await api('products', {query:c.q, domains:domainsFor(sl.r, sl.i), exclude:P.prefs.exclude, n:more ? 20 : 12});
+    const seen = new Set(c.list.map(x => x.url).concat((sl.i.likes || []).map(x => x.url)));
+    (j.items || []).forEach(x => { if (!seen.has(x.url)) { seen.add(x.url); c.list.push(x); } });
+    if (!(j.items || []).length) c.err = 'No products found. Try simpler words, like "walnut table lamp".';
+  } catch(err) { c.err = err && err.code === 'web_error' ? 'Search failed: ' + String(err.message || '').slice(0, 120) : 'Search failed. Try again.'; }
+  c.loading = false; render();
+}
+async function useProduct(id, p) {
+  const sl = slotFind(id); if (!sl) return; const i = sl.i;
+  i.url = p.url; i.retailer = retailerOf(p.domain || domainOf(p.url)); i.name = (p.title || i.name).slice(0, 80); i.search = p.title || i.search;
+  if (p.price) { i.price = Math.round(p.price); i.priceNote = 'From the product page'; } else i.priceNote = 'Check price on product page';
+  if (p.img) { try { const j = await api('proxy', {url:p.img}); const b = await (await fetch(j.image)).blob(); await productPhoto(sl.r, i, new File([b], 'p.jpg', {type:b.type})); } catch(e) {} }
+  i.likes = (i.likes || []).filter(x => x.url !== p.url);
+  save();
+  const next = shopSlots().find(s => !isReal(s.i) && s.i.id !== id && (ui.shopRoom === 'all' || s.r.id === ui.shopRoom));
+  if (next) ui.slot = next.i.id;
+}
+function matchHtml() {
+  const all = shopSlots();
+  if (!all.length) return `<div class="card"><h2>Find your pieces</h2><p class="mut">Choose a design for a room in the Design studio first. Every new piece in it becomes a spot to shop for here.</p></div>`;
+  const rooms = P.rooms.filter(x => shopDesign(x));
+  const slots = all.filter(s => (ui.shopRoom === 'all' || s.r.id === ui.shopRoom) && (ui.shopCat === 'all' || slotGroup(s.i) === ui.shopCat));
+  if (!slots.some(s => s.i.id === ui.slot)) ui.slot = (slots.find(s => !isReal(s.i)) || slots[0] || {i:{}}).i.id || null;
+  const cur = slots.find(s => s.i.id === ui.slot), c = cur && ui.cands[cur.i.id], cand = c && c.list[c.k];
+  const cats = [['all','All']].concat(DGROUPS.filter(([g]) => g !== 'own' && all.some(s => slotGroup(s.i) === g)));
+  const found = all.filter(s => isReal(s.i)).length;
+  const slotBtn = s => `<button class="slot" data-act="mslot" data-id="${esc(s.i.id)}" aria-pressed="${s.i.id === ui.slot}">${s.i.photo && goodUrl(s.i.photo) ? `<img src="${esc(s.i.photo)}" alt="">` : `<span class="sw" style="background:${hex(s.i.color)}"></span>`}<span><b>${esc(s.i.name)}</b><small>${esc(s.r.name)}${isReal(s.i) ? ' · Chosen ✓' : (s.i.likes || []).length ? ` · ${(s.i.likes || []).length} saved` : ''}</small></span></button>`;
+  let deck = '';
+  if (cur) {
+    const i = cur.i;
+    const head = `<div class="dk-h"><div><small>${esc(cur.r.name)} · ${esc((DGROUPS.find(g => g[0] === slotGroup(i)) || [,''])[1])}</small><h3>${esc(i.name)}</h3><span class="mut">${Math.round(i.w)} × ${Math.round(i.d)} × ${Math.round(i.h)} in · budget about ${money(i.price)}</span></div>${isReal(i) ? `<a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">Chosen product page</a>` : ''}</div>`;
+    if (!IS_WEB) deck = head + `<div class="dk-empty"><p>Live product matching runs in the OC Designs web app, where it searches retailer sites and shows real product photos.</p><a class="btn pri" href="${WEB_URL}" target="_blank" rel="noopener">Open the web app</a> <a class="btn" href="${esc(shopLink(i))}" target="_blank" rel="noopener">Search ${esc(i.retailer || 'stores')}</a></div>`;
+    else {
+      const q = (c && c.q) || queryFor(cur.r, i);
+      deck = head + `<div class="dk-q"><input id="mq" value="${esc(q)}" aria-label="Search words"><button class="btn" data-act="msearch" data-id="${esc(i.id)}" ${c && c.loading ? 'disabled' : ''}>Search</button></div>
+        <p class="mut" style="margin:4px 0 0">Searching ${domainsFor(cur.r, i).map(d => esc(retailerOf(d))).slice(0, 6).join(', ')}${domainsFor(cur.r, i).length > 6 ? ' and more' : ''}</p>`;
+      if (!c) deck += `<div class="dk-empty"><p>See real products for this spot from your retailers, one at a time. Save the ones you like and pick a favorite.</p><button class="btn pri" data-act="msearch" data-id="${esc(i.id)}">Show me options</button></div>`;
+      else if (c.loading && !cand) deck += `<div class="dk-empty"><p>Finding products…</p></div>`;
+      else if (cand) deck += `<div class="mcard"><a class="mimg" href="${esc(cand.url)}" target="_blank" rel="noopener"><img src="${esc(cand.img)}" alt="${esc(cand.title)}" referrerpolicy="no-referrer" data-proxy="1"></a>
+          <div class="mmeta"><small>${esc(retailerOf(cand.domain))}</small><b>${esc(cand.title)}</b><span class="num">${cand.price ? money(cand.price) : 'Price on site'}</span><a class="mlink" href="${esc(cand.url)}" target="_blank" rel="noopener">View on ${esc(retailerOf(cand.domain))} ↗</a>
+          <div class="mact"><button class="mb pass" data-act="mpass" data-id="${esc(i.id)}" aria-label="Pass">✕<span>Pass</span></button><button class="mb like" data-act="mlike" data-id="${esc(i.id)}" aria-label="Save">♥<span>Save</span></button><button class="mb use" data-act="muse" data-id="${esc(i.id)}" aria-label="Use this">✓<span>Use this</span></button></div>
+          <div class="mprog">${c.k + 1} of ${c.list.length}${c.loading ? ' · loading more' : ''} · arrow keys: ← pass, → save</div></div></div>`;
+      else deck += `<div class="dk-empty">${c.err ? `<p>${esc(c.err)}</p>` : '<p>You have seen every option. Load more or change the search words.</p>'}<button class="btn pri" data-act="mmore" data-id="${esc(i.id)}">Load more</button></div>`;
+      const likes = i.likes || [];
+      if (likes.length) deck += `<h3 style="margin-top:18px">Saved for this spot</h3><div class="likes">${likes.map((p, n) => `<div class="lk"><a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.img)}" alt="" referrerpolicy="no-referrer" data-proxy="1"></a><small>${esc(retailerOf(p.domain))}${p.price ? ' · ' + money(p.price) : ''}</small><div class="row"><button class="btn" data-act="muselike" data-id="${esc(i.id)}" data-k="${n}">Use</button><button class="btn" data-act="munlike" data-id="${esc(i.id)}" data-k="${n}" aria-label="Remove">✕</button></div></div>`).join('')}</div>`;
+    }
+  }
+  return `<div class="match"><div class="m-top"><div class="row">${[['all','All rooms']].concat(rooms.map(x => [x.id, x.name])).map(([k, n]) => `<button class="chip" data-act="mroom" data-k="${esc(k)}" aria-pressed="${ui.shopRoom === k}">${esc(n)}</button>`).join('')}</div>
+      <div class="row">${cats.map(([k, n]) => `<button class="chip" data-act="mcat" data-k="${k}" aria-pressed="${ui.shopCat === k}">${esc(n)}</button>`).join('')}</div><span class="mut">${found} of ${all.length} pieces chosen</span></div>
+    <div class="m-body"><aside class="slots">${slots.map(slotBtn).join('') || '<p class="mut">Nothing in this filter.</p>'}</aside><section class="deck card">${deck}</section></div></div>`;
 }
 
 /* ---------- actions ---------- */
@@ -1405,8 +1597,24 @@ document.addEventListener('click', async e => {
     return;
   }
   if (a === 'step') { ui.step = +b.dataset.i; render(); scrollTo({top:0}); return; }
+  if (a === 'shoptab') { ui.shopTab = b.dataset.k; render(); return; }
+  if (a === 'findreal') { ui.step = 6; ui.shopTab = 'find'; ui.slot = b.dataset.id; ui.shopRoom = r.id; ui.shopCat = 'all'; render(); scrollTo({top:0}); if (IS_WEB && !ui.cands[b.dataset.id]) loadCands(b.dataset.id); return; }
+  if (a === 'mroom') { ui.shopRoom = b.dataset.k; render(); return; }
+  if (a === 'mcat') { ui.shopCat = b.dataset.k; render(); return; }
+  if (a === 'mslot') { ui.slot = b.dataset.id; render(); if (IS_WEB && !ui.cands[ui.slot]) loadCands(ui.slot); return; }
+  if (a === 'msearch') { loadCands(b.dataset.id); return; }
+  if (a === 'mmore') { loadCands(b.dataset.id, true); return; }
+  if (a === 'mpass' || a === 'mlike' || a === 'muse') {
+    const id = b.dataset.id, c = ui.cands[id], p = c && c.list[c.k], sl = slotFind(id); if (!p || !sl) return;
+    if (a === 'mlike') { sl.i.likes = (sl.i.likes || []).filter(x => x.url !== p.url).concat([p]).slice(-12); save(); }
+    if (a === 'muse') { b.disabled = true; await useProduct(id, p); render(); return; }
+    c.k++; if (c.k >= c.list.length - 2 && !c.loading && c.list.length < 40) loadCands(id, true); render(); return;
+  }
+  if (a === 'muselike') { const sl = slotFind(b.dataset.id), p = sl && (sl.i.likes || [])[k]; if (p) { b.disabled = true; await useProduct(sl.i.id, p); render(); } return; }
+  if (a === 'munlike') { const sl = slotFind(b.dataset.id); if (sl) { sl.i.likes.splice(k, 1); save(); render(); } return; }
   if (a === 'sroom') { goRoom(b.dataset.id); return; }
   if (a === 'schome') { goHome(); return; }
+  if (a === 'scside') { ui.sc.side = k; ui.sc.tour = false; render(); return; }
   if (a === 'scview') { ui.sc.view = b.dataset.k; ui.sc.tour = false; render(); return; }
   if (a === 'sclayer') { ui.sc.layer = b.dataset.k; render(); return; }
   if (a === 'scstep') { const k2 = P.rooms.findIndex(x => x.id === ui.sc.room), n2 = P.rooms[(k2 + k + P.rooms.length) % P.rooms.length]; if (n2) goRoom(n2.id); return; }
@@ -1457,16 +1665,19 @@ document.addEventListener('click', async e => {
   if (a === 'preview') { const x = styleByKey(r, b.dataset.k); if (x) await run('pv' + x.key, () => previewStyle(r, x)); }
   if (a === 'recs') await run('recs', () => recommend(r));
   if (a === 'render') await run('render', () => stage(r));
+  if (a === 'renderpair') await run('pair', () => stagePair(r));
   if (a === 'readplan') await run('plan', readPlan);
   if (a === 'detect') await run('detect', () => detect(r));
   if (a === 'style') await run('style', () => buildStyle(r));
   if (a === 'gen') await run('gen', () => generate(r));
+  if (a === 'refresh') await run('rf', () => refresh(r));
   if (a === 'swap') { const o = r.options[ui.opt[r.id] ?? r.chosen ?? 0]; await run('swap' + o.items[k].id, () => swap(r, o.items[k])); }
 });
 async function run(key, fn) {
   ui.busy = key; render();
   try { await fn(); }
   catch(err) {
+    console.error('action failed', key, err);
     const c = err && err.code;
     flash(c === 'rate_limited' ? 'Claude is busy. Try again in a minute.'
       : err && err.message === 'offline' ? 'Claude is not available in this view.'
@@ -1530,7 +1741,7 @@ ${r.items.some(i => i.rec && i.rec.action === 'replace') ? 'Replace with a bette
 Owner's vision: "${r.vision.text || 'not given'}". ${st ? `Style profile: ${st.summary} Keywords: ${st.keywords.join(', ')}. Palette: ${st.palette.join(', ')}. Materials: ${st.materials.join(', ')}.` : ''}
 Budget for new pieces: $${r.budget.min} to $${r.budget.max} total. Stay inside the maximum.
 Sourcing by category. ${tierText(r)}. Use only those retailers for each category.${P.prefs.localFirst ? ` Where it suits the piece (art, vintage, plants, accent pieces), you may use retailer "Local shop" with a search_query that would find it at independent stores${P.zip ? ' near ' + P.zip : ''}.` : ''} Never use ${P.prefs.exclude.join(', ') || 'marketplaces'}.
-Each option needs a complete layout: place every new piece with x_in and z_in as its center (x from the west wall, z from the north wall), rot_deg 0 means its back is against the north wall facing south, 90 back against west wall facing east, 180 back against south wall, 270 back against east wall. Keep doorways and closet fronts clear, leave 30 in walkways, don't overlap kept pieces. Table lamps get elevation_in equal to the surface they sit on; wall art gets elevation_in for its bottom edge. Give realistic current prices for the named retailer. Include rugs, lighting, wall decor and textiles, not only furniture.
+Each option needs a complete layout: place every new piece with x_in and z_in as its center (x from the west wall, z from the north wall), rot_deg 0 means its back is against the north wall facing south, 90 back against west wall facing east, 180 back against south wall, 270 back against east wall. Keep doorways and closet fronts clear, leave 30 in walkways, don't overlap kept pieces. Table lamps get elevation_in equal to the surface they sit on; wall art gets elevation_in for its bottom edge. Give realistic current prices for the named retailer. Every option must include a complete styling layer, not only furniture: 1 to 3 pieces of wall art sized to the wall and the furniture below it (about two thirds of its width), layered lighting (at least one floor or table lamp plus an accent light such as plug-in sconces), 2 to 3 plants at different heights, textiles (curtains, pillows, a throw, a rug if needed) and 3 to 5 small decor objects (vases, books, trays, candles, baskets) placed on surfaces with elevation_in set to the surface height.
 Return JSON only: {"options":[{"title":"2 to 3 words","summary":"one sentence","items":[${ITEM_SCHEMA}]}]}`;
   let j;
   try { j = await ask(prompt, (r.vision.inspo || []).slice(0, 3).map(m => m.url)); }
@@ -1541,6 +1752,40 @@ Return JSON only: {"options":[{"title":"2 to 3 words","summary":"one sentence","
   });
   r.options = opts.length ? opts : sampleOptions(r);
   ui.opt[r.id] = 0;
+}
+async function refresh(r) {
+  if (!AI) { r.options = [sampleRefresh(r)].concat(r.options.filter(o => o.kind !== 'refresh')); ui.opt[r.id] = 0; return; }
+  const own = r.items.filter(i => !(i.rec && i.rec.action === 'remove'));
+  const ownTxt = own.map(i => `[${i.id}] ${i.name} (${i.cat}, ${Math.round(i.w)}x${Math.round(i.d)}x${Math.round(i.h)} in at x ${Math.round(i.x)}, z ${Math.round(i.z)}, rot ${i.rot}${i.status === 'fixed' ? ', built-in, cannot move' : ''})`).join('; ');
+  const st = r.vision.style;
+  const prompt = `You are an interior stylist refreshing a room for someone who already owns most of their furniture. ${roomBrief(r)}
+What they own now: ${ownTxt || 'nothing'}.
+Owner's vision: "${r.vision.text || 'not given'}". ${st ? `Style: ${st.summary} Palette: ${(st.palette || []).join(', ')}. Materials: ${(st.materials || []).join(', ')}.` : ''}
+Budget for new pieces: $${r.budget.min} to $${r.budget.max}. Most of it should go to lighting, art, plants, textiles and decor, not big furniture.
+Sourcing: ${tierText(r)}.${P.prefs.localFirst ? ' Art, plants and small decor can use retailer "Local shop".' : ''} Never use ${P.prefs.exclude.join(', ') || 'marketplaces'}.
+Do four things:
+1. Improve the layout. Move owned pieces only where it clearly helps flow, function or light (walkways 30 in, doors and closets clear, bed or sofa anchored on the best wall). For each move give the new x_in, z_in, rot_deg and a one sentence reason. Built-ins never move. It is fine to move nothing.
+2. Suggest at most 2 accent furniture pieces that complement what they own (bench, accent chair, ottoman, side table, console), only if they earn their space.
+3. Add the styling layer: wall art (1 to 3 pieces, sized to the wall and the furniture below), a mirror if it helps, layered lighting (lamps plus accent light such as plug-in sconces), 2 to 3 plants at different heights, textiles (curtains, pillows, throw, rug if missing) and 4 to 6 small decor objects (vases, books, trays, candles, baskets) placed on surfaces.
+4. Keep everything in one cohesive palette that works with the colors of what they own.
+Coordinates: x from the west wall, z from the north wall, centers. rot_deg 0 means back against the north wall facing south, 90 back to west, 180 back to south, 270 back to east. Wall art, mirrors and sconces sit against a wall with elevation_in for their bottom edge. Decor on a surface gets elevation_in equal to the surface height.
+Return JSON only: {"title":"2 to 3 words","summary":"one sentence","moves":[{"id":"","x_in":0,"z_in":0,"rot_deg":0,"reason":""}],"items":[${ITEM_SCHEMA}]}`;
+  let j;
+  try { j = await ask(prompt, r.photos.slice(0, 2).map(m => m.url)); }
+  catch(err) { if (err && err.code === 'rate_limited') throw err; r.options = [sampleRefresh(r)].concat(r.options.filter(o => o.kind !== 'refresh')); ui.opt[r.id] = 0; flash('Claude could not finish the refresh, so this is a sample refresh.'); return; }
+  const items = own.map(i => Object.assign({}, i, {status:i.status === 'fixed' ? 'fixed' : 'existing'}));
+  const moves = [];
+  (j.moves || []).forEach(m => {
+    const i = items.find(x => x.id === m.id); if (!i || i.status === 'fixed') return;
+    const x = Number(m.x_in), z = Number(m.z_in); if (!isFinite(x) || !isFinite(z) || x < 0 || z < 0 || x > r.w || z > r.d) return;
+    const from = {x:i.x, z:i.z, rot:i.rot};
+    i.x = x; i.z = z; if ([0, 90, 180, 270].includes(Number(m.rot_deg))) i.rot = Number(m.rot_deg);
+    i.moved = {from, reason:String(m.reason || '').slice(0, 200)}; moves.push({id:i.id, name:i.name, reason:i.moved.reason});
+  });
+  const fresh = (j.items || []).slice(0, 24).map(x => normItem(x, r, 'new'));
+  const opt = {id:uid(), kind:'refresh', title:String(j.title || 'Refresh').slice(0, 40), summary:String(j.summary || '').slice(0, 300), moves, items:autoPlace(r, items.concat(fresh)), source:'ai'};
+  r.options = [opt].concat(r.options.filter(o => o.kind !== 'refresh'));
+  ui.opt[r.id] = 0; if (r.chosen != null) r.chosen = null;
 }
 async function swap(r, cur) {
   const g = catGroup(cur.cat), t = P.tiers.find(x => x.id === r.budget.tiers[g]) || P.tiers[1];
@@ -1700,7 +1945,7 @@ function stagingPrompt(r) {
     const ops = r.openings.filter(o => o.wall === w.wall).map(o => o.type === 'window' ? `a ${o.w} in wide window` : o.type === 'closet' ? `${o.w} in wide white sliding closet doors` : o.type === 'open' ? 'a wide open passage' : `a ${o.w} in doorway`).join(' and ');
     return `the ${WALLN[w.wall]} wall (${w.lr === 'center' ? 'straight ahead' : 'on the ' + w.lr})${ops ? ' with ' + ops : ''}`;
   });
-  const vis = inf.items.filter(x => x.vis && !['bedding','pillows'].includes(x.i.cat)).sort((a, b) => a.dist - b.dist);
+  const vis = inf.items.filter(x => x.vis && !(x.i.cat === 'bedding' || (x.i.cat === 'pillows' && x.i.status !== 'new'))).sort((a, b) => a.dist - b.dist);
   const near = x => x.dist < 70 ? 'in the foreground' : x.dist < 140 ? 'in the middle of the frame' : 'in the background';
   const lines = vis.map(x => {
     const i = x.i, wl = i.z < 14 ? 'north' : i.z > r.d - 14 ? 'south' : i.x < 14 ? 'west' : i.x > r.w - 14 ? 'east' : '';
@@ -1710,7 +1955,7 @@ function stagingPrompt(r) {
   const head = `Photorealistic real estate listing photograph of a professionally staged ${kind}, the quality of a premium Zillow or Redfin listing with professional virtual staging. Shot with a full-frame camera and 16mm wide-angle lens at chest height (about 5 ft), standing ${spot ? 'near the ' + spot + ' corner' : 'inside the room'} looking ${dir}. ${mood}. Straight vertical lines, true-to-scale proportions, magazine-quality interior photography, high dynamic range. No people, no text, no watermark.`;
   const roomTxt = `The room is ${ftin(r.w)} wide by ${ftin(r.d)} deep with ${r.h === 96 ? 'an 8 ft' : 'a ' + ftin(r.h)} white ceiling. Walls are painted ${colorName(r.wall)} (${hex(r.wall)}) with white baseboards and trim. Floor: ${r.floor === 'tile' ? 'light porcelain tile' : r.floor === 'carpet' ? 'neutral wall-to-wall carpet' : colorName(r.floorColor || '#a98563') + ' wide-plank wood-look flooring'}. Visible: ${walls.join('; ') || 'the far walls'}.`;
   const style = src.key === 'today' ? `Show the room as it is today, with its current furniture only, neatly staged: bed made with crisp bedding, surfaces cleared, no clothes, bags or clutter, cords hidden.` : `Design: ${src.name}. ${st ? st.summary + ' Palette: ' + st.palette.map(colorName).join(', ') + '.' : ''}`;
-  const rule = `Furniture in view, use exactly these pieces at these sizes and positions and nothing larger:\n${lines.join('\n') || '- none'}\nOnly add small decor accents (books, a vase, a throw blanket, a framed print). Keep every window, door and closet exactly as described.`;
+  const rule = `Furniture in view, use exactly these pieces at these sizes and positions and nothing larger:\n${lines.join('\n') || '- none'}\n${src.items.some(i => i.status === 'new' && ['decor','plant','art','sconce','pillows','throw','basket','mirror'].includes(i.cat)) ? 'Style it like a professional home stager: show every listed art piece, plant, lamp, textile and decor object clearly, in the listed colors and positions, with lamps switched on. Do not add other furniture.' : 'Only add small decor accents (books, a vase, a throw blanket, a framed print).'} Keep every window, door and closet exactly as described.`;
   return [head, roomTxt, style, rule].join('\n\n').slice(0, 3990);
 }
 function b64Blob(b64, type) { const bin = atob(b64), u = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k); return new Blob([u], {type}); }
@@ -1750,32 +1995,45 @@ async function genImage(prompt, refs) {
   if (!img) throw {code:'no_image'};
   return img;
 }
-function nanoPrompt(r, base, hasPhoto, prods) {
-  let n = 1; const parts = [];
-  if (hasPhoto) parts.push(`Image ${n++} is a real photo of this room as it is now. Use its exact walls, paint, trim, windows, doors, floor, ceiling and natural light.`);
+function nanoPrompt(r, base, hasPhoto, prods, o) {
+  o = o || {}; let n = 1; const parts = [];
+  if (hasPhoto) parts.push(o.otherView ? `Image ${n++} is a real photo of this room taken from a different spot. Use it only for the wall paint, trim, flooring, window and door style, ceiling and light, not for the camera angle or furniture.` : `Image ${n++} is a real photo of this room as it is now. Use its exact walls, paint, trim, windows, doors, floor, ceiling and natural light.`);
   parts.push(`Image ${n++} is a 3D layout render. Match its camera angle and field of view, and the exact position, size and shape of every piece of furniture in it. Make everything photorealistic: real materials, textures, fabric folds, wood grain, soft contact shadows and natural light. Do not copy the flat, model-like look of the render.`);
+  if (o.prev) parts.push(`Image ${n++} is this same room already staged, seen from the opposite corner. Keep every piece of furniture, art, lamp, plant, textile, decor object, color and material identical to it. Only the viewpoint changes.`);
   prods.forEach(p => parts.push(`Image ${n++} is the product photo of "${p.name}". Reproduce this exact product faithfully (shape, color, material, details) in its place.`));
   return `Create a photorealistic real estate listing photograph of this room, professionally staged, magazine quality, indistinguishable from a real photo.\n${parts.join('\n')}\n\n${base}`.slice(0, 11000);
 }
-async function stage(r) {
+async function stage(r, o) {
+  o = o || {};
   if (!MCP && !IS_WEB) throw {code:'no_mcp'};
   const src = stageSrc(r);
   let prompt = stagingPrompt(r);
   const snapBlob = await V.snap();
   let refs = [];
   if (IS_WEB) {
-    const photo = (r.photos.find(m => goodUrl(m.url)) || {}).url;
+    const photo = o.photo !== undefined ? o.photo : (r.photos.find(m => goodUrl(m.url)) || {}).url;
     const inf = V.info(), vis = new Set(inf.items.filter(x => x.vis).map(x => x.i));
-    const prods = src.items.filter(i => i.status === 'new' && i.photo && goodUrl(i.photo) && vis.has(i)).slice(0, 4);
-    refs = [photo, snapBlob, ...prods.map(p => p.photo)].filter(Boolean);
-    prompt = nanoPrompt(r, prompt, !!photo, prods);
+    const prods = src.items.filter(i => i.status === 'new' && i.photo && goodUrl(i.photo) && vis.has(i)).slice(0, o.prev ? 3 : 4);
+    refs = [photo, snapBlob, o.prev && o.prev.url, ...prods.map(p => p.photo)].filter(Boolean);
+    prompt = nanoPrompt(r, prompt, !!photo, prods, {otherView:o.otherView, prev:!!o.prev});
   }
   const img = await genImage(prompt, refs);
   const url = await store(img), snap = snapBlob ? await store(snapBlob) : null;
   r.renders = r.renders || [];
-  const rec = {id:uid(), url, snap, source:src.name, mood:ui.mood, model:ui.model, at:Date.now()};
-  r.renders.unshift(rec); r.renders = r.renders.slice(0, 12); ui.shot[r.id] = rec.id;
+  const rec = {id:uid(), url, snap, source:src.name, mood:ui.mood, model:ui.model, at:Date.now(), set:o.set || null, side:o.side || 0};
+  r.renders.unshift(rec); r.renders = r.renders.slice(0, 16); ui.shot[r.id] = rec.id;
+  return rec;
 }
+async function stagePair(r) {
+  const c0 = V.bestCorner(), c1 = 3 - c0, set = uid(), photos = r.photos.filter(m => goodUrl(m.url)).map(m => m.url);
+  V.eye(c0); await sleep(80);
+  const a = await stage(r, {photo:photos[0], set, side:1});
+  V.eye(c1); await sleep(80);
+  try { await stage(r, {photo:photos[1] || photos[0], otherView:!photos[1], prev:a, set, side:2}); }
+  finally { V.eye(c0); }
+  ui.shot[r.id] = a.id;
+}
+const pairOf = (r, rec) => rec && rec.set ? (r.renders || []).filter(x => x.set === rec.set).sort((a, b) => a.side - b.side) : rec ? [rec] : [];
 async function recommend(r) {
   const list = r.items.filter(i => i.status !== 'fixed');
   if (!list.length) return;
@@ -1850,6 +2108,15 @@ async function useMatch(r, itemId, n) {
 }
 
 /* ---------- capabilities ---------- */
+addEventListener('keydown', e => {
+  if (ui.step !== 6 || (ui.shopTab || 'find') !== 'find' || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) return;
+  const act = e.key === 'ArrowLeft' ? 'mpass' : e.key === 'ArrowRight' ? 'mlike' : null; if (!act) return;
+  const bt = document.querySelector(`[data-act="${act}"]`); if (bt) { e.preventDefault(); bt.click(); }
+});
+document.addEventListener('error', async e => {
+  const im = e.target; if (!im || im.tagName !== 'IMG' || !im.dataset.proxy || im.dataset.proxied || !IS_WEB) return;
+  im.dataset.proxied = '1'; try { const j = await api('proxy', {url:im.src}); im.src = j.image; } catch(err) { im.closest('.mcard, .lk') && im.closest('.mcard, .lk').classList.add('noimg'); }
+}, true);
 function setAI() { aiEl.textContent = AI ? '' : 'Preview mode'; }
 setAI();
 render();

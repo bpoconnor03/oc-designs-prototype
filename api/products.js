@@ -60,7 +60,7 @@ export default async function handler(req, res) {
       let img = x.image || (x.extras && x.extras.imageLinks && x.extras.imageLinks[0]) || null;
       let price = priceFrom((x.highlights || []).join(' ') + ' ' + (x.text || ''));
       if (!img || price == null) { const og = await ogImage(x.url); img = img || og.img || null; if (price == null && og.price) price = og.price; }
-      return { url: x.url, title: clean(x.title), img: img && /^https?:\/\//.test(img) ? img.replace(/^http:/, 'https:') : null, price, domain: new URL(x.url).hostname.replace(/^www\d?\./, '') };
+      return { url: x.url, title: clean(String(x.title || '').split(/\s+\|\s+/)[0].replace(/\s*\+\s*Reviews\s*$/i, '')), img: img && /^https?:\/\//.test(img) ? img.replace(/^http:/, 'https:') : null, price, domain: new URL(x.url).hostname.replace(/^www\d?\./, '') };
     }));
     const list = items.filter(x => x.img);
     if (check) return res.status(200).json({ ok: true, count: list.length, sample: list.slice(0, 3).map(x => ({ title: x.title, domain: x.domain, price: x.price, hasImg: !!x.img })) });
