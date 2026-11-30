@@ -317,6 +317,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 .concept.skel .ph{display:flex;gap:10px;align-items:center;justify-content:center;cursor:default}.sk{height:16px;background:var(--bg);border-radius:2px;width:70%}.sk.s{width:45%}
 .spin{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:spin 0.9s linear infinite;display:inline-block}@keyframes spin{to{transform:rotate(360deg)}}
+.bedparts{display:grid;gap:6px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}.bedparts>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bedparts span{font-size:12px;color:var(--mut);min-width:78px}
 </style>
 </head>
 <body>
@@ -338,10 +339,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 {
 /* ---------- constants ---------- */
 const STEPS = ['Floor plan', 'Rooms today', 'Vision', 'Budget', 'Design options', 'Staging', 'Shop'];
-const CATS = ['bed','sofa','accent chair','dining chair','stool','office chair','desk','coffee table','dining table','side table','console table','dresser','nightstand','media console','sideboard','cabinet','bookcase','shelf','rug','runner','bath mat','floor lamp','table lamp','pendant','sconce','plant','art','mirror','decor','basket','curtains','bedding','pillows','throw','bench','ottoman','appliance','counter','vanity','toilet','shower','other'];
+const CATS = ['bed','headboard','bed frame','sofa','accent chair','dining chair','stool','office chair','desk','coffee table','dining table','side table','console table','dresser','nightstand','media console','sideboard','cabinet','bookcase','shelf','rug','runner','bath mat','floor lamp','table lamp','pendant','sconce','plant','art','mirror','decor','basket','curtains','bedding','pillows','throw','bench','ottoman','appliance','counter','vanity','toilet','shower','other'];
 const GROUPS = [['furniture','Furniture'],['lighting','Lighting'],['decor','Decor and art'],['textiles','Rugs and textiles']];
 const catGroup = c => ['floor lamp','table lamp','pendant','sconce'].includes(c) ? 'lighting' : ['art','mirror','plant','decor','basket'].includes(c) ? 'decor' : ['rug','runner','bath mat','curtains','bedding','pillows','throw'].includes(c) ? 'textiles' : 'furniture';
-const DGROUPS = [['own','Pieces you own'],['furniture','Accent furniture'],['lighting','Lighting'],['art','Art and mirrors'],['plant','Plants'],['decor','Decor and styling'],['textiles','Textiles']];
+const DGROUPS = [['own','Pieces you own'],['furniture','Furniture'],['lighting','Lighting'],['art','Art and mirrors'],['plant','Plants'],['decor','Decor and styling'],['textiles','Textiles']];
 const dgroup = i => i.status !== 'new' ? 'own' : ['art','mirror'].includes(i.cat) ? 'art' : i.cat === 'plant' ? 'plant' : ['decor','basket'].includes(i.cat) ? 'decor' : catGroup(i.cat);
 const DOMAINS = {'IKEA':'ikea.com','Target':'target.com','Article':'article.com','H&M Home':'hm.com','Crate & Barrel':'crateandbarrel.com','CB2':'cb2.com','West Elm':'westelm.com','Pottery Barn':'potterybarn.com','RH':'rh.com','Design Within Reach':'dwr.com','Lulu and Georgia':'luluandgeorgia.com','Schoolhouse':'schoolhouse.com','Anthropologie':'anthropologie.com','McGee & Co':'mcgeeandco.com','Minted':'minted.com','Juniper Print Shop':'juniperprintshop.com','The Sill':'thesill.com','Bloomscape':'bloomscape.com','Rejuvenation':'rejuvenation.com','Parachute':'parachutehome.com','Room & Board':'roomandboard.com'};
 const H = 96;
@@ -474,7 +475,9 @@ function curatedLiving(r) {
     ])};
 }
 function addCurated(p) { const r = p.rooms.find(x => x.id === 'living'); if (r && !r.options.some(o => o.id === 'curated-living')) r.options.unshift(curatedLiving(r)); }
-function migrate(p) {
+function bedDefaults(p) { (p.rooms || []).forEach(r => (r.items || []).forEach(i => { if (i.cat !== 'bed') return; if (!i.hb) i.hb = r.id === 'bed1' ? 'need' : 'own'; if (!i.bf) i.bf = 'own'; })); return p; }
+function migrate(p) { return bedDefaults(migrate0(p)); }
+function migrate0(p) {
   if (!p || !p.rooms) return sampleProject();
   if (p.v >= 3) { if (p.v < 4) { addCurated(p); p.v = 4; } return p; }
   const fresh = sampleProject();
@@ -488,7 +491,7 @@ function migrate(p) {
   return fresh;
 }
 const _sp = sampleProject;
-sampleProject = function() { const p = _sp(); addCurated(p); p.v = 4; return p; };
+sampleProject = function() { const p = _sp(); addCurated(p); p.v = 4; return bedDefaults(p); };
 function blankRoom(name, w, d) {
   return {id:uid(), name, w, d, h:96, wall:'#f1efea', floor:'wood', photos:[], openings:[], items:[], vision:{text:'', inspo:[], style:null}, budget:{min:500, max:2000, tiers:{furniture:'t2',lighting:'t2',decor:'t2',textiles:'t2'}}, options:[], chosen:null};
 }
@@ -727,6 +730,10 @@ function autoPlace(r, items) {
       const win = r.openings.find(o => o.type === 'window' && !used.some(u => u.win === o));
       if (win) { i.win = win; i.w = win.w + 16; put(i, win.wall, win.at - 8); delete i.win; return; }
     }
+    if (i.cat === 'headboard' || i.cat === 'bed frame') {
+      const b = anchor('bed');
+      if (b) { const f = frontOf(b.rot); if (i.cat === 'headboard') { const hd = Math.max(i.d, 3); i.w = Math.max(i.w, b.w + 2); let hx = b.x - f[0] * (b.d / 2 + hd / 2), hz = b.z - f[1] * (b.d / 2 + hd / 2); if (hx < hd / 2 - 0.5 || hz < hd / 2 - 0.5 || hx > r.w - hd / 2 + 0.5 || hz > r.d - hd / 2 + 0.5) { hx += f[0] * hd; hz += f[1] * hd; } i.x = hx; i.z = hz; } else { i.w = b.w; i.d = b.d; i.x = b.x; i.z = b.z; } i.rot = b.rot; i.elev = 0; return; }
+    }
     if (i.cat === 'sconce') {
       const b = anchor('bed') || anchor('sofa') || anchor('desk');
       if (b) {
@@ -804,6 +811,8 @@ function sampleRefresh(r) {
 }
 const SIZES = {
   bed:[['Twin',41,79,40],['Full',56,79,40],['Queen',62,84,40],['King',78,84,40],['California king',74,88,40]],
+  headboard:[['Twin',41,4,48],['Full',56,4,50],['Queen',62,4,52],['King',78,4,52],['California king',74,4,52]],
+  'bed frame':[['Twin',41,79,14],['Full',56,79,14],['Queen',62,84,14],['King',78,84,14],['California king',74,88,14]],
   sofa:[['Loveseat',64,36,32],['Three-seat',84,37,33],['Large three-seat',96,38,33]],
   rug:[['3 x 5 ft',36,60,0.5],['5 x 8 ft',60,96,0.5],['6 x 9 ft',72,108,0.5],['8 x 10 ft',96,120,0.5],['9 x 12 ft',108,144,0.5]],
   runner:[['2.5 x 8 ft',30,96,0.4],['2.5 x 10 ft',30,120,0.4]],
@@ -941,7 +950,7 @@ function makeViewer() {
   function S(g, x, z, r, y, c) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), M(c, {roughness:0.85})); m.position.set(x, y, z); m.castShadow = true; g.add(m); return m; }
   function itemMesh(i) {
     const g = new THREE.Group(), w = i.w, d = i.d, h = i.h, c = hex(i.color), e = i.elev || 0, cat = i.cat, dk = shade(c, 0.72);
-    if (cat === 'bed') { const fr = i.frame || dk; B(g,0,0,w,d,0,12,fr,WOOD(w)); if (h >= 20) B(g,0,-d/2+1.5,w,3,0,Math.max(h,40),fr,FAB(w,40,1)); B(g,0,1,w-2,d-6,12,22,'#f6f5f2',FAB(w,d,2.5)); B(g,0,d*0.1,w+1.5,d*0.7,20.5,24.5,c,FAB(w,d,2)); B(g,-w/4,-d/2+11,w/2-4,14,22,29,'#fbfbf9',FAB(20,14,3.2)); B(g,w/4,-d/2+11,w/2-4,14,22,29,'#fbfbf9',FAB(20,14,3.2)); B(g,0,-d/2+18,w*0.38,7,23,30,shade(c,0.9),FAB(12,7,2.5)); B(g,0,d*0.38,w+2.5,d*0.14,21,25.2,shade(c,0.85),FAB(w,12,2)); }
+    if (cat === 'bed') { const fr = i.frame || dk; B(g,0,0,w,d,0,12,i.bf === 'need' ? '#d9d6d0' : fr,WOOD(w)); if (h >= 20 && (i.hb || 'own') === 'own') B(g,0,-d/2+1.5,w,3,0,Math.max(h,40),fr,FAB(w,40,1)); B(g,0,1,w-2,d-6,12,22,'#f6f5f2',FAB(w,d,2.5)); B(g,0,d*0.1,w+1.5,d*0.7,20.5,24.5,c,FAB(w,d,2)); B(g,-w/4,-d/2+11,w/2-4,14,22,29,'#fbfbf9',FAB(20,14,3.2)); B(g,w/4,-d/2+11,w/2-4,14,22,29,'#fbfbf9',FAB(20,14,3.2)); B(g,0,-d/2+18,w*0.38,7,23,30,shade(c,0.9),FAB(12,7,2.5)); B(g,0,d*0.38,w+2.5,d*0.14,21,25.2,shade(c,0.85),FAB(w,12,2)); }
     else if (cat === 'sofa') { [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b]) => C(g,a*(w/2-3),b*(d/2-3),1,0,3,'#2b2b2b')); B(g,0,0,w,d,3,16,c,FAB(w,d,2)); B(g,0,-d/2+4,w,8,14,h,c,FAB(w,h,3)); B(g,-w/2+3,0,6,d,14,h*0.72,c,FAB(6,d,2.8)); B(g,w/2-3,0,6,d,14,h*0.72,c,FAB(6,d,2.8)); const n = w > 70 ? 3 : 2; for (let k = 0; k < n; k++) { const cw = (w - 13) / n; B(g,-w/2+6.5+cw*(k+0.5),3,cw-0.6,d-10,15,21,shade(c,1.03),FAB(cw,d,2.6)); B(g,-w/2+6.5+cw*(k+0.5),-d/2+10,cw-1.5,6,19,h-1,shade(c,1.05),FAB(cw,12,3)); } }
     else if (['accent chair','dining chair','stool'].includes(cat)) { const sh = cat === 'stool' ? h - 2 : 17; [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b]) => C(g,a*(w/2-2),b*(d/2-2),0.8,0,sh,dk)); B(g,0,0,w,d,sh,sh+3,c,FAB(w,d,1.4)); if (cat !== 'stool') B(g,0,-d/2+1.5,w,3,sh+3,h,c,FAB(w,h,1.2)); }
     else if (cat === 'office chair') { C(g,0,0,12,1,2.5,'#2a2b2e'); C(g,0,0,1.5,2.5,18,'#3a3b3e'); B(g,0,0,20,19,18,21,c); B(g,0,-9,19,2,21,h-5,c); B(g,0,-9.5,12,2,h-5,h,c); }
@@ -986,6 +995,8 @@ function makeViewer() {
     else if (cat === 'cabinet') { B(g,0,0,w,d,e,e+h,c); const n = Math.max(1, Math.round(w / 15)); for (let k = 0; k < n; k++) { const dw = w / n; B(g,-w/2+dw*(k+0.5),d/2+0.2,dw-1.5,0.5,e+1.5,e+h-1.5,shade(c,0.96)); C(g,-w/2+dw*(k+0.5)+(k%2?-1:1)*(dw/2-3),d/2+0.8,0.6,e+(e?2:h-10),e+(e?3:h-9),'#c9ccd0',{metalness:0.7,roughness:0.3}); } }
     else if (cat === 'appliance' && /range|stove/i.test(i.name)) { B(g,0,0,w,d,0,h,c,{roughness:0.4}); B(g,0,-d/2+2,w,4,h,h+8,c); [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a2,b2]) => C(g,a2*w/4,b2*d/5+2,3.5,h,h+0.6,'#1d1e21')); B(g,0,d/2+0.2,w-4,0.4,4,h-8,'#2b2d31'); }
     else if (cat === 'appliance' && /refrig|fridge/i.test(i.name)) { B(g,0,0,w,d,0,h,c,{roughness:0.35}); B(g,0,d/2+0.1,w-1,0.3,h*0.62,h*0.63,'#d0d0cc'); }
+    else if (cat === 'headboard') { B(g,0,0,w,Math.max(d,3),e,e+h,c,FAB(w,h,1.5)); }
+    else if (cat === 'bed frame') { B(g,0,0,w,d,0,Math.min(h,14),c,WOOD(w)); }
     else if (cat === 'sconce') { const y = e || 56; B(g,0,0,4,1,y-3,y+3,'#2b2b2b'); B(g,0,3,1,6,y,y+1,'#2b2b2b'); C(g,0,6,Math.max(w/2,3),y-2,y+h-4,c,{emissive:new THREE.Color('#ffd9a0'), emissiveIntensity:0.55, clippingPlanes:[clip]}); }
     else if (cat === 'decor') {
       if (/book/i.test(i.name)) { [0,1,2].forEach(k => B(g,(k-1)*0.6,0,w-k,d-k*0.5,e+k*1.6,e+k*1.6+1.5,['#e9e2d3','#c47a4f','#2f3b44'][k])); }
@@ -1793,7 +1804,7 @@ function clearZones(r) {
     return {o, z}; });
 }
 const zonesText = r => clearZones(r).map(({o, z}) => `${o.type === 'closet' ? 'Closet doors' : 'Doorway'} on the ${WALLN[o.wall]} wall: keep the area x ${Math.round(z[0])} to ${Math.round(z[2])}, z ${Math.round(z[1])} to ${Math.round(z[3])} completely empty`).join('. ');
-const NONFLOOR = ['rug','runner','bath mat','art','mirror','curtains','sconce','pendant','decor','pillows','throw','bedding','table lamp'];
+const NONFLOOR = ['headboard','bed frame','rug','runner','bath mat','art','mirror','curtains','sconce','pendant','decor','pillows','throw','bedding','table lamp'];
 function fitIssues(r, items) { return [...new Set(fitCheck(r, items).map(x => x.msg))].slice(0, 6); }
 function fitCheck(r, items) {
   const out = [], fl = items.filter(i => i.x != null && !NONFLOOR.includes(i.cat) && !(i.elev > 0));
@@ -1845,6 +1856,24 @@ Return JSON only: {"moves":[{"id":"","x_in":0,"z_in":0,"rot_deg":0}],"remove":["
 const layoutHash = o => JSON.stringify(o.items.map(i => [i.id, Math.round(i.x), Math.round(i.z), i.rot, i.w, i.d, i.h, i.color, i.elev]));
 function staleNote() { const r = R(), o = r.chosen != null && r.options[r.chosen], el = document.getElementById('stale'); if (el && o) el.hidden = !(o.pviews && o.pviews.length && o.pvHash && o.pvHash !== layoutHash(o)); }
 
+function requiredBuys(r) {
+  const out = [];
+  r.items.filter(i => i.cat === 'bed' && ['keep','move'].includes(dec(i))).forEach(b => {
+    const size = sizeOf(b) && sizeOf(b) !== 'Custom' ? sizeOf(b) : (b.w >= 76 ? 'King' : b.w >= 60 ? 'Queen' : b.w >= 54 ? 'Full' : 'Twin');
+    if ((b.hb || 'own') === 'need') out.push({cat:'headboard', bed:b, size, text:`a ${size.toLowerCase()} headboard for the ${b.name} (about ${Math.round(b.w + 2)} in wide, mounted or freestanding against the wall behind the bed)`});
+    if ((b.bf || 'own') === 'need') out.push({cat:'bed frame', bed:b, size, text:`a ${size.toLowerCase()} bed frame for the ${b.name} (${Math.round(b.w)} x ${Math.round(b.d)} in)`});
+  });
+  return out;
+}
+function ensureBuys(r, o) {
+  requiredBuys(r).forEach(q => {
+    if (o.items.some(i => i.cat === q.cat && i.status === 'new')) return;
+    const z = (SIZES[q.cat] || []).find(x => x[0] === q.size) || (SIZES[q.cat] || [])[2], tier = P.tiers.find(t => t.id === r.budget.tiers.furniture) || P.tiers[1], ti = Math.max(0, P.tiers.indexOf(tier));
+    const st = r.vision.style, col = st && st.palette ? hex(st.palette[1]) : '#d9cfbf';
+    o.items.push({id:uid(), status:'new', keep:true, cat:q.cat, group:'furniture', name:`${q.size} ${q.cat === 'headboard' ? 'upholstered headboard' : 'platform bed frame'}`, w:z ? z[1] : q.bed.w + 2, d:z ? z[2] : 4, h:z ? z[3] : 52, color:col, x:null, z:null, rot:0, elev:0, retailer:tier.brands[0], price:[[120,260,600,1400],[150,350,850,1900]][q.cat === 'headboard' ? 0 : 1][Math.min(ti, 3)], search:`${q.size.toLowerCase()} ${q.cat === 'headboard' ? 'upholstered headboard' : 'platform bed frame'}${st ? ' ' + String(st.name || '').toLowerCase() : ''}`});
+  });
+  autoPlace(r, o.items);
+}
 function conceptPlan(r) {
   const st = r.vision.style, rearr = r.rearrange !== false;
   const items = fresh() ? r.items.filter(i => i.status === 'fixed') : r.items.filter(i => i.status === 'fixed' || ['keep','move'].includes(dec(i)));
@@ -1860,6 +1889,7 @@ ${fresh() ? 'The room starts empty. Furnish it completely for how they will use 
 - Keep, and you may move it to improve the layout: ${movable.map(line).join('; ') || 'nothing'}
 - Replace with a better piece of the same type: ${repl.map(line).join('; ') || 'nothing'}
 - Getting rid of: ${gone.map(i => i.name).join(', ') || 'nothing'}`}
+Treat the mattress, bed frame and headboard as separate pieces. ${requiredBuys(r).length ? 'They must buy: ' + requiredBuys(r).map(q => q.text).join('; ') + '. Include each of these as a new item with category ' + requiredBuys(r).map(q => '"' + q.cat + '"').join(' and ') + '.' : ''}${r.items.some(i => i.cat === 'bed' && (i.hb || 'own') === 'own') ? ' Beds marked as owned already have their headboard.' : ''}
 How they use the room and what they want: "${r.vision.text || 'not given'}".
 ${st ? `Style: ${st.name || ''}. ${st.summary} Palette: ${(st.palette || []).join(', ')}. Materials: ${(st.materials || []).join(', ')}.` : 'Style: clean, warm and timeless.'}
 Budget for new pieces: $${r.budget.min} to $${r.budget.max}. Stay under the maximum.
@@ -1898,7 +1928,7 @@ async function startConcepts(r, force) {
     if (AI) { try { const j = await withTimeout(ask(plan.prompt(d), plan.urls, 'google/gemini-3.5-flash', {json:true}), 150000); o = plan.build(j, n); } catch(e) { console.error('concept failed', n, e); } }
     if (ui.cgen[r.id] !== job) return;
     if (!o) { o = samples[n]; o.fallback = true; }
-    try { await fixConcept(r, o, plan.movable || []); } catch(e) { console.error('fix failed', e); }
+    try { ensureBuys(r, o); await fixConcept(r, o, plan.movable || []); } catch(e) { console.error('fix failed', e); }
     o.kind = 'concept'; o.slot = n;
     r.options.push(o); r.options.sort((a, b) => a.slot - b.slot); job.done++; save(); render();
     if (MCP || IS_WEB) renderConcepts(r, [o]);
@@ -1925,7 +1955,9 @@ function homeHtml() {
 function todayHtml(r, I) {
   const list = r.items, fr = fresh();
   const row = (x, k) => { const d = dec(x); return `<div class="tri ${d}"><div class="tr1">${x.photo && goodUrl(x.photo) ? `<img src="${esc(x.photo)}" alt="">` : `<span class="sw" style="background:${hex(x.color)}"></span>`}<input value="${esc(x.name)}" data-path="rooms.${I}.items.${k}.name" aria-label="Name">${SIZES[x.cat] ? sizeSelect(x) : `<span class="mut num" style="white-space:nowrap">${Math.round(x.w)} × ${Math.round(x.d)} in</span>`}<button class="btn x" data-act="rmitem" data-k="${k}" aria-label="Delete from list">✕</button></div>
-    ${d === 'fixed' ? '<div class="mut" style="font-size:12px;margin-top:6px">Built in</div>' : `<div class="segs2 dec">${DEC.map(([v, n]) => `<button data-act="dec" data-id="${esc(x.id)}" data-k="${v}" aria-pressed="${d === v}">${n}</button>`).join('')}</div>`}</div>`; };
+    ${d === 'fixed' ? '<div class="mut" style="font-size:12px;margin-top:6px">Built in</div>' : `<div class="segs2 dec">${DEC.map(([v, n]) => `<button data-act="dec" data-id="${esc(x.id)}" data-k="${v}" aria-pressed="${d === v}">${n}</button>`).join('')}</div>`}
+    ${x.cat === 'bed' && ['keep','move'].includes(d) ? `<div class="bedparts"><div><span>Headboard</span><div class="segs2">${[['own','I have one'],['need','I need one'],['skip','None']].map(([v, n]) => `<button data-act="bedpart" data-id="${esc(x.id)}" data-p="hb" data-k="${v}" aria-pressed="${(x.hb || 'own') === v}">${n}</button>`).join('')}</div></div>
+      <div><span>Bed frame</span><div class="segs2">${[['own','I have one'],['need','I need one']].map(([v, n]) => `<button data-act="bedpart" data-id="${esc(x.id)}" data-p="bf" data-k="${v}" aria-pressed="${(x.bf || 'own') === v}">${n}</button>`).join('')}</div></div></div>` : ''}</div>`; };
   return `<div class="grid"><div><div id="vslot"></div>
       <p class="mut" style="margin-top:8px">This is your room to scale. Drag a piece if it is in the wrong spot.</p>
       <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Photos</h3>${thumbs(r.photos, 'photos')}<div class="row" style="margin-top:8px"><label style="flex:1">Add photos or a video<input type="file" accept="image/*,video/*" multiple data-act="photos"></label></div>
@@ -2065,6 +2097,7 @@ document.addEventListener('click', async e => {
   if (a === 'persona') { P.persona = b.dataset.k; save(); render(); return; }
   if (a === 'openroom') { ui.room = b.dataset.id; const x = R(); ui.step = x.approved ? 5 : x.chosen != null ? 5 : x.vision.style ? 4 : x.todayDone ? 2 : 1; V.select(null); render(); scrollTo({top:0}); if (ui.step === 4) startConcepts(x); return; }
   if (a === 'dec') { const i = r.items.find(x => x.id === b.dataset.id); if (i) { setDec(i, b.dataset.k); save(); render(); } return; }
+  if (a === 'bedpart') { const i = r.items.find(x => x.id === b.dataset.id); if (i) { i[b.dataset.p] = b.dataset.k; save(); render(); } return; }
   if (a === 'rearr') { r.rearrange = b.dataset.k === 'yes'; save(); render(); return; }
   if (a === 'todaydone') { r.todayDone = true; ui.step = 2; save(); render(); scrollTo({top:0}); return; }
   if (a === 'tierall') { Object.keys(r.budget.tiers).forEach(g => r.budget.tiers[g] = b.dataset.t); GROUPS.forEach(([g]) => r.budget.tiers[g] = b.dataset.t); save(); render(); return; }
@@ -2463,7 +2496,8 @@ function stagingPrompt(r, vw, srcO, styleO, note) {
   const lines = vis.map(x => {
     const i = x.i, wl = i.z < 14 ? 'north' : i.z > r.d - 14 ? 'south' : i.x < 14 ? 'west' : i.x > r.w - 14 ? 'east' : '';
     const fw = footprint(i), wlen = wl === 'north' || wl === 'south' ? r.w : r.d, span = wl === 'north' || wl === 'south' ? fw.w : fw.d, pct = wl && !NONFLOOR.includes(i.cat) ? Math.round(span / wlen * 100) : 0;
-    return `- ${i.name}${i.status === 'new' && i.retailer && i.retailer !== 'Local shop' ? ' from ' + i.retailer : ''} (${i.cat}), ${Math.round(i.w)} x ${Math.round(i.d)} x ${Math.round(i.h)} in, ${i.look ? i.look : colorName(i.color)}${i.elev ? `, sitting ${Math.round(i.elev)} in off the floor` : ''}, ${x.lr === 'center' ? 'center' : x.lr} ${near(x)}${wl ? `, against the ${wl} wall${pct ? `, filling about ${pct}% of that wall's length` : ''}` : ''}`;
+    const hbNote = i.cat === 'bed' ? ((src.items.some(y => y.cat === 'headboard')) ? ', with the listed headboard behind it' : (i.hb || 'own') !== 'own' ? ', with no headboard' : '') : '';
+    return `- ${i.name}${hbNote}${i.status === 'new' && i.retailer && i.retailer !== 'Local shop' ? ' from ' + i.retailer : ''} (${i.cat}), ${Math.round(i.w)} x ${Math.round(i.d)} x ${Math.round(i.h)} in, ${i.look ? i.look : colorName(i.color)}${i.elev ? `, sitting ${Math.round(i.elev)} in off the floor` : ''}, ${x.lr === 'center' ? 'center' : x.lr} ${near(x)}${wl ? `, against the ${wl} wall${pct ? `, filling about ${pct}% of that wall's length` : ''}` : ''}`;
   });
   const mood = ui.mood === 'evening' ? 'Warm evening light from lamps, soft glow, windows showing dark blue dusk' : 'Bright natural daylight through the windows, soft realistic shadows';
   const head = `Photorealistic real estate listing photograph of a professionally staged ${kind}, the quality of a premium Zillow or Redfin listing with professional virtual staging. Shot with a full-frame camera and 18mm wide-angle lens at about 4 and a half feet, standing ${spot ? 'near the ' + spot + ' corner' : 'inside the room'} looking ${dir}. ${mood}. Straight vertical lines, true-to-scale proportions, magazine-quality interior photography, high dynamic range. No people, no text, no watermark.`;
