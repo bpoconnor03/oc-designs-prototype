@@ -295,6 +295,25 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .zoom{position:fixed;inset:0;z-index:200;background:rgba(12,11,10,.92);display:grid;place-items:center;padding:24px;animation:scin .25s ease both}
 .zoom figure{margin:0;max-width:min(1400px,94vw)}.zoom img{display:block;max-width:100%;max-height:82vh;border-radius:2px}.zoom figcaption{display:flex;justify-content:space-between;color:#f1ece4;margin-top:10px;font:500 11px/1 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase}
 .zoom button{position:absolute;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);width:46px;height:46px;font-size:24px;cursor:pointer;border-radius:2px}.zoom .zp{left:16px;top:50%}.zoom .zn{right:16px;top:50%}.zoom .zx{right:16px;top:16px;font-size:16px}
+
+.hero2{padding:28px 0 8px}.hero2 h2{font:400 clamp(30px,4vw,44px)/1.1 "Bodoni Moda",serif;margin:0 0 10px}.hero2 p{max-width:640px;color:var(--mut);margin:0}
+.eyebrow{font:500 11px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin:24px 0 10px}
+.persona{display:grid;grid-template-columns:1fr 1fr;gap:12px}.persona button{display:grid;gap:6px;text-align:left;padding:18px 20px;border:1px solid var(--line);background:var(--panel);border-radius:3px;cursor:pointer;color:var(--ink)}.persona button b{font:400 22px/1.2 "Bodoni Moda",serif}.persona button span{font-size:14px;color:var(--mut)}.persona button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.roomrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.roomrow .rn{font-weight:500;max-width:240px}.roomrow .dims{display:flex;gap:8px;margin-top:6px}.roomrow .dims input{width:70px}
+.trilist{display:grid;gap:8px;margin-top:12px}.tri{border:1px solid var(--line);border-radius:3px;padding:10px;background:var(--panel)}.tri.replace{border-left:3px solid #c47a4f}.tri.remove{border-left:3px solid #9b3d33;opacity:.8}.tri.keep{border-left:3px solid var(--ink)}
+.tr1{display:flex;gap:8px;align-items:center}.tr1 input{flex:1;font-weight:500;min-width:0}.tr1 img,.tr1 .sw{width:34px;height:34px;flex:none;border-radius:2px;object-fit:cover}.tr1 select{max-width:130px}.tr1 .x{min-height:34px;padding:4px 10px}
+.dec{margin-top:8px;display:flex;flex-wrap:wrap}.dec button{flex:1;min-width:max-content}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px}
+.stc{display:grid;gap:6px;text-align:left;padding:0 0 12px;border:1px solid var(--line);background:var(--panel);border-radius:3px;cursor:pointer;color:var(--ink);overflow:hidden}.stc .pal{display:flex;height:46px}.stc .pal i{flex:1}.stc b{padding:0 12px;font:400 18px/1.2 "Bodoni Moda",serif}.stc span:last-child{padding:0 12px;font-size:12.5px;color:var(--mut);line-height:1.4}.stc[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tiers button{display:grid;gap:3px;text-align:left;padding:10px 12px;border:1px solid var(--line);background:var(--panel);border-radius:3px;cursor:pointer;color:var(--ink)}.tiers button b{font-size:14px;font-weight:500}.tiers button span{font-size:12px;color:var(--mut)}.tiers button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.concepts{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-top:16px}
+.concept{border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}.concept.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.cimg{position:relative}.cimg img,.cimg .ph{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--bg);cursor:zoom-in}.cimg .ph{display:grid;place-items:center;color:var(--mut);font-size:13px;cursor:default}.cimg .vl{position:absolute;left:10px;bottom:10px;font:500 10px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#fff;padding:5px 8px}
+.concept .pvthumbs{padding:0 10px}.cb{padding:12px 16px 16px;display:grid;gap:6px}.cb h3{font:400 22px/1.2 "Bodoni Moda",serif;margin:0;text-transform:none;letter-spacing:0}.cb p{margin:0;font-size:14px}
+.cm{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cm .num{font-size:17px;font-weight:500}
+.fit{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:2px;background:#e6efe2;color:#3d6b34}.fit.bad{background:#f4e3df;color:#9b3d33}
+.regen{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 12px;border:1px solid var(--acc);background:var(--panel);border-radius:3px;font-size:14px}
+@media(max-width:760px){.persona{grid-template-columns:1fr}.concepts{grid-template-columns:1fr}.tiers{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1192,18 +1211,18 @@ const homeViewer = () => { if (!HV) { HV = makeViewer(); HV.el.classList.add('ho
 
 /* ---------- rendering ---------- */
 const content = document.getElementById('content'), stepsEl = document.getElementById('steps'), roombar = document.getElementById('roombar');
-const NAV = [['Floor plan', [0]], ['Design studio', [1, 4, 2, 5]], ['Budget', [3]], ['Shop', [6]], ['Showcase', [7]]];
-const ORDER = [0, 1, 4, 2, 5, 3, 6, 7];
-const VNAME = {0:'Floor plan', 1:'Your room', 4:'Layout', 2:'Style', 5:'Staging', 3:'Budget', 6:'Shop', 7:'Showcase'};
-const inStudio = () => [1, 4, 2, 5].includes(ui.step);
+const NAV = [['Your home', [0]], ['Design', [1, 2, 4, 5]], ['Shop', [6]], ['Tour', [7]]];
+const ORDER = [0, 1, 2, 4, 5, 6, 7];
+const VNAME = {0:'Your home', 1:'Today', 2:'Style', 4:'Concepts', 5:'Refine', 6:'Shop', 7:'Tour'};
+const inStudio = () => [1, 2, 4, 5].includes(ui.step);
 function renderNav() {
   stepsEl.innerHTML = NAV.map(([n, v], i) => `<button data-act="nav" data-i="${i}" ${v.includes(ui.step) ? 'aria-current="step"' : ''}><b>${i + 1}</b>${n}</button>`).join('');
   roombar.style.display = ui.step === 0 || ui.step >= 6 ? 'none' : '';
   roombar.innerHTML = P.rooms.map(r => `<button class="chip" data-act="room" data-id="${esc(r.id)}" aria-pressed="${r.id === R().id}">${esc(r.name)}${r.approved ? ' ✓' : ''}</button>`).join('');
 }
 function studioBar(r) {
-  const done = {1:r.items.length > 0, 2:!!r.vision.style, 4:r.chosen != null, 5:!!r.approved};
-  return `<div class="substeps">${[[1,'Your room','Photos and what you own'],[4,'Layout','Plan and arrange it'],[2,'Style','Colors and inspiration'],[5,'Staging','See it and approve']].map(([k, n, d], j) => `<button data-act="step" data-i="${k}" ${ui.step === k ? 'aria-current="step"' : ''}><b>${done[k] ? '✓' : j + 1}</b><span>${n}<small>${d}</small></span></button>`).join('<i aria-hidden="true">→</i>')}</div>`;
+  const done = {1:!!r.todayDone, 2:!!r.vision.style, 4:r.chosen != null, 5:!!r.approved};
+  return `<div class="substeps">${[[1,'Today','What you have'],[2,'Style','Look and budget'],[4,'Concepts','Pick a layout'],[5,'Refine','Adjust and approve']].map(([k, n, d], j) => `<button data-act="step" data-i="${k}" ${ui.step === k ? 'aria-current="step"' : ''}><b>${done[k] ? '✓' : j + 1}</b><span>${n}<small>${d}</small></span></button>`).join('<i aria-hidden="true">→</i>')}</div>`;
 }
 const thumbs = (list, key) => `<div class="thumbs">${list.filter(m => goodUrl(m.url)).map((m, k) => `<figure><img src="${esc(m.url)}" alt="" loading="lazy"><button class="btn" data-act="rmmedia" data-key="${key}" data-k="${k}" aria-label="Remove">✕</button></figure>`).join('')}</div>`;
 const busy = k => ui.busy === k ? 'disabled' : '';
@@ -1212,6 +1231,7 @@ const foot = () => { const k = ORDER.indexOf(ui.step), pv = ORDER[k - 1], nx = O
 const ri = () => P.rooms.indexOf(R());
 
 function render() {
+  if ([0, 1, 2, 4, 5].includes(ui.step)) return renderNew();
   renderNav();
   const r = R(), I = ri();
   let h = '';
@@ -1415,7 +1435,8 @@ function mountViewer() {
   if (!slot) return;
   slot.append(V.el);
   const r = R();
-  if (ui.step === 1) V.show(r, r.items, {editable:true, onEdit:() => save()});
+  if (ui.step === 1) { V.show(r, r.items, {editable:true, onEdit:() => save()}); return; }
+  if (ui.step === 5) { const o = r.chosen != null && r.options[r.chosen]; if (o) { V.show(r, o.items, {editable:true, onEdit:i => { save(); if (ui.sel === i.id) renderSel(); staleNote(); }, onSelect:i => { ui.sel = i.id; renderSel(); }}); const si = o.items.find(i => i.id === ui.sel); if (si) V.select(si); } return; }
   if (ui.step === 4) { const o = curDesign(r); if (o) { V.show(r, o.items, {editable:true, onEdit:i => { save(); if (ui.sel === i.id) renderSel(); }, onSelect:i => { ui.sel = i.id; renderSel(); }}); const si = o.items.find(i => i.id === ui.sel); if (si) V.select(si); } }
   if (ui.step === 5) { V.show(r, stageSrc(r).items, {editable:true, onEdit:() => save()}); if (!ui.eyed[r.id]) { ui.eyed[r.id] = 1; V.eye(); } }
 }
@@ -1666,7 +1687,7 @@ async function previewOptions(r, list) {
     o.previewing = false; save(); render();
   }
 }
-function curDesign(r) { if (!r.options.length) return null; const k = Math.min(ui.opt[r.id] ?? r.chosen ?? 0, r.options.length - 1); return r.options[k]; }
+function curDesign(r) { if (ui.step === 5 && r.chosen != null && r.options[r.chosen]) return r.options[r.chosen]; if (!r.options.length) return null; const k = Math.min(ui.opt[r.id] ?? r.chosen ?? 0, r.options.length - 1); return r.options[k]; }
 function findAny(r, id) { return r.items.find(i => i.id === id) || r.options.reduce((f, o) => f || o.items.find(i => i.id === id), null); }
 function ensureLayout(r) {
   if (r.options.length) return;
@@ -1714,7 +1735,7 @@ Return JSON only: {"reply":"one short sentence saying what you changed","ops":[{
     if (op.op === 'add' && op.item) { o.items.push(normItem(op.item, r, 'new')); n++; }
   });
   autoPlace(r, o.items);
-  r.layoutCmd = '';
+  r.layoutCmd = ''; ui.rtab = ui.step === 5 ? 'edit' : ui.rtab;
   flash(n ? String(j.reply || 'Layout updated.').slice(0, 200) : 'Nothing changed. Try naming the piece and where it should go.');
 }
 function applyPalette(r) {
@@ -1724,6 +1745,172 @@ function applyPalette(r) {
   let n = 0;
   o.items.filter(i => i.status === 'new').forEach(i => { const c = soft.includes(i.cat) ? pal[1] : i.cat === 'rug' || i.cat === 'runner' ? pal[2] : wood.includes(i.cat) ? pal[2] : accent.includes(i.cat) ? pal[3] : i.cat === 'basket' ? pal[2] : null; if (c && !(i.photo && goodUrl(i.photo))) { i.color = c; n++; } });
   return n;
+}
+
+
+/* ================= simplified flow ================= */
+const DEC = [['keep','Keep in place'],['move','Keep, can move'],['replace','Replace'],['remove','Remove']];
+function dec(i) { if (i.status === 'fixed') return 'fixed'; if (i.decision) return i.decision; if (i.keep === false) return i.rec && i.rec.action === 'replace' ? 'replace' : 'remove'; return 'move'; }
+function setDec(i, d) { i.decision = d; i.keep = d === 'keep' || d === 'move'; i.pinned = d === 'keep'; i.rec = d === 'replace' || d === 'remove' ? {action:d, reason:(i.rec && i.rec.reason) || ''} : i.rec && i.rec.action === 'keep' ? i.rec : null; }
+const fresh = () => P.persona === 'fresh';
+const NONFLOOR = ['rug','runner','bath mat','art','mirror','curtains','sconce','pendant','decor','pillows','throw','bedding','table lamp'];
+function fitIssues(r, items) {
+  const out = [], fl = items.filter(i => i.x != null && !NONFLOOR.includes(i.cat) && !(i.elev > 0));
+  const orig = id => r.items.find(x => x.id === id), changed = i => i.status === 'new' || !orig(i.id) || (() => { const o2 = orig(i.id); return Math.abs(o2.x - i.x) > 1 || Math.abs(o2.z - i.z) > 1 || o2.rot !== i.rot || o2.w !== i.w || o2.d !== i.d; })();
+  const box = i => { const f = footprint(i); return [i.x - f.w / 2, i.z - f.d / 2, i.x + f.w / 2, i.z + f.d / 2]; };
+  fl.forEach(i => { const b = box(i); if (b[0] < -2 || b[1] < -2 || b[2] > r.w + 2 || b[3] > r.d + 2) out.push(`${i.name} does not fit inside the room`); });
+  const pairOk = (a, b) => { const s2 = [a.cat, b.cat]; return (s2.includes('office chair') || s2.includes('dining chair') || s2.includes('stool')) && (s2.includes('desk') || s2.includes('dining table') || s2.includes('counter')); };
+  for (let m = 0; m < fl.length; m++) for (let n = m + 1; n < fl.length; n++) { const a = box(fl[m]), b = box(fl[n]); const ox = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), oz = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); if (ox > 3 && oz > 3 && !pairOk(fl[m], fl[n]) && (changed(fl[m]) || changed(fl[n]))) out.push(`${fl[m].name} overlaps ${fl[n].name}`); }
+  r.openings.filter(o => ['door','front','closet','open'].includes(o.type)).forEach(o => {
+    const dz = o.type === 'closet' ? 24 : 30, z = o.wall === 'N' ? [o.at, 0, o.at + o.w, dz] : o.wall === 'S' ? [o.at, r.d - dz, o.at + o.w, r.d] : o.wall === 'W' ? [0, o.at, dz, o.at + o.w] : [r.w - dz, o.at, r.w, o.at + o.w];
+    fl.forEach(i => { const b = box(i); const ox = Math.min(b[2], z[2]) - Math.max(b[0], z[0]), oz = Math.min(b[3], z[3]) - Math.max(b[1], z[1]); if (ox > 4 && oz > 4 && changed(i)) out.push(`${i.name} blocks the ${o.type === 'closet' ? 'closet' : 'doorway'}`); });
+  });
+  return [...new Set(out)].slice(0, 6);
+}
+const layoutHash = o => JSON.stringify(o.items.map(i => [i.id, Math.round(i.x), Math.round(i.z), i.rot, i.w, i.d, i.h, i.color, i.elev]));
+function staleNote() { const r = R(), o = r.chosen != null && r.options[r.chosen], el = document.getElementById('stale'); if (el && o) el.hidden = !(o.pviews && o.pviews.length && o.pvHash && o.pvHash !== layoutHash(o)); }
+
+async function designConcepts(r) {
+  const st = r.vision.style, rearr = r.rearrange !== false;
+  const items = fresh() ? r.items.filter(i => i.status === 'fixed') : r.items.filter(i => i.status === 'fixed' || ['keep','move'].includes(dec(i)));
+  if (!AI) {
+    const sample = fresh() ? sampleOptions(r) : [sampleRefresh(r)].concat(sampleOptions(r).slice(0, 2));
+    r.options = sample.map((o, n) => Object.assign(o, {title:['Best layout','Closest to your style','Smart budget'][n] || o.title})); r.chosen = null; return;
+  }
+  const line = i => `[${i.id}] ${i.name} (${i.cat}, ${Math.round(i.w)}x${Math.round(i.d)}x${Math.round(i.h)} in, at x ${Math.round(i.x)}, z ${Math.round(i.z)}, rot ${i.rot})`;
+  const pinned = items.filter(i => i.status === 'fixed' || dec(i) === 'keep' || !rearr), movable = items.filter(i => !pinned.includes(i));
+  const repl = fresh() ? [] : r.items.filter(i => dec(i) === 'replace'), gone = fresh() ? [] : r.items.filter(i => dec(i) === 'remove');
+  const dirs = fresh() ? [`closest to ${st ? st.name : 'their style'}, polished and livable`, 'a bolder take with one statement piece', 'smart budget: the most impact for the least spend']
+    : [rearr ? 'best layout: rearrange for flow, light and how they use the room, then style it' : 'keep the layout and make the biggest styling upgrade', `closest to ${st ? st.name : 'their style'}, the polished version`, 'smart budget: biggest impact for the least spend, mostly lighting, art, plants and textiles'];
+  const base = `You are an interior designer creating one concept for this room. Direction: {{DIR}}.
+${roomBrief(r)}
+${fresh() ? 'The room starts empty. Furnish it completely for how they will use it.' : `What the owner has:
+- Keep exactly where it is: ${pinned.map(line).join('; ') || 'nothing'}
+- Keep, and you may move it to improve the layout: ${movable.map(line).join('; ') || 'nothing'}
+- Replace with a better piece of the same type: ${repl.map(line).join('; ') || 'nothing'}
+- Getting rid of: ${gone.map(i => i.name).join(', ') || 'nothing'}`}
+How they use the room and what they want: "${r.vision.text || 'not given'}".
+${st ? `Style: ${st.name || ''}. ${st.summary} Palette: ${(st.palette || []).join(', ')}. Materials: ${(st.materials || []).join(', ')}.` : 'Style: clean, warm and timeless.'}
+Budget for new pieces: $${r.budget.min} to $${r.budget.max}. Stay under the maximum.
+Sourcing: ${tierText(r)}.${P.prefs.localFirst ? ' Art, plants and small decor can use retailer "Local shop".' : ''} Never use ${P.prefs.exclude.join(', ') || 'marketplaces'}.
+Everything must be to scale: use real product dimensions, keep every piece inside the room, no overlapping furniture, at least 30 in walkways, door and closet fronts clear, and only furniture that truly fits this room size.
+Include a complete styling layer: 1 to 3 pieces of wall art sized to the wall and the furniture below it, layered lighting (lamps plus an accent light such as plug-in sconces), 2 to 3 plants at different heights, textiles (curtains, pillows, a throw, a rug if needed) and 3 to 6 small decor objects placed on surfaces with elevation_in set to the surface height.
+Coordinates: x from the west wall, z from the north wall, centers in inches. rot_deg 0 means back against the north wall facing south, 90 back to west, 180 back to south, 270 back to east. Wall art, mirrors and sconces sit against a wall with elevation_in for their bottom edge.
+Return JSON only: {"title":"2 to 4 words","summary":"one sentence on what this concept does","moves":[{"id":"","x_in":0,"z_in":0,"rot_deg":0,"reason":"one sentence"}],"items":[${ITEM_SCHEMA}]}`;
+  const res = await Promise.allSettled(dirs.map(d => ask(base.replace('{{DIR}}', d), (r.vision.inspo || []).slice(0, 2).map(m => m.url).concat(r.photos.slice(0, 1).map(m => m.url)))));
+  const opts = [];
+  res.forEach((x, n) => {
+    if (x.status !== 'fulfilled' || !x.value || !Array.isArray(x.value.items)) return;
+    const j = x.value, own = items.map(i => Object.assign({}, i, {status:i.status === 'fixed' ? 'fixed' : 'existing'})), moves = [];
+    (j.moves || []).forEach(m => { const i = own.find(y => y.id === m.id); if (!i || !movable.some(y => y.id === i.id)) return; const xx = Number(m.x_in), zz = Number(m.z_in); if (!isFinite(xx) || !isFinite(zz) || xx < 0 || zz < 0 || xx > r.w || zz > r.d) return; i.x = xx; i.z = zz; if ([0, 90, 180, 270].includes(Number(m.rot_deg))) i.rot = Number(m.rot_deg); moves.push({id:i.id, name:i.name, reason:String(m.reason || '').slice(0, 200)}); });
+    opts.push({id:uid(), kind:'concept', title:String(j.title || ['Best layout','Your style','Smart budget'][n]).slice(0, 40), summary:String(j.summary || '').slice(0, 300), moves, items:autoPlace(r, own.concat(j.items.slice(0, 26).map(y => normItem(y, r, 'new')))), source:'ai'});
+  });
+  if (!opts.length) { const e = res.find(x => x.status === 'rejected'); if (e && e.reason && e.reason.code === 'rate_limited') throw e.reason; flash('The designer AI did not answer in time. Try again in a minute.'); return; }
+  r.options = opts; r.chosen = null; r.approved = null; ui.sel = null;
+}
+async function renderConcepts(r, list) { await previewOptions(r, list); list.forEach(o => { if (o.pviews && o.pviews.length) o.pvHash = layoutHash(o); }); save(); render(); }
+
+function homeHtml() {
+  const rooms = P.rooms, persona = P.persona || "have";
+  const st = x => [x.todayDone && 'Today', x.vision.style && 'Style', x.chosen != null && 'Concept', x.approved && 'Approved'].filter(Boolean);
+  return `<section class="hero2"><div><h2>Redesign your home, room by room.</h2><p>Show us your rooms and what you own. We design to scale around what you keep, show you photos of each option, and shop every piece from stores you trust.</p></div></section>
+  <h3 class="eyebrow">How are you starting?</h3>
+  <div class="persona">${[['have','I have furniture','Keep what you love, replace what you don\'t, and rearrange for a better layout.'],['fresh','I\'m starting fresh','New place or empty room. We design every room from the ground up.']].map(([k, t, d]) => `<button data-act="persona" data-k="${k}" aria-pressed="${persona === k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+  <div class="grid" style="margin-top:18px"><div class="card"><h2>Your floor plan</h2><p class="mut">Upload a floor plan and we read each room's size. Check the numbers, then open a room.</p>
+      ${P.plan && goodUrl(P.plan) ? `<img src="${esc(P.plan)}" alt="Floor plan" style="width:100%;max-height:260px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:3px">` : ''}
+      <div class="row" style="margin-top:10px"><label style="flex:1">${P.plan ? 'Replace floor plan' : 'Upload floor plan'}<input type="file" accept="image/*" data-act="plan"></label></div>
+      <div class="row" style="margin-top:8px"><button class="btn" data-act="readplan" ${busy('plan')} ${P.plan ? '' : 'disabled'}>${label('plan', 'Read rooms from plan', 'Reading plan…')}</button><button class="btn" data-act="addroom">Add a room</button></div>
+      <details style="margin-top:12px"><summary class="mut">Start over or load the sample apartment</summary><div class="row" style="margin-top:8px"><button class="btn" data-act="sample">Load sample apartment</button><button class="btn" data-act="newproject">Start a new project</button></div></details></div>
+    <div class="card"><h2>Your rooms</h2>
+      ${rooms.map((x, k) => `<div class="roomrow"><div><input value="${esc(x.name)}" data-path="rooms.${k}.name" aria-label="Room name" class="rn"><div class="dims"><label class="n">W in<input type="number" value="${x.w}" data-path="rooms.${k}.w"></label><label class="n">D in<input type="number" value="${x.d}" data-path="rooms.${k}.d"></label></div><div class="tags" style="margin-top:6px">${st(x).map(t => `<span class="tag">${t} ✓</span>`).join('') || '<span class="mut" style="font-size:12px">Not started</span>'}</div></div>
+        <button class="btn pri" data-act="openroom" data-id="${esc(x.id)}">${x.approved ? 'Review' : st(x).length ? 'Continue' : 'Start'}</button></div>`).join('')}
+    </div></div>`;
+}
+function todayHtml(r, I) {
+  const list = r.items, fr = fresh();
+  const row = (x, k) => { const d = dec(x); return `<div class="tri ${d}"><div class="tr1">${x.photo && goodUrl(x.photo) ? `<img src="${esc(x.photo)}" alt="">` : `<span class="sw" style="background:${hex(x.color)}"></span>`}<input value="${esc(x.name)}" data-path="rooms.${I}.items.${k}.name" aria-label="Name">${SIZES[x.cat] ? sizeSelect(x) : `<span class="mut num" style="white-space:nowrap">${Math.round(x.w)} × ${Math.round(x.d)} in</span>`}<button class="btn x" data-act="rmitem" data-k="${k}" aria-label="Delete from list">✕</button></div>
+    ${d === 'fixed' ? '<div class="mut" style="font-size:12px;margin-top:6px">Built in</div>' : `<div class="segs2 dec">${DEC.map(([v, n]) => `<button data-act="dec" data-id="${esc(x.id)}" data-k="${v}" aria-pressed="${d === v}">${n}</button>`).join('')}</div>`}</div>`; };
+  return `<div class="grid"><div><div id="vslot"></div>
+      <p class="mut" style="margin-top:8px">This is your room to scale. Drag a piece if it is in the wrong spot.</p>
+      <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Photos</h3>${thumbs(r.photos, 'photos')}<div class="row" style="margin-top:8px"><label style="flex:1">Add photos or a video<input type="file" accept="image/*,video/*" multiple data-act="photos"></label></div>
+      <details style="margin-top:10px"><summary class="mut">Room size, walls and floor</summary><div class="row" style="margin-top:8px"><label class="n">Width in<input type="number" value="${r.w}" data-path="rooms.${I}.w" style="width:80px"></label><label class="n">Depth in<input type="number" value="${r.d}" data-path="rooms.${I}.d" style="width:80px"></label><label>Wall color<input type="color" value="${hex(r.wall)}" data-path="rooms.${I}.wall"></label><label>Floor<select data-path="rooms.${I}.floor">${['wood','tile','carpet'].map(f => `<option ${r.floor === f ? 'selected' : ''}>${f}</option>`).join('')}</select></label></div></details></div></div>
+    <div class="card"><h2>${esc(r.name)} today</h2>
+      ${fr ? `<p class="mut">You're starting fresh, so we'll design this room from empty. If anything is staying, like a built-in or a piece you already bought, add it below.</p>` : `<p class="mut">Here's what we found. Fix names and sizes, then tell us what to do with each piece.</p>
+        <div class="row"><button class="btn" data-act="detect" ${busy('detect')} ${r.photos.length ? '' : 'disabled'}>${label('detect', list.some(i => i.status === 'existing') ? 'Read my photos again' : 'Find furniture in my photos', 'Reading photos…')}</button><button class="btn" data-act="recs" ${busy('recs')}>${label('recs', 'Suggest what to keep', 'Thinking…')}</button></div>`}
+      <div class="trilist">${list.map(row).join('') || '<p class="mut">Nothing listed.</p>'}</div>
+      <div class="row" style="margin-top:8px"><button class="btn" data-act="additem">Add a piece</button></div>
+      ${fr ? '' : `<h3>Open to rearranging this room?</h3><div class="segs2">${[['yes','Yes, find the best layout'],['no','No, keep things where they are']].map(([k, n]) => `<button data-act="rearr" data-k="${k}" aria-pressed="${(r.rearrange !== false ? 'yes' : 'no') === k}">${n}</button>`).join('')}</div>`}
+      <div class="row" style="margin-top:18px"><button class="btn pri" data-act="todaydone">Next: pick a style</button></div>
+    </div></div>`;
+}
+function styleHtml(r, I) {
+  const v = r.vision, st = v.style, tierId = r.budget.tiers.furniture;
+  const card = x => { const on = st && (st.key === x.key || st.name === x.name); return `<button class="stc" data-act="pickstyle" data-k="${esc(x.key)}" aria-pressed="${!!on}"><span class="pal">${x.palette.slice(0, 5).map(c => `<i style="background:${hex(c)}"></i>`).join('')}</span><b>${esc(x.name)}${on ? ' ✓' : ''}</b><span>${esc(x.summary)}</span></button>`; };
+  return `<div class="card"><h2>Pick a look for ${esc(r.name)}</h2><p class="mut">Choose the style closest to you. Your concepts use its colors and materials.</p>
+      <div class="stgrid">${(v.matches || []).concat(STYLES).filter((x, n, a) => a.findIndex(y => y.name === x.name) === n).slice(0, 12).map(card).join('')}</div>
+      <details style="margin-top:12px"><summary><b>Not sure? Answer 3 quick questions</b></summary>${QUIZ.map(([k, qn, opts]) => `<h3>${qn}</h3><div class="row">${opts.map(o => `<button class="chip" data-act="quiz" data-g="${k}" data-k="${esc(o)}" aria-pressed="${((v.quiz || {})[k] || []).includes(o)}">${esc(o)}</button>`).join('')}</div>`).join('')}
+        <div class="row" style="margin-top:12px"><button class="btn pri" data-act="findstyles" ${busy('find')}>${label('find', 'Suggest styles for me', 'Finding styles…')}</button></div></details>
+      <details style="margin-top:8px"><summary><b>I have inspiration photos</b></summary><p class="mut">Pinterest screenshots, catalog pages or rooms you love.</p>${thumbs(v.inspo, 'inspo')}<div class="row" style="margin-top:8px"><label style="flex:1">Add images<input type="file" accept="image/*" multiple data-act="inspo"></label><button class="btn" data-act="style" ${busy('style')} ${v.inspo.length ? '' : 'disabled'}>${label('style', 'Build my style from these', 'Reading…')}</button></div></details>
+    </div>
+    <div class="grid" style="margin-top:16px"><div class="card"><h3 style="margin-top:0">How do you use this room?</h3>
+        <textarea data-path="rooms.${I}.vision.text" id="transcript" placeholder="Example: My bedroom is also my office. I'm on video calls every day, so the wall behind my desk matters. I want it calm, with better lighting and somewhere to read." style="min-height:110px">${esc(/^Example, edit me/.test(v.text || '') ? '' : (v.text || ''))}</textarea>
+        <div id="dictlive" class="mut" style="min-height:16px"></div>
+        ${DICT ? `<button class="btn mic" data-act="dict" data-target="vision" data-on="${ui.dictOn ? 'true' : 'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="dictlbl">${ui.dictOn ? 'Stop' : 'Speak instead'}</span></button>` : ''}</div>
+      <div class="card"><h3 style="margin-top:0">Budget for new pieces</h3>
+        <div class="row"><label class="n">From $<input type="number" value="${r.budget.min}" data-path="rooms.${I}.budget.min" style="width:110px"></label><label class="n">Up to $<input type="number" value="${r.budget.max}" data-path="rooms.${I}.budget.max" style="width:110px"></label></div>
+        <h3>Where to shop</h3><div class="tiers">${P.tiers.map(t => `<button data-act="tierall" data-t="${t.id}" aria-pressed="${tierId === t.id}"><b>${esc(t.name)}</b><span>${esc(t.brands.slice(0, 3).join(', '))}</span></button>`).join('')}</div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:var(--ink)"><input type="checkbox" data-act="local" ${P.prefs.localFirst ? 'checked' : ''}>Prefer local shops for art, plants and decor</label></div></div>
+    <div class="row sp" style="margin-top:16px"><button class="btn" data-act="step" data-i="1">Back: Today</button><button class="btn pri" data-act="step" data-i="4" ${st ? '' : 'disabled'}>${st ? 'Next: see concepts' : 'Pick a style to continue'}</button></div>`;
+}
+function conceptsHtml(r) {
+  const st = r.vision.style, keep = r.items.filter(i => ['keep','move'].includes(dec(i))).length, concepts = r.options.filter(o => o.kind === 'concept' || o.source === 'sample');
+  const chips = [fresh() ? 'Starting fresh' : `Keeping ${keep} pieces`, !fresh() && (r.rearrange !== false ? 'Open to rearranging' : 'Same layout'), st ? st.name + ' style' : 'No style yet', `${money(r.budget.min)} to ${money(r.budget.max)}`].filter(Boolean);
+  const card = o => { const j = r.options.indexOf(o), pv = o.pviews || [], ix = Math.min((ui.pv || {})[o.id] || 0, Math.max(0, pv.length - 1)), total = o.items.filter(x => x.status === 'new').reduce((a, x) => a + (x.price || 0), 0), iss = fitIssues(r, o.items);
+    return `<article class="concept${r.chosen === j ? ' on' : ''}"><div class="cimg">${pv[ix] && goodUrl(pv[ix].url) ? `<img src="${esc(pv[ix].url)}" alt="${esc(o.title)}" data-zoom="${esc(o.id)}">` : `<div class="ph">${o.previewing ? 'Rendering photos…' : 'No photos yet'}</div>`}${pv[ix] ? `<span class="vl">${esc(pv[ix].label || '')}</span>` : ''}</div>
+      ${pv.length > 1 ? `<div class="pvthumbs">${pv.map((x, n) => `<button data-act="pvsel" data-id="${esc(o.id)}" data-k="${n}" aria-pressed="${n === ix}"><img src="${esc(x.url)}" alt=""><span>${esc(x.label || '')}</span></button>`).join('')}</div>` : o.previewing ? '<p class="mut" style="font-size:12px">More views on the way…</p>' : ''}
+      <div class="cb"><h3>${esc(o.title)}</h3><p>${esc(o.summary || '')}</p>
+        <div class="cm"><span class="num">${money(total)}</span><span class="mut">new pieces · ${o.items.filter(x => x.status === 'new').length} items</span>${iss.length ? `<span class="fit bad" title="${esc(iss.join('. '))}">${iss.length} fit issue${iss.length > 1 ? 's' : ''}</span>` : '<span class="fit">Fits to scale</span>'}</div>
+        ${o.moves && o.moves.length ? `<details><summary class="mut">${o.moves.length} layout change${o.moves.length > 1 ? 's' : ''}</summary>${o.moves.map(m => `<div class="move"><b>${esc(m.name)}</b><span class="mut">${esc(m.reason)}</span></div>`).join('')}</details>` : ''}
+        ${iss.length ? `<details><summary class="mut">What doesn't fit</summary><ul class="mut" style="margin:6px 0 0 18px;font-size:13px">${iss.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="mut" style="font-size:12px">You can fix these in Refine.</p></details>` : ''}
+        <div class="row" style="margin-top:10px">${!(pv.length) && !o.previewing ? `<button class="btn" data-act="cphotos" data-id="${esc(o.id)}">Show me photos</button>` : ''}<button class="btn pri" data-act="pickconcept" data-k="${j}">${r.chosen === j ? 'Chosen ✓ Refine it' : 'Choose this'}</button></div></div></article>`; };
+  return `<div class="card"><div class="row sp"><div><h2>Concepts for ${esc(r.name)}</h2><div class="tags">${chips.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></div>
+      <button class="btn ${concepts.length ? '' : 'pri'}" data-act="concepts" ${busy('concepts')}>${label('concepts', concepts.length ? 'Try 3 new concepts' : 'Design 3 concepts', 'Designing… about a minute')}</button></div>
+      ${concepts.length ? '' : `<p class="mut" style="margin-top:8px">We'll design three to-scale layouts around what you're keeping, then render each from ${roomViews(r, r.items).map(v => v.label.toLowerCase()).join(', ')}. Photos cost about 7¢ each on your AI credits.</p>`}</div>
+    ${concepts.length ? `<div class="concepts">${concepts.map(card).join('')}</div>` : ''}`;
+}
+function refineHtml(r, I) {
+  const o = r.chosen != null && r.options[r.chosen];
+  if (!o) return `<div class="card"><h2>Refine</h2><p class="mut">Choose a concept first.</p><button class="btn pri" data-act="step" data-i="4">Go to concepts</button></div>`;
+  const pv = o.pviews || [], ix = Math.min((ui.pv || {})[o.id] || 0, Math.max(0, pv.length - 1)), total = o.items.filter(x => x.status === 'new').reduce((a, x) => a + (x.price || 0), 0), iss = fitIssues(r, o.items), tab = ui.rtab || 'photos';
+  const stale = pv.length && o.pvHash && o.pvHash !== layoutHash(o);
+  return `<div class="grid lay"><div>
+      <div class="tabs" style="margin-bottom:10px"><button data-act="rtab" data-k="photos" aria-pressed="${tab === 'photos'}">Photos</button><button data-act="rtab" data-k="edit" aria-pressed="${tab === 'edit'}">Move things around</button></div>
+      ${tab === 'photos' ? `${pv[ix] && goodUrl(pv[ix].url) ? `<figure class="bigprev" style="margin:0"><img src="${esc(pv[ix].url)}" alt="${esc(o.title)}" data-zoom="${esc(o.id)}"><figcaption>${esc(pv[ix].label || '')}</figcaption></figure>` : `<div class="drop" style="min-height:300px">${o.previewing ? 'Rendering photos…' : 'No photos yet'}</div>`}
+        ${pv.length > 1 ? `<div class="pvthumbs">${pv.map((x, n) => `<button data-act="pvsel" data-id="${esc(o.id)}" data-k="${n}" aria-pressed="${n === ix}"><img src="${esc(x.url)}" alt=""><span>${esc(x.label || '')}</span></button>`).join('')}</div>` : ''}`
+      : `<div id="vslot"></div><div class="card" style="margin-top:10px"><div id="seled">${selHtml(r)}</div></div>
+        <div class="card" style="margin-top:10px"><div class="row sp"><h3 style="margin:0">Or just tell us</h3>${DICT ? `<button class="btn mic" data-act="dict" data-target="cmd" data-on="${ui.dictOn ? 'true' : 'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="dictlbl">${ui.dictOn ? 'Stop' : 'Speak'}</span></button>` : ''}</div>
+          <textarea id="layoutcmd" data-path="rooms.${I}.layoutCmd" placeholder="Example: Move the desk under the window. Swap the art behind the desk for a larger piece. Add a reading chair by the closet." style="min-height:64px;margin-top:8px">${esc(r.layoutCmd || '')}</textarea><div id="dictlive" class="mut" style="min-height:14px"></div>
+          <button class="btn" data-act="lcmd" ${busy('lcmd')}>${label('lcmd', 'Make these changes', 'Rearranging…')}</button></div>`}
+      <div class="regen" id="stale" ${stale ? '' : 'hidden'}>You changed the layout. <button class="btn pri" data-act="updphotos" ${o.previewing ? 'disabled' : ''}>${o.previewing ? 'Rendering…' : 'Update photos'}</button></div>
+      ${!stale && !pv.length && !o.previewing ? `<div class="row" style="margin-top:10px"><button class="btn pri" data-act="updphotos">Render photos</button></div>` : ''}
+    </div>
+    <div class="card"><h2>${esc(o.title)}</h2><p>${esc(o.summary || '')}</p>
+      <div class="row sp"><b class="num">${money(total)} new pieces</b><span class="mut">Budget ${money(r.budget.min)} to ${money(r.budget.max)}</span></div>
+      <div class="meter ${total > r.budget.max ? 'over' : ''}"><i style="width:${Math.min(100, total / Math.max(1, r.budget.max) * 100)}%"></i></div>
+      ${iss.length ? `<div class="note" style="margin-top:10px"><b>To fix:</b> ${iss.map(esc).join('. ')}. Open "Move things around" to adjust.</div>` : '<p class="fit" style="margin-top:10px;display:inline-block">Everything fits to scale</p>'}
+      ${DGROUPS.map(([g, gn]) => { const rows = o.items.map((x, j) => [x, j]).filter(([x]) => dgroup(x) === g); if (!rows.length) return ''; const sum = rows.reduce((a2, [x]) => a2 + (x.status === 'new' ? x.price || 0 : 0), 0);
+        return `<details class="grp" ${g === 'own' ? '' : 'open'}><summary><span>${gn}</span><span class="mut num">${rows.length}${sum ? ' · ' + money(sum) : ''}</span></summary>${rows.map(([x, j]) => itemRow(x, j, r, true)).join('')}</details>`; }).join('')}
+      <div class="row" style="margin-top:16px"><button class="btn pri" data-act="approve2">${r.approved ? 'Approved ✓ Go shopping' : 'Looks good. Go shopping'}</button>${nextRoom(r) ? `<button class="btn" data-act="nextroom2">Next room: ${esc(nextRoom(r).name)}</button>` : ''}</div>
+    </div></div>`;
+}
+function renderNew() {
+  renderNav();
+  const r = R(), I = ri();
+  let h = ui.step === 0 ? homeHtml() : ui.step === 1 ? todayHtml(r, I) : ui.step === 2 ? styleHtml(r, I) : ui.step === 4 ? conceptsHtml(r) : refineHtml(r, I);
+  if (inStudio()) { ui.ds = ui.step; h = studioBar(r) + h; }
+  const back = {1:0, 4:2, 5:4}[ui.step];
+  content.innerHTML = h + (back != null ? `<div class="foot"><button class="btn" data-act="step" data-i="${back}">Back: ${VNAME[back]}</button><span></span></div>` : '');
+  mountViewer();
 }
 
 /* ---------- actions ---------- */
@@ -1777,6 +1964,19 @@ document.addEventListener('click', async e => {
     return;
   }
   if (a === 'step') { ui.step = +b.dataset.i; render(); scrollTo({top:0}); return; }
+  if (a === 'persona') { P.persona = b.dataset.k; save(); render(); return; }
+  if (a === 'openroom') { ui.room = b.dataset.id; const x = R(); ui.step = x.approved ? 5 : x.chosen != null ? 5 : x.vision.style ? 4 : x.todayDone ? 2 : 1; V.select(null); render(); scrollTo({top:0}); return; }
+  if (a === 'dec') { const i = r.items.find(x => x.id === b.dataset.id); if (i) { setDec(i, b.dataset.k); save(); render(); } return; }
+  if (a === 'rearr') { r.rearrange = b.dataset.k === 'yes'; save(); render(); return; }
+  if (a === 'todaydone') { r.todayDone = true; ui.step = 2; save(); render(); scrollTo({top:0}); return; }
+  if (a === 'tierall') { Object.keys(r.budget.tiers).forEach(g => r.budget.tiers[g] = b.dataset.t); GROUPS.forEach(([g]) => r.budget.tiers[g] = b.dataset.t); save(); render(); return; }
+  if (a === 'concepts') { await run('concepts', () => designConcepts(r)); const list = r.options.filter(o => o.kind === 'concept'); if (list.length && (MCP || IS_WEB)) renderConcepts(r, list); return; }
+  if (a === 'cphotos') { const o = r.options.find(x => x.id === b.dataset.id); if (o) renderConcepts(r, [o]); return; }
+  if (a === 'pickconcept') { if (r.chosen !== k) { r.chosen = k; r.approved = null; } ui.step = 5; ui.rtab = 'photos'; ui.sel = null; save(); render(); scrollTo({top:0}); return; }
+  if (a === 'rtab') { ui.rtab = b.dataset.k; render(); return; }
+  if (a === 'updphotos') { const o = r.options[r.chosen]; if (o) { o.pviews = []; o.pset = null; o.preview = null; ui.rtab = 'photos'; renderConcepts(r, [o]); } return; }
+  if (a === 'approve2') { const o = r.options[r.chosen]; if (o) { const first = o.pset && (r.renders || []).find(x => x.set === o.pset && x.side === 1); r.approved = {key:String(r.chosen), name:o.title, render:first ? first.id : null, at:Date.now()}; save(); ui.step = 6; ui.shopTab = 'find'; ui.shopRoom = r.id; render(); scrollTo({top:0}); } return; }
+  if (a === 'nextroom2') { const n = nextRoom(r); if (n) { ui.room = n.id; ui.step = n.chosen != null ? 5 : n.vision.style ? 4 : n.todayDone ? 2 : 1; render(); scrollTo({top:0}); } return; }
   if (a === 'lopen') { r.layoutOpen = b.dataset.k; save(); render(); return; }
   if (a === 'plan') { await run('plan', () => planLayout(r)); if (ui.autoPreview !== false && r.options.length) previewOptions(r, r.options.filter(o => o.kind !== 'layout').slice(0, 3)); return; }
   if (a === 'preview1') { const o = curDesign(r); if (o) { o.preview = null; o.pviews = []; o.pset = null; o.previewErr = false; previewOptions(r, [o]); } return; }
@@ -2308,7 +2508,7 @@ Return JSON only: {"items":[{"id":"","action":"keep|remove|replace","reason":"on
 function wireDict(dict) {
   DICT = dict;
   dict.onPartial(({text}) => { const el = document.getElementById('dictlive'); if (el) el.textContent = text; });
-  dict.onFinal(({text}) => { const rr = P.rooms.find(x => x.id === ui.dictRoom) || R(); if (ui.dictTarget === 'cmd') { rr.layoutCmd = ((rr.layoutCmd || '') + text).replace(/^\s+/, ''); const ta2 = document.getElementById('layoutcmd'); if (ta2 && rr === R()) ta2.value = rr.layoutCmd; const el2 = document.getElementById('dictlive'); if (el2) el2.textContent = ''; save(); return; } const cur = rr.vision.transcript || ''; rr.vision.transcript = cur ? cur + text : text.replace(/^\s+/, ''); const ta = document.getElementById('transcript'); if (ta && rr === R()) ta.value = rr.vision.transcript; const el = document.getElementById('dictlive'); if (el) el.textContent = ''; save(); });
+  dict.onFinal(({text}) => { const rr = P.rooms.find(x => x.id === ui.dictRoom) || R(); if (ui.dictTarget === 'vision') { rr.vision.text = ((rr.vision.text || '').replace(/^Example, edit me.*$/s, '') + text).replace(/^\s+/, ''); const tv = document.getElementById('transcript'); if (tv && rr === R()) tv.value = rr.vision.text; const el3 = document.getElementById('dictlive'); if (el3) el3.textContent = ''; save(); return; } if (ui.dictTarget === 'cmd') { rr.layoutCmd = ((rr.layoutCmd || '') + text).replace(/^\s+/, ''); const ta2 = document.getElementById('layoutcmd'); if (ta2 && rr === R()) ta2.value = rr.layoutCmd; const el2 = document.getElementById('dictlive'); if (el2) el2.textContent = ''; save(); return; } const cur = rr.vision.transcript || ''; rr.vision.transcript = cur ? cur + text : text.replace(/^\s+/, ''); const ta = document.getElementById('transcript'); if (ta && rr === R()) ta.value = rr.vision.transcript; const el = document.getElementById('dictlive'); if (el) el.textContent = ''; save(); });
   dict.onState(({state, reason}) => { ui.dictOn = state !== 'idle'; const bt = document.querySelector('[data-act="dict"]'); if (bt) { bt.dataset.on = String(ui.dictOn); const lb = bt.querySelector('#dictlbl'); if (lb) lb.textContent = state === 'starting' ? 'Starting…' : state === 'finishing' ? 'Finishing…' : ui.dictOn ? 'Stop' : (bt.dataset.target === 'cmd' ? 'Speak' : 'Dictate'); } if (state === 'idle' && reason === 'unavailable') { DICT = null; render(); } });
   if (ui.step === 2) render();
 }
@@ -2402,7 +2602,7 @@ if (IS_WEB) {
     if (dict) wireDict(dict);
     if (false) {
       dict.onPartial(({text}) => { const el = document.getElementById('dictlive'); if (el) el.textContent = text; });
-      dict.onFinal(({text}) => { const rr = P.rooms.find(x => x.id === ui.dictRoom) || R(); if (ui.dictTarget === 'cmd') { rr.layoutCmd = ((rr.layoutCmd || '') + text).replace(/^\s+/, ''); const ta2 = document.getElementById('layoutcmd'); if (ta2 && rr === R()) ta2.value = rr.layoutCmd; const el2 = document.getElementById('dictlive'); if (el2) el2.textContent = ''; save(); return; } const cur = rr.vision.transcript || ''; rr.vision.transcript = cur ? cur + text : text.replace(/^\s+/, ''); const ta = document.getElementById('transcript'); if (ta && rr === R()) ta.value = rr.vision.transcript; const el = document.getElementById('dictlive'); if (el) el.textContent = ''; save(); });
+      dict.onFinal(({text}) => { const rr = P.rooms.find(x => x.id === ui.dictRoom) || R(); if (ui.dictTarget === 'vision') { rr.vision.text = ((rr.vision.text || '').replace(/^Example, edit me.*$/s, '') + text).replace(/^\s+/, ''); const tv = document.getElementById('transcript'); if (tv && rr === R()) tv.value = rr.vision.text; const el3 = document.getElementById('dictlive'); if (el3) el3.textContent = ''; save(); return; } if (ui.dictTarget === 'cmd') { rr.layoutCmd = ((rr.layoutCmd || '') + text).replace(/^\s+/, ''); const ta2 = document.getElementById('layoutcmd'); if (ta2 && rr === R()) ta2.value = rr.layoutCmd; const el2 = document.getElementById('dictlive'); if (el2) el2.textContent = ''; save(); return; } const cur = rr.vision.transcript || ''; rr.vision.transcript = cur ? cur + text : text.replace(/^\s+/, ''); const ta = document.getElementById('transcript'); if (ta && rr === R()) ta.value = rr.vision.transcript; const el = document.getElementById('dictlive'); if (el) el.textContent = ''; save(); });
       dict.onState(({state, reason}) => { ui.dictOn = state !== 'idle'; const bt = document.querySelector('[data-act="dict"]'); if (bt) { bt.dataset.on = String(ui.dictOn); const lb = bt.querySelector('#dictlbl'); if (lb) lb.textContent = state === 'starting' ? 'Starting…' : state === 'finishing' ? 'Finishing…' : ui.dictOn ? 'Stop' : (bt.dataset.target === 'cmd' ? 'Speak' : 'Dictate'); } if (state === 'idle' && reason === 'unavailable') { DICT = null; render(); } });
       if (ui.step === 2) render();
     }
