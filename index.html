@@ -233,6 +233,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .strip small{display:block;padding:0 12px 11px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .show-note{margin-top:12px;font-size:13px}
 @media(max-width:760px){.stage{height:78vh;min-height:520px}.stage .st-top{flex-direction:column;padding:16px 16px 30px}.stage .st-act{justify-content:flex-start}.stage .st-t h2{font-size:24px}.stage .st-cap{padding:50px 16px 16px}.stage .st-cap h3{font-size:26px}.stage .mini{width:96px;right:12px;bottom:12px;padding:6px}.stage.inroom .mini{display:none}.stage .pin{font-size:10px;padding:6px 9px 6px 7px}.stage .st-hint{display:none}.stage .arrow{width:34px;height:52px;font-size:28px}.stage .shot.cmpv .lb{top:150px}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);max-width:min(560px,92vw);padding:14px 18px;background:#151515;color:#f1ece4;font-size:14px;line-height:1.45;border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:99}#toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -1476,12 +1477,16 @@ async function run(key, fn) {
       : c === 'no_team' ? 'No Vercel team found for AI Gateway.'
       : c === 'no_image' ? 'The image model answered without an image. Try another model.'
       : c === 'tool_error' ? 'The image model refused: ' + String(err.message || '').slice(0, 160)
-      : c === 'web_error' ? (err.error === 'missing_key' ? 'Reverse image search needs GOOGLE_VISION_API_KEY set in Vercel.' : err.status === 401 || err.status === 403 ? 'Sign in to Vercel to use this app.' : 'Server error: ' + String(err.message || '').slice(0, 160))
+      : c === 'web_error' ? (err.error === 'missing_key' ? 'Reverse image search needs GOOGLE_VISION_API_KEY set in Vercel.' : err.status === 401 || err.status === 403 ? 'Sign in to Vercel to use this app.' : /credit card/i.test(err.message || '') ? 'Image rendering needs a credit card on file in Vercel AI Gateway. Add one in Vercel, AI Gateway, then try again.' : 'Server error: ' + String(err.message || '').slice(0, 160))
       : 'That did not work. Try again.');
   }
   ui.busy = ''; save(); render();
 }
-function flash(msg) { aiEl.textContent = msg; setTimeout(() => setAI(), 6000); }
+function flash(msg) {
+  aiEl.textContent = msg; setTimeout(() => setAI(), 6000);
+  let t = document.getElementById('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'alert'); document.body.append(t); }
+  t.textContent = msg; t.className = 'on'; clearTimeout(t._h); t._h = setTimeout(() => t.className = '', 9000);
+}
 
 /* ---------- AI flows ---------- */
 async function readPlan() {
