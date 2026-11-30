@@ -236,7 +236,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);max-width:min(560px,92vw);padding:14px 18px;background:#151515;color:#f1ece4;font-size:14px;line-height:1.45;border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:99}#toast.on{opacity:1;transform:translate(-50%,0)}
 .grp{border-top:1px solid var(--line);margin-top:6px}.grp>summary{display:flex;justify-content:space-between;align-items:center;padding:12px 0 8px;cursor:pointer;list-style:none;font:500 12px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase}.grp>summary::-webkit-details-marker{display:none}.grp>summary::before{content:'+';margin-right:8px;color:var(--acc)}.grp[open]>summary::before{content:'–'}.grp>summary span:first-child{flex:1}
 .move{display:grid;gap:2px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}.pair button{position:relative;padding:0;border:1px solid var(--line);background:none;cursor:pointer;border-radius:3px;overflow:hidden}.pair button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}.pair img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.pair span{position:absolute;left:6px;bottom:6px;font:500 10px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#fff;padding:4px 6px}
+.pair{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:6px 0 10px}.pair button{position:relative;padding:0;border:1px solid var(--line);background:none;cursor:pointer;border-radius:3px;overflow:hidden}.pair button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}.pair img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.pair span{position:absolute;left:6px;bottom:6px;font:500 10px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#fff;padding:4px 6px}
 
 .tabs{display:flex;gap:22px;border-bottom:1px solid var(--line)}.tabs button{background:none;border:0;padding:10px 0;font:500 12px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
 .match .m-top{display:grid;gap:8px;margin-bottom:12px}
@@ -288,6 +288,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .flist{display:grid;gap:8px}.fi{border:1px solid var(--line);border-radius:3px;padding:10px;background:var(--panel)}.fi1{display:flex;gap:8px;align-items:center}.fi1 .fn{flex:1;font-weight:500}.fi1 input[type=color]{width:34px;height:34px;padding:2px;flex:none}.fi2{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.fi2 label{font-size:11px;min-width:0}.fi2 select{min-width:104px}.fi2 .n input{width:58px}
 .ocards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}.oc{display:block;padding:0;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;cursor:pointer;color:var(--ink)}.oc[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.oc img,.oc .ph{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--bg)}.oc .ph{display:grid;place-items:center;font-size:12px;color:var(--mut)}.oc b{display:block;padding:8px 10px;font-size:13px;font-weight:500}
 .bigprev{margin:12px 0 0}.bigprev img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px;display:block}.bigprev figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+
+.pvthumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin-top:8px}.pvthumbs button{position:relative;padding:0;border:1px solid var(--line);background:none;border-radius:2px;overflow:hidden;cursor:pointer}.pvthumbs button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}.pvthumbs img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.pvthumbs span{position:absolute;left:4px;bottom:4px;right:4px;font:500 9px/1.2 Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#fff;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bigprev img[data-zoom],.sc img[data-zoom]{cursor:zoom-in}
+.scv{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px}.scv button{position:relative;padding:0;border:0;background:none;cursor:zoom-in;border-radius:2px;overflow:hidden}.scv img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.scv span{position:absolute;left:3px;bottom:3px;font:500 8.5px/1.2 Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#fff;padding:2px 4px;max-width:calc(100% - 6px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zoom{position:fixed;inset:0;z-index:200;background:rgba(12,11,10,.92);display:grid;place-items:center;padding:24px;animation:scin .25s ease both}
+.zoom figure{margin:0;max-width:min(1400px,94vw)}.zoom img{display:block;max-width:100%;max-height:82vh;border-radius:2px}.zoom figcaption{display:flex;justify-content:space-between;color:#f1ece4;margin-top:10px;font:500 11px/1 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.zoom button{position:absolute;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);width:46px;height:46px;font-size:24px;cursor:pointer;border-radius:2px}.zoom .zp{left:16px;top:50%}.zoom .zn{right:16px;top:50%}.zoom .zx{right:16px;top:16px;font-size:16px}
 </style>
 </head>
 <body>
@@ -1176,7 +1183,8 @@ function makeViewer() {
     if (r) onPick(r.id);
   });
   (function loop() { if (flyT) flyT(performance.now()); if (el.isConnected) { controls.update(); renderer.render(scene, camera); } requestAnimationFrame(loop); })();
-  return {el, show, select, selected:() => sel, eye, bestCorner, info, snap, showHome, flyHome, flyRoom, toScreen, poseOf, get flying() { return !!flyT; }};
+  function viewAt(p) { if (!room) return; camera.fov = p.fov || 64; camera.updateProjectionMatrix(); camera.position.set(p.pos[0], p.pos[1], p.pos[2]); controls.target.set(p.tgt[0], p.tgt[1], p.tgt[2]); cut = false; cutBtn.setAttribute('aria-pressed', 'false'); clip.constant = 500; light(); controls.update(); }
+  return {el, show, select, selected:() => sel, eye, viewAt, bestCorner, info, snap, showHome, flyHome, flyRoom, toScreen, poseOf, get flying() { return !!flyT; }};
 }
 const V = makeViewer();
 let HV = null;
@@ -1312,14 +1320,14 @@ ${st ? `<h3>Style direction${st.name ? ': ' + esc(st.name) : ''}</h3><p>${esc(st
           <button class="btn pri" data-act="lcmd" ${busy('lcmd')}>${label('lcmd', 'Apply changes', 'Rearranging…')}</button></div></div>
       <div class="card"><div class="row sp"><h2>${esc(r.name)} layout</h2>${r.options.length > 1 ? '' : ''}</div>
         ${r.options.length > 1 ? `<div class="ocards">${r.options.map((x, j) => `<button class="oc" data-act="opt" data-k="${j}" aria-pressed="${j === k}">${x.preview && goodUrl(x.preview) ? `<img src="${esc(x.preview)}" alt="">` : `<span class="ph">${x.previewing ? 'Rendering preview…' : x.kind === 'layout' ? 'Your current room' : 'No preview yet'}</span>`}<b>${esc(x.title)}${r.chosen === j ? ' ✓' : ''}</b></button>`).join('')}</div>` : ''}
-        ${o.preview && goodUrl(o.preview) ? `<figure class="bigprev"><img src="${esc(o.preview)}" alt="AI preview of ${esc(o.title)}"><figcaption>AI preview · ${esc(o.title)}<button class="btn" data-act="preview1">Re-render</button></figcaption></figure>` : o.kind !== 'layout' ? `<div class="row" style="margin-top:10px"><button class="btn" data-act="preview1" ${o.previewing ? 'disabled' : ''}>${o.previewing ? 'Rendering preview… about 20 s' : 'Render an AI preview of this layout'}</button>${o.previewErr ? '<span class="mut">The last preview failed. Try again.</span>' : ''}</div>` : ''}
+        ${o.preview && goodUrl(o.preview) ? (() => { const pv = (o.pviews && o.pviews.length ? o.pviews : [{url:o.preview, label:'View 1'}]), ix = Math.min((ui.pv || {})[o.id] || 0, pv.length - 1); return `<figure class="bigprev"><img src="${esc(pv[ix].url)}" alt="AI preview of ${esc(o.title)}" data-zoom="${esc(o.id)}"><figcaption>${esc(pv[ix].label || 'AI preview')} · ${esc(o.title)}${o.previewing ? ' · rendering more views…' : ''}<button class="btn" data-act="preview1" ${o.previewing ? 'disabled' : ''}>Re-render</button></figcaption>${pv.length > 1 ? `<div class="pvthumbs">${pv.map((x, n) => `<button data-act="pvsel" data-id="${esc(o.id)}" data-k="${n}" aria-pressed="${n === ix}"><img src="${esc(x.url)}" alt=""><span>${esc(x.label || 'View ' + (n + 1))}</span></button>`).join('')}</div>` : ''}</figure>`; })() : o.kind !== 'layout' ? `<div class="row" style="margin-top:10px"><button class="btn" data-act="preview1" ${o.previewing ? 'disabled' : ''}>${o.previewing ? 'Rendering preview… about 20 s' : 'Render an AI preview of this layout'}</button>${o.previewErr ? '<span class="mut">The last preview failed. Try again.</span>' : ''}</div>` : ''}
         <div class="panel"><h3 style="margin-top:0">1. Plan it for me</h3>
           <p class="mut">Check what you're keeping, say how open you are to new furniture, and we'll plan the best layout for flow, light and how you use the room.</p>
           <div class="krows">${ownList.map(x => `<div class="krow"><label><input type="checkbox" data-keep="${esc(x.id)}" ${x.keep !== false ? 'checked' : ''}>${esc(x.name)} <span class="mut">${Math.round(x.w)} × ${Math.round(x.d)} in</span>${x.rec ? `<span class="rec ${esc(x.rec.action)}">${esc(x.rec.action)}</span>` : ''}</label>${x.rec && x.rec.reason ? `<div class="mut" style="margin-left:30px">${esc(x.rec.reason)}</div>` : ''}</div>`).join('') || '<p class="mut">Nothing listed yet. Add what you own in Your room.</p>'}</div>
           <div class="row" style="margin-top:6px"><button class="btn" data-act="recs" ${busy('recs')}>${label('recs', 'Ask what to keep', 'Reviewing…')}</button></div>
           <h3>New furniture</h3><div class="segs2">${[['none','Keep what I have'],['few','A few new pieces'],['any','Open to anything']].map(([q, n]) => `<button data-act="lopen" data-k="${q}" aria-pressed="${open === q}">${n}</button>`).join('')}</div>
           <div class="row" style="margin-top:12px"><button class="btn pri" data-act="plan" ${busy('plan')}>${label('plan', 'Plan the best layout', 'Planning…')}</button><span class="mut">${open === 'any' ? 'Makes 3 full design options' : 'Adds lighting, art, plants and decor too'}</span></div>
-          <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:var(--ink)"><input type="checkbox" data-act="autoprev" ${ui.autoPreview !== false ? 'checked' : ''}>Render an AI photo of each plan when it's ready (about 7¢ each)</label></div>
+          <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:var(--ink)"><input type="checkbox" data-act="autoprev" ${ui.autoPreview !== false ? 'checked' : ''}>Render AI photos of each plan when it's ready: ${roomViews(r, o.items).map(v => v.label.toLowerCase()).join(', ')} (about 7¢ each)</label></div>
         <div class="panel"><h3 style="margin-top:0">2. Arrange it yourself</h3>
           <p class="mut">Drag pieces in the 3D view. Use Top view for precise placement. Select a piece to resize or rotate it.</p>
           <div class="row"><select data-act="addcat" aria-label="Piece type">${['accent chair','sofa','bed','desk','dresser','nightstand','side table','coffee table','console table','bench','ottoman','bookcase','media console','dining table','rug','floor lamp','table lamp','sconce','plant','art','mirror','basket'].map(c => `<option ${ui.addCat === c ? 'selected' : ''}>${c}</option>`).join('')}</select><button class="btn" data-act="addpiece">Add new piece</button><button class="btn" data-act="addown">Add one I own</button></div></div>
@@ -1343,12 +1351,14 @@ ${st ? `<h3>Style direction${st.name ? ': ' + esc(st.name) : ''}</h3><p>${esc(st
       <h3>Light</h3><div class="row">${[['day','Daylight'],['evening','Evening']].map(([k, n]) => `<button class="chip" data-act="mood" data-k="${k}" aria-pressed="${ui.mood === k}">${n}</button>`).join('')}</div>
       <div class="row" style="margin-top:12px"><label>Image model<select data-act="model">${(IS_WEB ? [['google/gemini-3.1-flash-image','Nano Banana 2 (about 7¢)'],['google/gemini-3-pro-image','Nano Banana Pro (about 13¢)']] : [['openai/gpt-image-2','GPT Image 2'],['bfl/flux-3-image','FLUX 3 Image (about 5¢)'],['bytedance/seedream-5.5','Seedream 5.5 (about 2¢)']]).map(([k, n]) => `<option value="${k}" ${ui.model === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
         ${openai ? `<label>Quality<select data-act="quality">${['low','medium','high'].map(q => `<option ${ui.quality === q ? 'selected' : ''}>${q}</option>`).join('')}</select></label>` : ''}</div>
-      <div class="row" style="margin-top:12px"><button class="btn pri" data-act="renderpair" ${busy('pair')}>${label('pair', 'Render both sides of the room', 'Rendering 2 views… about 1 min')}</button><button class="btn" data-act="render" ${busy('render')}>${label('render', 'Render this view only', 'Rendering…')}</button><button class="btn" data-act="copyprompt">Copy prompt</button></div>
-      <p class="mut" style="margin-top:6px">Both sides renders two photos from opposite corners so you see the whole room, with the same furniture, art and decor in each.</p>
+      <h3>Views</h3><div class="row">${viewsFor(r, src.items).map(v => `<button class="chip" data-act="vtog" data-k="${v.key}" aria-pressed="${(r.views || VIEW_DEFAULT).includes(v.key)}">${esc(v.label)}</button>`).join('')}</div>
+      <p class="mut" style="margin-top:4px">View 1 and View 2 show opposite sides of the room. Video call background shows the wall behind you from your laptop camera.</p>
+      <div class="row" style="margin-top:12px"><button class="btn pri" data-act="renderpair" ${busy('pair')}>${label('pair', `Render ${roomViews(r, src.items).length} views`, `Rendering ${roomViews(r, src.items).length} views… about ${roomViews(r, src.items).length * 20} s`)}</button><button class="btn" data-act="render" ${busy('render')}>${label('render', 'Render this view only', 'Rendering…')}</button><button class="btn" data-act="copyprompt">Copy prompt</button></div>
+      <p class="mut" style="margin-top:6px">Every view shows the same furniture, art and decor. About 7¢ per view.</p>
       ${r.approved ? `<div class="approved">Approved: ${esc(r.approved.name || '')}. ${nextRoom(r) ? `<button class="btn" data-act="nextroom">Next room: ${esc(nextRoom(r).name)}</button>` : `<button class="btn pri" data-act="step" data-i="3">All rooms approved. Go to Budget</button>`} <button class="btn" data-act="unapprove">Undo</button></div>` : `<div class="row" style="margin-top:12px"><button class="btn pri" data-act="approve">Approve ${esc(src.name)}</button><span class="mut">Approving locks this design for Budget and Shop.</span></div>`}
       <p class="mut" style="margin-top:8px">Renders run on your connected Vercel AI Gateway and use its credits. The image model follows your layout, sizes and colors but invents small details, so buy from the 3D sizes and the list, not the picture.</p>
       ${cur ? `<h3>${esc(cur.source)} · ${esc(cur.mood === 'evening' ? 'Evening' : 'Daylight')}</h3>
-        ${pairOf(r, cur).length > 1 ? `<div class="pair">${pairOf(r, cur).map(x => `<button data-act="shot" data-k="${esc(x.id)}" aria-pressed="${x === cur}"><img src="${esc(x.url)}" alt="View ${x.side}"><span>View ${x.side}</span></button>`).join('')}</div>` : ''}
+        ${pairOf(r, cur).length > 1 ? `<div class="pair">${pairOf(r, cur).map(x => `<button data-act="shot" data-k="${esc(x.id)}" aria-pressed="${x === cur}"><img src="${esc(x.url)}" alt="${esc(x.view || 'View ' + x.side)}"><span>${esc(x.view || 'View ' + x.side)}</span></button>`).join('')}</div>` : ''}
         <div class="cmp" style="--cut:50%">${beforeUrl && goodUrl(beforeUrl) ? `<img src="${esc(beforeUrl)}" alt="Before">` : ''}<div class="after"><img src="${esc(cur.url)}" alt="Staged render"></div><div class="bar"></div><span class="lb" style="left:8px">${beforeKey === 'model' ? '3D layout' : 'Your photo'}</span><span class="lb" style="right:8px">Staged</span><input type="range" min="0" max="100" value="50" class="cmpr" aria-label="Compare before and after"></div>
         <div class="row" style="margin-top:8px"><span class="mut">Compare with</span><button class="chip" data-act="before" data-k="model" aria-pressed="${beforeKey === 'model'}">3D layout</button>${r.photos.slice(0, 4).filter(m => goodUrl(m.url)).map((m, j) => `<button class="chip" data-act="before" data-k="${esc(m.url)}" aria-pressed="${beforeKey === m.url}">Photo ${j + 1}</button>`).join('')}<button class="btn" data-act="rmrender" data-k="${esc(cur.id)}">Delete</button></div>
         ${IS_WEB && src.key !== 'today' ? `<div class="row" style="margin-top:10px"><button class="btn pri" data-act="findprod" data-k="${esc(cur.id)}" ${busy('fp')}>${label('fp', 'Find real products in this photo', 'Searching…')}</button><span class="mut">Reverse image search on each new piece</span></div>
@@ -1458,7 +1468,7 @@ function showcaseHtml() {
     const views = [['staged', 'Staged', !!s], ['compare', 'Before and after', !!(s && photo)], ['today', 'Today', !!photo], ['3d', 'Walk in 3D', true]].filter(x => x[2]);
     cap = `<button class="arrow l" data-act="scstep" data-k="-1" aria-label="Previous room">‹</button><button class="arrow r" data-act="scstep" data-k="1" aria-label="Next room">›</button>
       <div class="st-cap"><small>${k + 1} of ${n}</small><h3>${esc(r.name)}</h3><span>${ftin(r.w)} × ${ftin(r.d)}${src.key !== 'today' ? ' · ' + esc(src.name) : ''}${s && s.source ? '' : ''}</span>
-      ${v === 'staged' && scPair(r).length > 1 ? `<div class="segs" style="margin-right:8px">${scPair(r).map((x, j) => `<button data-act="scside" data-k="${j}" aria-pressed="${(sc.side || 0) === j}">View ${j + 1}</button>`).join('')}</div>` : ''}<div class="segs">${views.map(([key, lbl]) => `<button data-act="scview" data-k="${key}" aria-pressed="${(v === key || (key === 'staged' && v === 'staged'))}">${lbl}</button>`).join('')}</div></div>`;
+      ${v === 'staged' && scPair(r).length > 1 ? `<div class="segs" style="margin-right:8px">${scPair(r).map((x, j) => `<button data-act="scside" data-k="${j}" aria-pressed="${(sc.side || 0) === j}">${esc(x.view || 'View ' + (j + 1))}</button>`).join('')}</div>` : ''}<div class="segs">${views.map(([key, lbl]) => `<button data-act="scview" data-k="${key}" aria-pressed="${(v === key || (key === 'staged' && v === 'staged'))}">${lbl}</button>`).join('')}</div></div>`;
   }
   const pins = `<div class="pins">${P.rooms.map((x, k) => `<button class="pin" data-act="sroom" data-id="${esc(x.id)}" data-pin="${esc(x.id)}"><b>${k + 1}</b>${esc(x.name)}${scShot(x) ? '<i title="Staged"></i>' : ''}</button>`).join('')}</div>`;
   const top = `<div class="st-top"><div class="st-t"><small>OC Designs Showcase</small><h2>${esc(P.name)}</h2><span>${beds ? beds + ' bed · ' : ''}${baths ? baths + ' bath · ' : ''}about ${sqft.toLocaleString()} sq ft</span></div>
@@ -1641,13 +1651,17 @@ function offViewer() {
 async function previewOptions(r, list) {
   if (!MCP && !IS_WEB) return;
   const off = offViewer();
-  for (const o of list) {
-    if (!r.options.includes(o) || o.preview) continue;
+  for (const pass of [0, 1]) for (const o of list) {
+    if (!r.options.includes(o)) continue;
+    const views = roomViews(r, o.items), have = (o.pviews || []).length, todo = pass === 0 ? views.slice(0, have ? 0 : 1) : views.slice(Math.max(1, have));
+    if (!todo.length) continue;
     o.previewing = true; render();
     try {
-      off.show(r, o.items, {}); await sleep(200); off.eye(); await sleep(80);
-      const rec = await stage(r, {viewer:off, src:{key:String(r.options.indexOf(o)), items:o.items, name:o.title}, photo:scPhoto(r), otherView:true});
-      o.preview = rec.url; ui.shot[r.id] = rec.id;
+      off.show(r, o.items, {}); await sleep(200);
+      const first = o.pset && (r.renders || []).find(x => x.set === o.pset && x.side === 1);
+      const recs = await renderViews(r, {viewer:off, src:{key:String(r.options.indexOf(o)), items:o.items, name:o.title}, views:todo, otherViewAll:true, set:o.pset, prev:first, sideStart:pass === 0 ? 0 : have,
+        onEach:rec => { o.pset = rec.set; o.pviews = (o.pviews || []).concat([{url:rec.url, label:rec.view}]); if (!o.preview) o.preview = rec.url; save(); render(); }});
+      if (recs[0]) ui.shot[r.id] = recs[0].id;
     } catch(err) { console.error('preview failed', err); o.previewErr = true; }
     o.previewing = false; save(); render();
   }
@@ -1765,7 +1779,8 @@ document.addEventListener('click', async e => {
   if (a === 'step') { ui.step = +b.dataset.i; render(); scrollTo({top:0}); return; }
   if (a === 'lopen') { r.layoutOpen = b.dataset.k; save(); render(); return; }
   if (a === 'plan') { await run('plan', () => planLayout(r)); if (ui.autoPreview !== false && r.options.length) previewOptions(r, r.options.filter(o => o.kind !== 'layout').slice(0, 3)); return; }
-  if (a === 'preview1') { const o = curDesign(r); if (o) { o.preview = null; o.previewErr = false; previewOptions(r, [o]); } return; }
+  if (a === 'preview1') { const o = curDesign(r); if (o) { o.preview = null; o.pviews = []; o.pset = null; o.previewErr = false; previewOptions(r, [o]); } return; }
+  if (a === 'pvsel') { ui.pv = ui.pv || {}; ui.pv[b.dataset.id] = k; render(); return; }
   if (a === 'autoprev') { ui.autoPreview = !(ui.autoPreview !== false); render(); return; }
   if (a === 'lcmd') { const ta = document.getElementById('layoutcmd'); if (DICT && DICT.active()) await DICT.stop().catch(() => {}); await run('lcmd', () => layoutCommand(r, (ta && ta.value) || r.layoutCmd || '')); return; }
   if (a === 'addpiece' || a === 'addown') { const sel = document.querySelector('[data-act="addcat"]'); addPiece(r, (sel && sel.value) || 'accent chair', a === 'addown'); save(); render(); return; }
@@ -1850,6 +1865,7 @@ document.addEventListener('click', async e => {
   if (a === 'recs') await run('recs', () => recommend(r));
   if (a === 'render') await run('render', () => stage(r));
   if (a === 'renderpair') await run('pair', () => stagePair(r));
+  if (a === 'vtog') { const cur = r.views || VIEW_DEFAULT.slice(); r.views = cur.includes(b.dataset.k) ? cur.filter(x => x !== b.dataset.k) : cur.concat(b.dataset.k); save(); render(); return; }
   if (a === 'readplan') await run('plan', readPlan);
   if (a === 'detect') await run('detect', () => detect(r));
   if (a === 'style') await run('style', () => buildStyle(r));
@@ -2007,10 +2023,11 @@ const STYLES = [
 ];
 function styleCard(r, x) {
   const pv = (r.vision.previews || {})[x.key], on = r.vision.style && r.vision.style.key === x.key;
-  return `<div class="sc" data-on="${on}">${pv && goodUrl(pv) ? `<img src="${esc(pv)}" alt="${esc(x.name)} preview of your room">` : `<div class="mb">${x.palette.slice(0, 5).map(c => `<span style="background:${hex(c)}"></span>`).join('')}</div>`}
+  const pvs = ((r.vision.pviews || {})[x.key] || []).filter(v => goodUrl(v.url));
+  return `<div class="sc" data-on="${on}">${pv && goodUrl(pv) ? `<img src="${esc(pv)}" alt="${esc(x.name)} preview of your room" data-zoom="style-${esc(x.key)}">${pvs.length > 1 ? `<div class="scv">${pvs.map((v, n) => `<button data-zoom-open="style-${esc(x.key)}" data-n="${n}"><img src="${esc(v.url)}" alt=""><span>${esc(v.label)}</span></button>`).join('')}</div>` : ''}` : `<div class="mb">${x.palette.slice(0, 5).map(c => `<span style="background:${hex(c)}"></span>`).join('')}</div>`}
     <div class="bd"><b>${esc(x.name)}${x.based_on ? ` <span class="mut" style="font-weight:400">· ${esc(x.based_on)}</span>` : ''}</b>${x.why ? `<div class="why">${esc(x.why)}</div>` : ''}<p>${esc(x.summary)}</p>
       <div class="tags">${(x.materials || []).slice(0, 4).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-      <div class="row"><button class="btn ${on ? '' : 'pri'}" data-act="pickstyle" data-k="${esc(x.key)}">${on ? 'Chosen ✓' : 'Use this style'}</button><button class="btn" data-act="preview" data-k="${esc(x.key)}" ${busy('pv' + x.key)}>${label('pv' + x.key, pv ? 'New preview' : 'Preview in my room', 'Rendering…')}</button></div></div></div>`;
+      <div class="row"><button class="btn ${on ? '' : 'pri'}" data-act="pickstyle" data-k="${esc(x.key)}">${on ? 'Chosen ✓' : 'Use this style'}</button><button class="btn" data-act="preview" data-k="${esc(x.key)}" ${busy('pv' + x.key)}>${label('pv' + x.key, pv ? 'New preview' : 'Preview in my room', `Rendering ${roomViews(r, (curDesign(r) || r).items).length} views…`)}</button></div></div></div>`;
 }
 const styleByKey = (r, k) => (r.vision.matches || []).concat(STYLES).find(x => x.key === k);
 async function findStyles(r) {
@@ -2036,6 +2053,16 @@ function roomWords(r) {
   return ['N','E','S','W'].map(w => { const ops = r.openings.filter(o => o.wall === w); return ops.length ? `the ${WALLN[w]} wall has ${ops.map(o => o.type === 'window' ? `a ${o.w} in window` : o.type === 'closet' ? 'sliding closet doors' : o.type === 'open' ? 'an open passage' : 'a doorway').join(' and ')}` : ''; }).filter(Boolean).join('; ');
 }
 async function previewStyle(r, x) {
+  if (MCP || IS_WEB) {
+    const o = curDesign(r), items = o ? o.items : r.items, off = offViewer();
+    off.show(r, items, {}); await sleep(200);
+    r.vision.previews = r.vision.previews || {}; r.vision.pviews = r.vision.pviews || {}; r.vision.pviews[x.key] = [];
+    await renderViews(r, {viewer:off, src:{key:'style', items, name:x.name + ' style'}, style:x, otherViewAll:true, onEach:rec => { r.vision.pviews[x.key].push({url:rec.url, label:rec.view}); r.vision.previews[x.key] = r.vision.pviews[x.key][0].url; save(); render(); }});
+    return;
+  }
+  return previewStyleText(r, x);
+}
+async function previewStyleText(r, x) {
   const kept = r.items.filter(i => i.status === 'fixed' || i.keep).map(i => `${i.name} (${Math.round(i.w)} x ${Math.round(i.d)} in, ${colorName(i.color)})`).join('; ');
   const prompt = `Photorealistic interior design photograph of a ${r.name.toLowerCase().replace(/\s*\d+$/, '')} designed in ${x.name} style. ${x.summary} Palette: ${x.palette.map(colorName).join(', ')}. Materials: ${(x.materials || []).join(', ')}. Signature pieces: ${(x.pieces || []).join(', ')}.
 The room is ${ftin(r.w)} wide by ${ftin(r.d)} deep with an 8 ft ceiling and ${colorName(r.floorColor || '#a98563')} wide-plank floors; ${roomWords(r)}. It is a modest apartment room, so keep furniture at realistic apartment scale and do not enlarge the room.
@@ -2122,8 +2149,8 @@ function colorName(h) {
 }
 const ftin = n => { const f = Math.floor(n / 12), i = Math.round(n % 12); return i ? `${f} ft ${i} in` : `${f} ft`; };
 const WALLN = {N:'north', S:'south', E:'east', W:'west'};
-function stagingPrompt(r, vw, srcO) {
-  const src = srcO || stageSrc(r), inf = (vw || V).info(), st = r.vision.style;
+function stagingPrompt(r, vw, srcO, styleO, note) {
+  const src = srcO || stageSrc(r), inf = (vw || V).info(), st = styleO || r.vision.style;
   const dx = inf.target.x - inf.pos.x, dz = inf.target.z - inf.pos.z, ang = (Math.atan2(dx, -dz) * 180 / Math.PI + 360) % 360;
   const dir = ['north','northeast','east','southeast','south','southwest','west','northwest'][Math.round(ang / 45) % 8];
   const third = (v, L, a, b) => v < L / 3 ? a : v > L * 2 / 3 ? b : '';
@@ -2144,7 +2171,7 @@ function stagingPrompt(r, vw, srcO) {
   const roomTxt = `The room is ${ftin(r.w)} wide by ${ftin(r.d)} deep with ${r.h === 96 ? 'an 8 ft' : 'a ' + ftin(r.h)} white ceiling. Walls are painted ${colorName(r.wall)} (${hex(r.wall)}) with white baseboards and trim. Floor: ${r.floor === 'tile' ? 'light porcelain tile' : r.floor === 'carpet' ? 'neutral wall-to-wall carpet' : colorName(r.floorColor || '#a98563') + ' wide-plank wood-look flooring'}. Visible: ${walls.join('; ') || 'the far walls'}.`;
   const style = src.key === 'today' ? `Show the room as it is today, with its current furniture only, neatly staged: bed made with crisp bedding, surfaces cleared, no clothes, bags or clutter, cords hidden.` : `Design: ${src.name}. ${st ? st.summary + ' Palette: ' + st.palette.map(colorName).join(', ') + '.' : ''}`;
   const rule = `Furniture in view, use exactly these pieces at these sizes and positions and nothing larger:\n${lines.join('\n') || '- none'}\n${src.items.some(i => i.status === 'new' && ['decor','plant','art','sconce','pillows','throw','basket','mirror'].includes(i.cat)) ? 'Style it like a professional home stager: show every listed art piece, plant, lamp, textile and decor object clearly, in the listed colors and positions, with lamps switched on. Do not add other furniture.' : 'Only add small decor accents (books, a vase, a throw blanket, a framed print).'} Keep every window, door and closet exactly as described.`;
-  return [head, roomTxt, style, rule].join('\n\n').slice(0, 3990);
+  return [head + (note ? ' ' + note : ''), roomTxt, style, rule].join('\n\n').slice(0, 3990);
 }
 function b64Blob(b64, type) { const bin = atob(b64), u = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k); return new Blob([u], {type}); }
 function findImage(res) {
@@ -2195,7 +2222,7 @@ async function stage(r, o) {
   o = o || {};
   if (!MCP && !IS_WEB) throw {code:'no_mcp'};
   const vw = o.viewer || V, src = o.src || stageSrc(r);
-  let prompt = stagingPrompt(r, vw, o.src);
+  let prompt = stagingPrompt(r, vw, o.src, o.style, o.note);
   const snapBlob = await vw.snap();
   let refs = [];
   if (IS_WEB) {
@@ -2208,18 +2235,54 @@ async function stage(r, o) {
   const img = await genImage(prompt, refs);
   const url = await store(img), snap = snapBlob ? await store(snapBlob) : null;
   r.renders = r.renders || [];
-  const rec = {id:uid(), url, snap, source:src.name, mood:ui.mood, model:ui.model, at:Date.now(), set:o.set || null, side:o.side || 0};
-  r.renders.unshift(rec); r.renders = r.renders.slice(0, 16); ui.shot[r.id] = rec.id;
+  const rec = {id:uid(), url, snap, source:src.name, mood:ui.mood, model:ui.model, at:Date.now(), set:o.set || null, side:o.side || 0, view:o.view || null};
+  r.renders.unshift(rec); r.renders = r.renders.slice(0, 30); ui.shot[r.id] = rec.id;
   return rec;
 }
+const VIEW_DEFAULT = ['c0', 'c1', 'desk'];
+function viewsFor(r, items) {
+  const has = c => items.some(i => i.cat === c && i.x != null && i.status !== 'removed');
+  const out = [{key:'c0', label:'View 1'}, {key:'c1', label:'View 2'}];
+  if (has('desk')) out.push({key:'desk', label:'Video call background'});
+  if (has('bed')) out.push({key:'bed', label:'From the bed'});
+  if (has('sofa')) out.push({key:'sofa', label:'From the sofa'});
+  return out;
+}
+function roomViews(r, items) { const sel = r.views || VIEW_DEFAULT; const vs = viewsFor(r, items).filter(v => sel.includes(v.key)); return vs.length ? vs : viewsFor(r, items).slice(0, 1); }
+function viewPose(r, items, key, vw) {
+  if (key === 'c0' || key === 'c1') { const c = vw.bestCorner(); return {corner:key === 'c0' ? c : 3 - c}; }
+  const cl = (v, L) => Math.min(L - 8, Math.max(8, v));
+  const it = items.find(i => i.cat === ({desk:'desk', bed:'bed', sofa:'sofa'})[key] && i.x != null); if (!it) return {corner:vw.bestCorner()};
+  const f = frontOf(it.rot || 0);
+  let pos, tgt, fov = 66, note = '';
+  if (key === 'desk') { const off = it.d / 2 - 6; pos = [it.x + f[0] * off, it.h + 15, it.z + f[1] * off]; tgt = [pos[0] + f[0] * 120, it.h + 10, pos[2] + f[1] * 120]; fov = 72;
+    note = 'This view is from a laptop webcam on the desk at seated eye level, looking back past the empty desk chair at the wall behind it. It is the background the owner shows on video calls, so make that wall and what is on it look polished and intentional: art, shelving, lighting and plants placed to frame a seated person. Framing like a webcam shot, no person in the chair.'; }
+  if (key === 'bed') { const off = it.d / 2 - 18; pos = [it.x - f[0] * off, 40, it.z - f[1] * off]; tgt = [pos[0] + f[0] * 160, 42, pos[2] + f[1] * 160]; note = 'This view is from sitting up in bed against the headboard, looking toward the foot of the bed and the room beyond.'; }
+  if (key === 'sofa') { pos = [it.x + f[0] * 4, 40, it.z + f[1] * 4]; tgt = [pos[0] + f[0] * 160, 40, pos[2] + f[1] * 160]; note = 'This view is from a seat on the sofa, looking out across the room.'; }
+  pos = [cl(pos[0], r.w), pos[1], cl(pos[2], r.d)]; tgt = [cl(tgt[0], r.w), tgt[1], cl(tgt[2], r.d)];
+  return {pos, tgt, fov, note};
+}
+async function renderView(r, o) {
+  const vw = o.viewer || V, items = o.src ? o.src.items : stageSrc(r).items, ps = viewPose(r, items, o.view.key, vw);
+  if (ps.corner != null) vw.eye(ps.corner); else vw.viewAt(ps);
+  await sleep(90);
+  return stage(r, {viewer:o.viewer, src:o.src, style:o.style, photo:o.photo, otherView:o.otherView, prev:o.prev, set:o.set, side:o.side, view:o.view.label, note:ps.note});
+}
+async function renderViews(r, o) {
+  o = o || {};
+  const items = o.src ? o.src.items : stageSrc(r).items, views = o.views || roomViews(r, items), set = o.set || uid(), photos = r.photos.filter(m => goodUrl(m.url)).map(m => m.url), out = [];
+  let first = o.prev || null;
+  for (let n = 0; n < views.length; n++) {
+    const pi = (o.sideStart || 0) + n, photo = photos[Math.min(pi, photos.length - 1)];
+    const rec = await renderView(r, {viewer:o.viewer, src:o.src, style:o.style, view:views[n], photo, otherView:o.otherViewAll || pi > 0 && !photos[pi], prev:first, set, side:(o.sideStart || 0) + n + 1});
+    if (!first) first = rec; out.push(rec); if (o.onEach) o.onEach(rec);
+  }
+  return out;
+}
 async function stagePair(r) {
-  const c0 = V.bestCorner(), c1 = 3 - c0, set = uid(), photos = r.photos.filter(m => goodUrl(m.url)).map(m => m.url);
-  V.eye(c0); await sleep(80);
-  const a = await stage(r, {photo:photos[0], set, side:1});
-  V.eye(c1); await sleep(80);
-  try { await stage(r, {photo:photos[1] || photos[0], otherView:!photos[1], prev:a, set, side:2}); }
+  const c0 = V.bestCorner();
+  try { const recs = await renderViews(r, {onEach:() => render()}); if (recs[0]) ui.shot[r.id] = recs[0].id; }
   finally { V.eye(c0); }
-  ui.shot[r.id] = a.id;
 }
 const pairOf = (r, rec) => rec && rec.set ? (r.renders || []).filter(x => x.set === rec.set).sort((a, b) => a.side - b.side) : rec ? [rec] : [];
 async function recommend(r) {
@@ -2305,6 +2368,22 @@ document.addEventListener('error', async e => {
   const im = e.target; if (!im || im.tagName !== 'IMG' || !im.dataset.proxy || im.dataset.proxied || !IS_WEB) return;
   im.dataset.proxied = '1'; try { const j = await api('proxy', {url:im.src}); im.src = j.image; } catch(err) { im.closest('.mcard, .lk') && im.closest('.mcard, .lk').classList.add('noimg'); }
 }, true);
+function zoomList(key) {
+  const r = R();
+  if (key.startsWith('style-')) return ((r.vision.pviews || {})[key.slice(6)] || []).map(v => ({url:v.url, label:v.label}));
+  const o = r.options.find(x => x.id === key); return o ? (o.pviews && o.pviews.length ? o.pviews : [{url:o.preview, label:o.title}]) : [];
+}
+function openZoom(key, n) {
+  const list = zoomList(key).filter(v => goodUrl(v.url)); if (!list.length) return;
+  let i = Math.max(0, Math.min(n || 0, list.length - 1));
+  const box = document.createElement('div'); box.className = 'zoom'; box.setAttribute('role', 'dialog');
+  const draw = () => { box.innerHTML = `<figure><img src="${esc(list[i].url)}" alt="${esc(list[i].label || '')}"><figcaption><span>${esc(list[i].label || '')}</span><span>${i + 1} of ${list.length}</span></figcaption></figure>${list.length > 1 ? '<button class="zp" aria-label="Previous">‹</button><button class="zn" aria-label="Next">›</button>' : ''}<button class="zx" aria-label="Close">✕</button>`; };
+  const close = () => { box.remove(); removeEventListener('keydown', key2); };
+  const key2 = e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') { i = (i + 1) % list.length; draw(); } if (e.key === 'ArrowLeft') { i = (i - 1 + list.length) % list.length; draw(); } };
+  box.addEventListener('click', e => { if (e.target.closest('.zn')) { i = (i + 1) % list.length; draw(); } else if (e.target.closest('.zp')) { i = (i - 1 + list.length) % list.length; draw(); } else if (e.target.closest('.zx') || e.target === box) close(); });
+  addEventListener('keydown', key2); draw(); document.body.append(box);
+}
+document.addEventListener('click', e => { const z = e.target.closest('[data-zoom], [data-zoom-open]'); if (!z) return; const key = z.dataset.zoom || z.dataset.zoomOpen; let n = +(z.dataset.n || 0); if (z.dataset.zoom) { const list = zoomList(key); const ix = list.findIndex(v => v.url === z.getAttribute('src')); if (ix >= 0) n = ix; } openZoom(key, n); });
 function setAI() { aiEl.textContent = AI ? '' : 'Preview mode'; }
 setAI();
 render();
