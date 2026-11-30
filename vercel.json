@@ -1,5 +1,9 @@
 {
   "functions": {
-    "api/*.js": { "maxDuration": 60 }
+    "api/ask.js": { "maxDuration": 300 },
+    "api/image.js": { "maxDuration": 120 },
+    "api/products.js": { "maxDuration": 60 },
+    "api/search.js": { "maxDuration": 60 },
+    "api/proxy.js": { "maxDuration": 60 }
   }
 }
