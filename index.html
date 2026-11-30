@@ -263,6 +263,21 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .likes{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
 .lk{display:grid;gap:4px}.lk img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:3px}.lk small{font-size:11.5px;color:var(--mut)}.lk .btn{min-height:30px;font-size:12px;padding:4px 10px}
 @media(max-width:900px){.match .m-body{grid-template-columns:1fr}.slots{display:flex;overflow-x:auto;max-height:none;padding-bottom:6px}.slot{flex:none;width:220px}.mcard{grid-template-columns:1fr}.mb{width:72px;height:72px}}
+
+.segs2{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}.segs2 button{background:var(--panel);border:0;padding:8px 12px;font:500 11px/1 Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);cursor:pointer}.segs2 button+button{border-left:1px solid var(--line)}.segs2 button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.gtool{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:16px 0 12px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.pc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:3px;background:var(--panel);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.pc:hover{border-color:var(--mut);box-shadow:0 6px 18px rgba(0,0,0,.06)}.pc.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pimg{display:block;aspect-ratio:1;background:#fff;border-bottom:1px solid var(--line)}.pimg img{width:100%;height:100%;object-fit:contain;display:block}
+.pb{display:flex;flex-direction:column;gap:6px;padding:10px 12px 12px;flex:1}
+.pb small{font:500 10px/1 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.pb b{font-size:13.5px;font-weight:500;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.pr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pr .num{font-size:15px;font-weight:500}.pr em{font-style:normal;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 6px;border-radius:2px}.pr em.o{background:#f4e3df;color:#9b3d33}.pr em.u{background:#e6efe2;color:#3d6b34}
+.pa{display:flex;gap:8px;margin-top:auto;padding-top:4px}.pa .btn{flex:1;min-height:34px;font-size:13px;padding:6px 10px}
+.hb{width:34px;height:34px;flex:none;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--mut);font-size:15px;cursor:pointer}.hb.on{color:#b4534a;border-color:#b4534a;background:#fbeeec}
+.gmore{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+@media(max-width:600px){.pgrid{grid-template-columns:1fr 1fr;gap:10px}.pb{padding:8px 9px 10px}.pa .btn{font-size:12px;padding:4px 6px}}
 </style>
 </head>
 <body>
@@ -486,7 +501,7 @@ const IDB = {
 
 /* ---------- state + persistence ---------- */
 let P = sampleProject();
-const ui = {shopTab:null, slot:null, shopRoom:'all', shopCat:'all', cands:{}, sc:{room:null, view:'staged', layer:'design', tour:false, pending:null}, step:0, room:'bed1', opt:{}, alts:{}, busy:'', src:{}, mood:'day', model:IS_WEB ? 'google/gemini-3.1-flash-image' : 'openai/gpt-image-2', quality:'medium', shot:{}, before:{}, eyed:{}};
+const ui = {mview:'grid', msort:'best', shopTab:null, slot:null, shopRoom:'all', shopCat:'all', cands:{}, sc:{room:null, view:'staged', layer:'design', tour:false, pending:null}, step:0, room:'bed1', opt:{}, alts:{}, busy:'', src:{}, mood:'day', model:IS_WEB ? 'google/gemini-3.1-flash-image' : 'openai/gpt-image-2', quality:'medium', shot:{}, before:{}, eyed:{}};
 const blobs = new Map();
 let MCP = null, DICT = null, DB = null, DOCREF = null, ASSETS = null, AI = null, AI_IMG = false, saveTimer = null, saving = false, pending = false;
 const saveEl = document.getElementById('save'), aiEl = document.getElementById('ai');
@@ -1491,22 +1506,25 @@ function domainsFor(r, i) {
   const ex = P.prefs.exclude.map(x => x.toLowerCase().replace(/[^a-z]/g, ''));
   return [...new Set(own.concat(fromTier, cat))].filter(d => !ex.some(e => d.replace(/[^a-z]/g, '').includes(e))).slice(0, 12);
 }
-async function loadCands(id, more) {
+const VARIANTS = ['', 'modern', 'vintage inspired', 'handmade', 'minimal', 'textured', 'classic', 'statement'];
+async function loadCands(id, more, fresh) {
   const sl = slotFind(id); if (!sl) return;
-  const c = ui.cands[id] = ui.cands[id] || {list:[], k:0, q:queryFor(sl.r, sl.i)};
-  const qEl = document.getElementById('mq'); if (qEl && ui.slot === id) c.q = qEl.value.trim() || c.q;
-  if (!more) { c.list = []; c.k = 0; }
+  const c = ui.cands[id] = ui.cands[id] || {list:[], k:0, q:queryFor(sl.r, sl.i), seen:[], round:0};
+  const qEl = document.getElementById('mq'); if (qEl && ui.slot === id) { const nq = qEl.value.trim(); if (nq && nq !== c.q) { c.q = nq; c.round = 0; c.seen = []; } }
+  if (!more) { if (fresh) { c.seen = (c.seen || []).concat(c.list.map(x => x.url)); c.round = (c.round || 0) + 1; } c.list = []; c.k = 0; }
   c.loading = true; c.err = null; render();
   try {
-    const j = await api('products', {query:c.q, domains:domainsFor(sl.r, sl.i), exclude:P.prefs.exclude, n:more ? 20 : 12});
-    const seen = new Set(c.list.map(x => x.url).concat((sl.i.likes || []).map(x => x.url)));
+    const v = VARIANTS[(c.round || 0) % VARIANTS.length], doms = domainsFor(sl.r, sl.i), rot = (c.round || 0) % Math.max(1, doms.length);
+    const j = await api('products', {query:(v ? v + ' ' : '') + c.q, domains:doms.slice(rot).concat(doms.slice(0, rot)), exclude:P.prefs.exclude, n:more ? 20 : 16});
+    const seen = new Set(c.list.map(x => x.url).concat((sl.i.likes || []).map(x => x.url), more ? [] : (c.seen || [])));
     (j.items || []).forEach(x => { if (!seen.has(x.url)) { seen.add(x.url); c.list.push(x); } });
-    if (!(j.items || []).length) c.err = 'No products found. Try simpler words, like "walnut table lamp".';
+    if (!c.list.length) c.err = fresh ? 'No new products this round. Try different search words.' : 'No products found. Try simpler words, like "walnut table lamp".';
   } catch(err) { c.err = err && err.code === 'web_error' ? 'Search failed: ' + String(err.message || '').slice(0, 120) : 'Search failed. Try again.'; }
   c.loading = false; render();
 }
 async function useProduct(id, p) {
   const sl = slotFind(id); if (!sl) return; const i = sl.i;
+  if (i.budget == null) i.budget = i.price;
   i.url = p.url; i.retailer = retailerOf(p.domain || domainOf(p.url)); i.name = (p.title || i.name).slice(0, 80); i.search = p.title || i.search;
   if (p.price) { i.price = Math.round(p.price); i.priceNote = 'From the product page'; } else i.priceNote = 'Check price on product page';
   if (p.img) { try { const j = await api('proxy', {url:p.img}); const b = await (await fetch(j.image)).blob(); await productPhoto(sl.r, i, new File([b], 'p.jpg', {type:b.type})); } catch(e) {} }
@@ -1528,19 +1546,33 @@ function matchHtml() {
   let deck = '';
   if (cur) {
     const i = cur.i;
-    const head = `<div class="dk-h"><div><small>${esc(cur.r.name)} · ${esc((DGROUPS.find(g => g[0] === slotGroup(i)) || [,''])[1])}</small><h3>${esc(i.name)}</h3><span class="mut">${Math.round(i.w)} × ${Math.round(i.d)} × ${Math.round(i.h)} in · budget about ${money(i.price)}</span></div>${isReal(i) ? `<a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">Chosen product page</a>` : ''}</div>`;
+    const head = `<div class="dk-h"><div><small>${esc(cur.r.name)} · ${esc((DGROUPS.find(g => g[0] === slotGroup(i)) || [,''])[1])}</small><h3>${esc(i.name)}</h3><span class="mut">${Math.round(i.w)} × ${Math.round(i.d)} × ${Math.round(i.h)} in · budget about ${money(i.budget ?? i.price)}${isReal(i) && i.budget != null ? ` · chosen ${money(i.price)}` : ''}</span></div>${isReal(i) ? `<a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">Chosen product page</a>` : ''}</div>`;
     if (!IS_WEB) deck = head + `<div class="dk-empty"><p>Live product matching runs in the OC Designs web app, where it searches retailer sites and shows real product photos.</p><a class="btn pri" href="${WEB_URL}" target="_blank" rel="noopener">Open the web app</a> <a class="btn" href="${esc(shopLink(i))}" target="_blank" rel="noopener">Search ${esc(i.retailer || 'stores')}</a></div>`;
     else {
       const q = (c && c.q) || queryFor(cur.r, i);
       deck = head + `<div class="dk-q"><input id="mq" value="${esc(q)}" aria-label="Search words"><button class="btn" data-act="msearch" data-id="${esc(i.id)}" ${c && c.loading ? 'disabled' : ''}>Search</button></div>
-        <p class="mut" style="margin:4px 0 0">Searching ${domainsFor(cur.r, i).map(d => esc(retailerOf(d))).slice(0, 6).join(', ')}${domainsFor(cur.r, i).length > 6 ? ' and more' : ''}</p>`;
+        <div class="row sp" style="margin-top:6px"><p class="mut" style="margin:0">Searching ${domainsFor(cur.r, i).map(d => esc(retailerOf(d))).slice(0, 6).join(', ')}${domainsFor(cur.r, i).length > 6 ? ' and more' : ''}</p>
+        <div class="segs2">${[['grid','Grid'],['one','One at a time']].map(([k, n]) => `<button data-act="mview" data-k="${k}" aria-pressed="${ui.mview === k}">${n}</button>`).join('')}</div></div>`;
       if (!c) deck += `<div class="dk-empty"><p>See real products for this spot from your retailers, one at a time. Save the ones you like and pick a favorite.</p><button class="btn pri" data-act="msearch" data-id="${esc(i.id)}">Show me options</button></div>`;
-      else if (c.loading && !cand) deck += `<div class="dk-empty"><p>Finding products…</p></div>`;
+      else if (c.loading && !c.list.length) deck += `<div class="dk-empty"><p>Finding products…</p></div>`;
+      else if (ui.mview === 'grid' && c.list.length) {
+        const liked = new Set((i.likes || []).map(x => x.url)), budget = i.budget ?? i.price ?? 0;
+        const order = c.list.map((p, n) => n).sort((a, b) => { const pa = c.list[a].price, pb = c.list[b].price; if (ui.msort === 'low') return (pa ?? 1e9) - (pb ?? 1e9); if (ui.msort === 'high') return (pb ?? -1) - (pa ?? -1); return a - b; });
+        const priced = c.list.filter(p => p.price), lo = priced.length ? Math.min(...priced.map(p => p.price)) : null, hi = priced.length ? Math.max(...priced.map(p => p.price)) : null;
+        deck += `<div class="gtool"><div class="segs2">${[['best','Best match'],['low','Price: low to high'],['high','Price: high to low']].map(([k, n]) => `<button data-act="msort" data-k="${k}" aria-pressed="${ui.msort === k}">${n}</button>`).join('')}</div>
+            <span class="mut">${c.list.length} options${lo != null ? ` · ${money(lo)} to ${money(hi)}` : ''} · budget ${money(budget)}</span></div>
+          <div class="pgrid">${order.map(n => { const p = c.list[n], on = isReal(i) && i.url === p.url, over = p.price && budget && p.price > budget * 1.25, under = p.price && budget && p.price < budget * 0.8;
+            return `<div class="pc${on ? ' on' : ''}"><a class="pimg" href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy" referrerpolicy="no-referrer" data-proxy="1"></a>
+              <div class="pb"><small>${esc(retailerOf(p.domain))}</small><b title="${esc(p.title)}">${esc(p.title)}</b>
+              <div class="pr"><span class="num">${p.price ? money(p.price) : 'Price on site'}</span>${over ? '<em class="o">Over budget</em>' : under ? '<em class="u">Under budget</em>' : ''}</div>
+              <div class="pa"><button class="hb${liked.has(p.url) ? ' on' : ''}" data-act="gsave" data-id="${esc(i.id)}" data-k="${n}" aria-label="Save">♥</button><button class="btn ${on ? '' : 'pri'}" data-act="guse" data-id="${esc(i.id)}" data-k="${n}" ${on ? 'disabled' : ''}>${on ? 'Chosen ✓' : 'Use this'}</button></div></div></div>`; }).join('')}</div>
+          <div class="gmore"><button class="btn" data-act="mmore" data-id="${esc(i.id)}" ${c.loading ? 'disabled' : ''}>${c.loading ? 'Loading…' : 'Show more like these'}</button><button class="btn pri" data-act="mfresh" data-id="${esc(i.id)}" ${c.loading ? 'disabled' : ''}>None of these. Show different options</button></div>`;
+      }
       else if (cand) deck += `<div class="mcard"><a class="mimg" href="${esc(cand.url)}" target="_blank" rel="noopener"><img src="${esc(cand.img)}" alt="${esc(cand.title)}" referrerpolicy="no-referrer" data-proxy="1"></a>
           <div class="mmeta"><small>${esc(retailerOf(cand.domain))}</small><b>${esc(cand.title)}</b><span class="num">${cand.price ? money(cand.price) : 'Price on site'}</span><a class="mlink" href="${esc(cand.url)}" target="_blank" rel="noopener">View on ${esc(retailerOf(cand.domain))} ↗</a>
           <div class="mact"><button class="mb pass" data-act="mpass" data-id="${esc(i.id)}" aria-label="Pass">✕<span>Pass</span></button><button class="mb like" data-act="mlike" data-id="${esc(i.id)}" aria-label="Save">♥<span>Save</span></button><button class="mb use" data-act="muse" data-id="${esc(i.id)}" aria-label="Use this">✓<span>Use this</span></button></div>
           <div class="mprog">${c.k + 1} of ${c.list.length}${c.loading ? ' · loading more' : ''} · arrow keys: ← pass, → save</div></div></div>`;
-      else deck += `<div class="dk-empty">${c.err ? `<p>${esc(c.err)}</p>` : '<p>You have seen every option. Load more or change the search words.</p>'}<button class="btn pri" data-act="mmore" data-id="${esc(i.id)}">Load more</button></div>`;
+      else deck += `<div class="dk-empty">${c.err ? `<p>${esc(c.err)}</p>` : '<p>You have seen every option. Load more or change the search words.</p>'}<div class="row" style="justify-content:center"><button class="btn" data-act="mmore" data-id="${esc(i.id)}">Load more</button><button class="btn pri" data-act="mfresh" data-id="${esc(i.id)}">Show different options</button></div></div>`;
       const likes = i.likes || [];
       if (likes.length) deck += `<h3 style="margin-top:18px">Saved for this spot</h3><div class="likes">${likes.map((p, n) => `<div class="lk"><a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.img)}" alt="" referrerpolicy="no-referrer" data-proxy="1"></a><small>${esc(retailerOf(p.domain))}${p.price ? ' · ' + money(p.price) : ''}</small><div class="row"><button class="btn" data-act="muselike" data-id="${esc(i.id)}" data-k="${n}">Use</button><button class="btn" data-act="munlike" data-id="${esc(i.id)}" data-k="${n}" aria-label="Remove">✕</button></div></div>`).join('')}</div>`;
     }
@@ -1604,6 +1636,14 @@ document.addEventListener('click', async e => {
   if (a === 'mslot') { ui.slot = b.dataset.id; render(); if (IS_WEB && !ui.cands[ui.slot]) loadCands(ui.slot); return; }
   if (a === 'msearch') { loadCands(b.dataset.id); return; }
   if (a === 'mmore') { loadCands(b.dataset.id, true); return; }
+  if (a === 'mfresh') { loadCands(b.dataset.id, false, true); return; }
+  if (a === 'mview') { ui.mview = b.dataset.k; render(); return; }
+  if (a === 'msort') { ui.msort = b.dataset.k; render(); return; }
+  if (a === 'gsave' || a === 'guse') {
+    const id = b.dataset.id, c = ui.cands[id], p = c && c.list[k], sl = slotFind(id); if (!p || !sl) return;
+    if (a === 'gsave') { const has = (sl.i.likes || []).some(x => x.url === p.url); sl.i.likes = has ? sl.i.likes.filter(x => x.url !== p.url) : (sl.i.likes || []).concat([p]).slice(-12); save(); render(); return; }
+    b.disabled = true; b.textContent = 'Adding…'; const keep = ui.slot; await useProduct(id, p); ui.slot = keep; render(); return;
+  }
   if (a === 'mpass' || a === 'mlike' || a === 'muse') {
     const id = b.dataset.id, c = ui.cands[id], p = c && c.list[c.k], sl = slotFind(id); if (!p || !sl) return;
     if (a === 'mlike') { sl.i.likes = (sl.i.likes || []).filter(x => x.url !== p.url).concat([p]).slice(-12); save(); }
