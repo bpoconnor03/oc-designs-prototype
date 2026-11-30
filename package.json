@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "ai": "latest"
+    "ai": "latest",
+    "sharp": "^0.34.0"
   }
 }
