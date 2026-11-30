@@ -308,12 +308,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .tiers{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tiers button{display:grid;gap:3px;text-align:left;padding:10px 12px;border:1px solid var(--line);background:var(--panel);border-radius:3px;cursor:pointer;color:var(--ink)}.tiers button b{font-size:14px;font-weight:500}.tiers button span{font-size:12px;color:var(--mut)}.tiers button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .concepts{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-top:16px}
 .concept{border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}.concept.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.cimg{position:relative}.cimg img,.cimg .ph{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--bg);cursor:zoom-in}.cimg .ph{display:grid;place-items:center;color:var(--mut);font-size:13px;cursor:default}.cimg .vl{position:absolute;left:10px;bottom:10px;font:500 10px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#fff;padding:5px 8px}
+.cimg{position:relative}.cimg img,.cimg .ph{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--bg);cursor:zoom-in}.cimg .ph{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--mut);font-size:13px;cursor:default}.cimg .vl{position:absolute;left:10px;bottom:10px;font:500 10px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#fff;padding:5px 8px}
 .concept .pvthumbs{padding:0 10px}.cb{padding:12px 16px 16px;display:grid;gap:6px}.cb h3{font:400 22px/1.2 "Bodoni Moda",serif;margin:0;text-transform:none;letter-spacing:0}.cb p{margin:0;font-size:14px}
 .cm{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cm .num{font-size:17px;font-weight:500}
 .fit{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:2px;background:#e6efe2;color:#3d6b34}.fit.bad{background:#f4e3df;color:#9b3d33}
 .regen{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 12px;border:1px solid var(--acc);background:var(--panel);border-radius:3px;font-size:14px}
 @media(max-width:760px){.persona{grid-template-columns:1fr}.concepts{grid-template-columns:1fr}.tiers{grid-template-columns:1fr}}
+
+.concept.skel .ph{display:flex;gap:10px;align-items:center;justify-content:center;cursor:default}.sk{height:16px;background:var(--bg);border-radius:2px;width:70%}.sk.s{width:45%}
+.spin{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:spin 0.9s linear infinite;display:inline-block}@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -506,9 +509,9 @@ async function api(path, payload) {
   return j;
 }
 function webAI() {
-  const call = async (prompt, opts) => { const images = []; for (const b of ((opts && opts.images) || []).slice(0, 6)) { const d = await toDataURL(b); if (d) images.push(d); } const j = await api('ask', {prompt, images, model:opts && opts.model}); return {text:j.text || ''}; };
+  const call = async (prompt, opts) => { const images = []; for (const b of ((opts && opts.images) || []).slice(0, 6)) { const d = await toDataURL(b); if (d) images.push(d); } const j = await api('ask', {prompt, images, model:opts && opts.model, json:!!(opts && opts.json)}); return {text:j.text || ''}; };
   const f = (prompt, opts) => call(prompt, opts);
-  f.json = async (prompt, opts) => { const r = await call(prompt + '\nRespond with JSON only.', opts); const t = r.text, a = t.indexOf('{'), b = t.lastIndexOf('}'); return JSON.parse(t.slice(a, b + 1)); };
+  f.json = async (prompt, opts) => { const r = await call(prompt + '\nRespond with JSON only.', opts); return parseLoose(r.text); };
   f.limits = async () => ({images:true});
   return f;
 }
@@ -616,9 +619,26 @@ async function blobOf(url) {
 const goodUrl = u => typeof u === 'string' && (u.startsWith('/_blob/') || u.startsWith('blob:') || u.startsWith('https://') || /^data:image\/(png|jpeg|webp);base64,/.test(u) || /^photos\/[a-z0-9-]+\.jpg$/.test(u));
 
 /* ---------- AI ---------- */
-async function ask(prompt, urls, model) {
+function parseLoose(t) {
+  t = String(t || '').replace(/```(?:json)?/gi, '');
+  const a = t.indexOf('{'); if (a < 0) throw {code:'bad_json'};
+  t = t.slice(a);
+  const tryP = x => { try { return JSON.parse(x); } catch(e) { return null; } }, fixC = x => x.replace(/,\s*([}\]])/g, '$1');
+  const b = t.lastIndexOf('}'); let j = tryP(t.slice(0, b + 1)) || tryP(fixC(t.slice(0, b + 1))); if (j) return j;
+  const stack = []; let inStr = false, esc = false, lastGood = -1, lastStack = null;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (inStr) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inStr = false; continue; }
+    if (c === '"') { inStr = true; continue; }
+    if (c === '{' || c === '[') stack.push(c === '{' ? '}' : ']');
+    else if (c === '}' || c === ']') { stack.pop(); if (!stack.length) { j = tryP(fixC(t.slice(0, i + 1))); if (j) return j; break; } lastGood = i; lastStack = stack.slice(); }
+  }
+  if (lastGood > 0) { j = tryP(fixC(t.slice(0, lastGood + 1) + lastStack.slice().reverse().join(''))); if (j) return j; }
+  throw {code:'bad_json'};
+}
+async function ask(prompt, urls, model, extra) {
   if (!AI) throw new Error('offline');
-  const opts = {modelTier:'default', cache:false};
+  const opts = Object.assign({modelTier:'default', cache:false}, extra || {});
   if (IS_WEB && model) opts.model = model;
   if (urls && urls.length && AI_IMG) {
     const bs = (await Promise.all(urls.slice(0, 6).map(blobOf))).filter(Boolean);
@@ -626,10 +646,9 @@ async function ask(prompt, urls, model) {
   }
   try { return await AI.json(prompt, opts); }
   catch(e) {
-    if (e && (e.code === 'not_granted' || e.code === 'rate_limited')) throw e;
+    if (e && (e.code === 'not_granted' || e.code === 'rate_limited' || e.code === 'bad_json' || e.code === 'web_error')) throw e;
     const r = await AI(prompt, opts);
-    const t = r.text || '', a = t.indexOf('{'), b = t.lastIndexOf('}');
-    return JSON.parse(t.slice(a, b + 1));
+    return parseLoose(r.text || '');
   }
 }
 const ITEM_SCHEMA = '{"name":"","category":"one of: ' + CATS.join(', ') + '","retailer":"","est_price_usd":0,"width_in":0,"depth_in":0,"height_in":0,"color_hex":"#rrggbb","x_in":0,"z_in":0,"rot_deg":0,"elevation_in":0,"search_query":""}';
@@ -1770,13 +1789,9 @@ function fitIssues(r, items) {
 const layoutHash = o => JSON.stringify(o.items.map(i => [i.id, Math.round(i.x), Math.round(i.z), i.rot, i.w, i.d, i.h, i.color, i.elev]));
 function staleNote() { const r = R(), o = r.chosen != null && r.options[r.chosen], el = document.getElementById('stale'); if (el && o) el.hidden = !(o.pviews && o.pviews.length && o.pvHash && o.pvHash !== layoutHash(o)); }
 
-async function designConcepts(r) {
+function conceptPlan(r) {
   const st = r.vision.style, rearr = r.rearrange !== false;
   const items = fresh() ? r.items.filter(i => i.status === 'fixed') : r.items.filter(i => i.status === 'fixed' || ['keep','move'].includes(dec(i)));
-  if (!AI) {
-    const sample = fresh() ? sampleOptions(r) : [sampleRefresh(r)].concat(sampleOptions(r).slice(0, 2));
-    r.options = sample.map((o, n) => Object.assign(o, {title:['Best layout','Closest to your style','Smart budget'][n] || o.title})); r.chosen = null; return;
-  }
   const line = i => `[${i.id}] ${i.name} (${i.cat}, ${Math.round(i.w)}x${Math.round(i.d)}x${Math.round(i.h)} in, at x ${Math.round(i.x)}, z ${Math.round(i.z)}, rot ${i.rot})`;
   const pinned = items.filter(i => i.status === 'fixed' || dec(i) === 'keep' || !rearr), movable = items.filter(i => !pinned.includes(i));
   const repl = fresh() ? [] : r.items.filter(i => dec(i) === 'replace'), gone = fresh() ? [] : r.items.filter(i => dec(i) === 'remove');
@@ -1796,19 +1811,43 @@ Sourcing: ${tierText(r)}.${P.prefs.localFirst ? ' Art, plants and small decor ca
 Everything must be to scale: use real product dimensions, keep every piece inside the room, no overlapping furniture, at least 30 in walkways, door and closet fronts clear, and only furniture that truly fits this room size.
 Include a complete styling layer: 1 to 3 pieces of wall art sized to the wall and the furniture below it, layered lighting (lamps plus an accent light such as plug-in sconces), 2 to 3 plants at different heights, textiles (curtains, pillows, a throw, a rug if needed) and 3 to 6 small decor objects placed on surfaces with elevation_in set to the surface height.
 Coordinates: x from the west wall, z from the north wall, centers in inches. rot_deg 0 means back against the north wall facing south, 90 back to west, 180 back to south, 270 back to east. Wall art, mirrors and sconces sit against a wall with elevation_in for their bottom edge.
+Keep it compact: at most 16 new items, short names, no extra keys.
 Return JSON only: {"title":"2 to 4 words","summary":"one sentence on what this concept does","moves":[{"id":"","x_in":0,"z_in":0,"rot_deg":0,"reason":"one sentence"}],"items":[${ITEM_SCHEMA}]}`;
-  const res = await Promise.allSettled(dirs.map(d => ask(base.replace('{{DIR}}', d), (r.vision.inspo || []).slice(0, 2).map(m => m.url).concat(r.photos.slice(0, 1).map(m => m.url)))));
-  const opts = [];
-  res.forEach((x, n) => {
-    if (x.status !== 'fulfilled' || !x.value || !Array.isArray(x.value.items)) return;
-    const j = x.value, own = items.map(i => Object.assign({}, i, {status:i.status === 'fixed' ? 'fixed' : 'existing'})), moves = [];
+  const build = (j, n) => {
+    if (!j || !Array.isArray(j.items) || !j.items.length) return null;
+    const own = items.map(i => Object.assign({}, i, {status:i.status === 'fixed' ? 'fixed' : 'existing'})), moves = [];
     (j.moves || []).forEach(m => { const i = own.find(y => y.id === m.id); if (!i || !movable.some(y => y.id === i.id)) return; const xx = Number(m.x_in), zz = Number(m.z_in); if (!isFinite(xx) || !isFinite(zz) || xx < 0 || zz < 0 || xx > r.w || zz > r.d) return; i.x = xx; i.z = zz; if ([0, 90, 180, 270].includes(Number(m.rot_deg))) i.rot = Number(m.rot_deg); moves.push({id:i.id, name:i.name, reason:String(m.reason || '').slice(0, 200)}); });
-    opts.push({id:uid(), kind:'concept', title:String(j.title || ['Best layout','Your style','Smart budget'][n]).slice(0, 40), summary:String(j.summary || '').slice(0, 300), moves, items:autoPlace(r, own.concat(j.items.slice(0, 26).map(y => normItem(y, r, 'new')))), source:'ai'});
-  });
-  if (!opts.length) { const e = res.find(x => x.status === 'rejected'); if (e && e.reason && e.reason.code === 'rate_limited') throw e.reason; flash('The designer AI did not answer in time. Try again in a minute.'); return; }
-  r.options = opts; r.chosen = null; r.approved = null; ui.sel = null;
+    return {id:uid(), kind:'concept', title:String(j.title || ['Best layout','Your style','Smart budget'][n]).slice(0, 40), summary:String(j.summary || '').slice(0, 300), moves, items:autoPlace(r, own.concat(j.items.slice(0, 22).map(y => normItem(y, r, 'new')))), source:'ai'};
+  };
+  return {dirs, prompt:d => base.replace('{{DIR}}', d), build, urls:(r.vision.inspo || []).slice(0, 2).map(m => m.url).concat(r.photos.slice(0, 1).map(m => m.url))};
 }
-async function renderConcepts(r, list) { await previewOptions(r, list); list.forEach(o => { if (o.pviews && o.pviews.length) o.pvHash = layoutHash(o); }); save(); render(); }
+function conceptSamples(r, n) {
+  const list = fresh() ? sampleOptions(r) : [sampleRefresh(r)].concat(sampleOptions(r).slice(0, 2));
+  const names = fresh() ? ['Closest to your style', 'A bolder take', 'Smart budget'] : ['Best layout', 'Closest to your style', 'Smart budget'];
+  return list.slice(0, n).map((o, k) => Object.assign(o, {title:names[k] || o.title, source:'sample'}));
+}
+let RQ = Promise.resolve();
+function renderConcepts(r, list) { list.forEach(o => { o.queued = true; }); RQ = RQ.then(async () => { list.forEach(o => { o.queued = false; }); await previewOptions(r, list.filter(o => r.options.includes(o))); list.forEach(o => { if (o.pviews && o.pviews.length) o.pvHash = layoutHash(o); }); save(); render(); }).catch(e => console.error('render queue failed', e)); return RQ; }
+const conceptKey = r => JSON.stringify([P.persona, r.vision.style && r.vision.style.name, r.items.map(i => [i.id, dec(i), i.w, i.d]), r.rearrange !== false, r.budget.min, r.budget.max, r.budget.tiers.furniture]);
+ui.cgen = {};
+function withTimeout(pr, ms) { return Promise.race([pr, new Promise((_, rej) => setTimeout(() => rej({code:'timeout'}), ms))]); }
+async function startConcepts(r, force) {
+  if (ui.cgen[r.id] && ui.cgen[r.id].running) return;
+  if (!force && r.options.some(o => o.kind === 'concept')) return;
+  const job = ui.cgen[r.id] = {running:true, total:3, done:0, started:Date.now()};
+  r.conceptKey = conceptKey(r); r.options = []; r.chosen = null; r.approved = null; ui.sel = null; save(); render();
+  const plan = conceptPlan(r), samples = conceptSamples(r, plan.dirs.length);
+  await Promise.all(plan.dirs.map(async (d, n) => {
+    let o = null;
+    if (AI) { try { const j = await withTimeout(ask(plan.prompt(d), plan.urls, 'google/gemini-3.5-flash', {json:true}), 150000); o = plan.build(j, n); } catch(e) { console.error('concept failed', n, e); } }
+    if (ui.cgen[r.id] !== job) return;
+    if (!o) { o = samples[n]; o.fallback = true; }
+    o.kind = 'concept'; o.slot = n;
+    r.options.push(o); r.options.sort((a, b) => a.slot - b.slot); job.done++; save(); render();
+    if (MCP || IS_WEB) renderConcepts(r, [o]);
+  }));
+  if (ui.cgen[r.id] === job) { job.running = false; if (r.options.every(o => o.fallback) && AI) flash('The designer AI was slow, so these are starter concepts. Tap Try 3 new concepts to retry.'); save(); render(); }
+}
 
 function homeHtml() {
   const rooms = P.rooms, persona = P.persona || "have";
@@ -1860,23 +1899,24 @@ function styleHtml(r, I) {
         <div class="row"><label class="n">From $<input type="number" value="${r.budget.min}" data-path="rooms.${I}.budget.min" style="width:110px"></label><label class="n">Up to $<input type="number" value="${r.budget.max}" data-path="rooms.${I}.budget.max" style="width:110px"></label></div>
         <h3>Where to shop</h3><div class="tiers">${P.tiers.map(t => `<button data-act="tierall" data-t="${t.id}" aria-pressed="${tierId === t.id}"><b>${esc(t.name)}</b><span>${esc(t.brands.slice(0, 3).join(', '))}</span></button>`).join('')}</div>
         <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:var(--ink)"><input type="checkbox" data-act="local" ${P.prefs.localFirst ? 'checked' : ''}>Prefer local shops for art, plants and decor</label></div></div>
-    <div class="row sp" style="margin-top:16px"><button class="btn" data-act="step" data-i="1">Back: Today</button><button class="btn pri" data-act="step" data-i="4" ${st ? '' : 'disabled'}>${st ? 'Next: see concepts' : 'Pick a style to continue'}</button></div>`;
+    <div class="row sp" style="margin-top:16px"><button class="btn" data-act="step" data-i="1">Back: Today</button><button class="btn pri" data-act="step" data-i="4" ${st ? '' : 'disabled'}>${st ? (ui.cgen[r.id] && ui.cgen[r.id].running ? `Next: see concepts (designing ${ui.cgen[r.id].done} of 3)` : 'Next: see concepts') : 'Pick a style to continue'}</button></div>`;
 }
 function conceptsHtml(r) {
-  const st = r.vision.style, keep = r.items.filter(i => ['keep','move'].includes(dec(i))).length, concepts = r.options.filter(o => o.kind === 'concept' || o.source === 'sample');
+  const st = r.vision.style, keep = r.items.filter(i => ['keep','move'].includes(dec(i))).length, concepts = r.options.filter(o => o.kind === 'concept'), job = ui.cgen[r.id] && ui.cgen[r.id].running ? ui.cgen[r.id] : null;
   const chips = [fresh() ? 'Starting fresh' : `Keeping ${keep} pieces`, !fresh() && (r.rearrange !== false ? 'Open to rearranging' : 'Same layout'), st ? st.name + ' style' : 'No style yet', `${money(r.budget.min)} to ${money(r.budget.max)}`].filter(Boolean);
   const card = o => { const j = r.options.indexOf(o), pv = o.pviews || [], ix = Math.min((ui.pv || {})[o.id] || 0, Math.max(0, pv.length - 1)), total = o.items.filter(x => x.status === 'new').reduce((a, x) => a + (x.price || 0), 0), iss = fitIssues(r, o.items);
-    return `<article class="concept${r.chosen === j ? ' on' : ''}"><div class="cimg">${pv[ix] && goodUrl(pv[ix].url) ? `<img src="${esc(pv[ix].url)}" alt="${esc(o.title)}" data-zoom="${esc(o.id)}">` : `<div class="ph">${o.previewing ? 'Rendering photos…' : 'No photos yet'}</div>`}${pv[ix] ? `<span class="vl">${esc(pv[ix].label || '')}</span>` : ''}</div>
+    return `<article class="concept${r.chosen === j ? ' on' : ''}"><div class="cimg">${pv[ix] && goodUrl(pv[ix].url) ? `<img src="${esc(pv[ix].url)}" alt="${esc(o.title)}" data-zoom="${esc(o.id)}">` : `<div class="ph">${o.previewing ? '<span class="spin"></span> Rendering photos…' : o.queued ? 'Photos queued…' : 'No photos yet'}</div>`}${pv[ix] ? `<span class="vl">${esc(pv[ix].label || '')}</span>` : ''}</div>
       ${pv.length > 1 ? `<div class="pvthumbs">${pv.map((x, n) => `<button data-act="pvsel" data-id="${esc(o.id)}" data-k="${n}" aria-pressed="${n === ix}"><img src="${esc(x.url)}" alt=""><span>${esc(x.label || '')}</span></button>`).join('')}</div>` : o.previewing ? '<p class="mut" style="font-size:12px">More views on the way…</p>' : ''}
-      <div class="cb"><h3>${esc(o.title)}</h3><p>${esc(o.summary || '')}</p>
+      <div class="cb"><h3>${esc(o.title)}</h3><p>${esc(o.summary || '')}</p>${o.fallback ? '<p class="mut" style="font-size:12px">Starter concept. Tap Try 3 new concepts for AI designs.</p>' : ''}
         <div class="cm"><span class="num">${money(total)}</span><span class="mut">new pieces · ${o.items.filter(x => x.status === 'new').length} items</span>${iss.length ? `<span class="fit bad" title="${esc(iss.join('. '))}">${iss.length} fit issue${iss.length > 1 ? 's' : ''}</span>` : '<span class="fit">Fits to scale</span>'}</div>
         ${o.moves && o.moves.length ? `<details><summary class="mut">${o.moves.length} layout change${o.moves.length > 1 ? 's' : ''}</summary>${o.moves.map(m => `<div class="move"><b>${esc(m.name)}</b><span class="mut">${esc(m.reason)}</span></div>`).join('')}</details>` : ''}
         ${iss.length ? `<details><summary class="mut">What doesn't fit</summary><ul class="mut" style="margin:6px 0 0 18px;font-size:13px">${iss.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="mut" style="font-size:12px">You can fix these in Refine.</p></details>` : ''}
-        <div class="row" style="margin-top:10px">${!(pv.length) && !o.previewing ? `<button class="btn" data-act="cphotos" data-id="${esc(o.id)}">Show me photos</button>` : ''}<button class="btn pri" data-act="pickconcept" data-k="${j}">${r.chosen === j ? 'Chosen ✓ Refine it' : 'Choose this'}</button></div></div></article>`; };
+        <div class="row" style="margin-top:10px">${!(pv.length) && !o.previewing && !o.queued ? `<button class="btn" data-act="cphotos" data-id="${esc(o.id)}">Show me photos</button>` : ''}<button class="btn pri" data-act="pickconcept" data-k="${j}">${r.chosen === j ? 'Chosen ✓ Refine it' : 'Choose this'}</button></div></div></article>`; };
   return `<div class="card"><div class="row sp"><div><h2>Concepts for ${esc(r.name)}</h2><div class="tags">${chips.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></div>
-      <button class="btn ${concepts.length ? '' : 'pri'}" data-act="concepts" ${busy('concepts')}>${label('concepts', concepts.length ? 'Try 3 new concepts' : 'Design 3 concepts', 'Designing… about a minute')}</button></div>
-      ${concepts.length ? '' : `<p class="mut" style="margin-top:8px">We'll design three to-scale layouts around what you're keeping, then render each from ${roomViews(r, r.items).map(v => v.label.toLowerCase()).join(', ')}. Photos cost about 7¢ each on your AI credits.</p>`}</div>
-    ${concepts.length ? `<div class="concepts">${concepts.map(card).join('')}</div>` : ''}`;
+      <button class="btn ${concepts.length || job ? '' : 'pri'}" data-act="concepts" ${job ? 'disabled' : ''}>${job ? `Designing ${job.done} of ${job.total}…` : concepts.length ? 'Try 3 new concepts' : 'Design 3 concepts'}</button></div>
+      ${!st ? '<p class="mut" style="margin-top:8px">Pick a style first and we start designing right away.</p>' : !concepts.length && !job ? `<p class="mut" style="margin-top:8px">We design three to-scale layouts around what you're keeping, then render each from ${roomViews(r, r.items).map(v => v.label.toLowerCase()).join(', ')}.</p>` : ''}
+      ${concepts.length && !job && r.conceptKey && r.conceptKey !== conceptKey(r) ? '<div class="regen" style="margin-top:10px">You changed your room, style or budget since these were made. <button class="btn pri" data-act="concepts">Update concepts</button></div>' : ''}</div>
+    ${concepts.length || job ? `<div class="concepts">${concepts.map(card).join('')}${job ? Array.from({length:Math.max(0, job.total - concepts.length)}, (_, n) => `<article class="concept skel"><div class="cimg"><div class="ph"><span class="spin"></span>Designing concept ${concepts.length + n + 1}…</div></div><div class="cb"><div class="sk"></div><div class="sk s"></div></div></article>`).join('') : ''}</div>` : ''}`;
 }
 function refineHtml(r, I) {
   const o = r.chosen != null && r.options[r.chosen];
@@ -1963,14 +2003,14 @@ document.addEventListener('click', async e => {
     DICT.start().catch(err => { ui.dictOn = false; flash(err && err.code === 'not_granted' ? 'Microphone not allowed. You can type instead.' : err && err.code === 'unavailable' ? 'Dictation is not available here. You can type instead.' : err && err.code === 'rate_limited' ? 'Dictation is busy. Try again shortly.' : 'Dictation stopped.'); });
     return;
   }
-  if (a === 'step') { ui.step = +b.dataset.i; render(); scrollTo({top:0}); return; }
+  if (a === 'step') { ui.step = +b.dataset.i; render(); scrollTo({top:0}); if (ui.step === 4 && R().vision.style) startConcepts(R()); return; }
   if (a === 'persona') { P.persona = b.dataset.k; save(); render(); return; }
-  if (a === 'openroom') { ui.room = b.dataset.id; const x = R(); ui.step = x.approved ? 5 : x.chosen != null ? 5 : x.vision.style ? 4 : x.todayDone ? 2 : 1; V.select(null); render(); scrollTo({top:0}); return; }
+  if (a === 'openroom') { ui.room = b.dataset.id; const x = R(); ui.step = x.approved ? 5 : x.chosen != null ? 5 : x.vision.style ? 4 : x.todayDone ? 2 : 1; V.select(null); render(); scrollTo({top:0}); if (ui.step === 4) startConcepts(x); return; }
   if (a === 'dec') { const i = r.items.find(x => x.id === b.dataset.id); if (i) { setDec(i, b.dataset.k); save(); render(); } return; }
   if (a === 'rearr') { r.rearrange = b.dataset.k === 'yes'; save(); render(); return; }
   if (a === 'todaydone') { r.todayDone = true; ui.step = 2; save(); render(); scrollTo({top:0}); return; }
   if (a === 'tierall') { Object.keys(r.budget.tiers).forEach(g => r.budget.tiers[g] = b.dataset.t); GROUPS.forEach(([g]) => r.budget.tiers[g] = b.dataset.t); save(); render(); return; }
-  if (a === 'concepts') { await run('concepts', () => designConcepts(r)); const list = r.options.filter(o => o.kind === 'concept'); if (list.length && (MCP || IS_WEB)) renderConcepts(r, list); return; }
+  if (a === 'concepts') { startConcepts(r, true); return; }
   if (a === 'cphotos') { const o = r.options.find(x => x.id === b.dataset.id); if (o) renderConcepts(r, [o]); return; }
   if (a === 'pickconcept') { if (r.chosen !== k) { r.chosen = k; r.approved = null; } ui.step = 5; ui.rtab = 'photos'; ui.sel = null; save(); render(); scrollTo({top:0}); return; }
   if (a === 'rtab') { ui.rtab = b.dataset.k; render(); return; }
@@ -2059,7 +2099,7 @@ document.addEventListener('click', async e => {
   if (a === 'realtoday') { const prev = ui.src[r.id]; ui.src[r.id] = 'today'; try { await run('rt', () => stage(r)); } finally { if (prev === undefined) delete ui.src[r.id]; else ui.src[r.id] = prev; } return; }
   if (a === 'vmode') { r.vision.mode = b.dataset.k; save(); render(); return; }
   if (a === 'quiz') { const q = r.vision.quiz = r.vision.quiz || {words:[], colors:[], life:[]}, g = b.dataset.g, k = b.dataset.k; q[g] = q[g] || []; q[g] = q[g].includes(k) ? q[g].filter(x => x !== k) : q[g].concat(k); save(); render(); return; }
-  if (a === 'pickstyle') { const x = styleByKey(r, b.dataset.k); if (x) { pickStyle(r, x); save(); render(); } return; }
+  if (a === 'pickstyle') { const x = styleByKey(r, b.dataset.k); if (x) { const changed = !r.vision.style || r.vision.style.name !== x.name; pickStyle(r, x); save(); render(); if (ui.step === 2 && (changed || !r.options.some(o => o.kind === 'concept'))) startConcepts(r, r.options.some(o => o.kind === 'concept')); } return; }
   if (a === 'findstyles') await run('find', () => findStyles(r));
   if (a === 'preview') { const x = styleByKey(r, b.dataset.k); if (x) await run('pv' + x.key, () => previewStyle(r, x)); }
   if (a === 'recs') await run('recs', () => recommend(r));
