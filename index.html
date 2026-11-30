@@ -616,6 +616,7 @@ async function addMedia(files, list) {
   }
 }
 async function blobOf(url) {
+  if (url instanceof Blob) return url;
   if (blobs.has(url)) return blobs.get(url);
   try { const b = await (await fetch(url)).blob(); blobs.set(url, b); return b; } catch(e) { return null; }
 }
@@ -659,7 +660,14 @@ function roomBrief(r) {
   const op = r.openings.map(o => `${o.type} on ${({N:'north',S:'south',E:'east',W:'west'})[o.wall]} wall from ${o.at} in, ${o.w} in wide`).join('; ') || 'none listed';
   return `Room "${r.name}": interior ${r.w} in wide (x, west to east) by ${r.d} in deep (z, north to south), ceiling ${r.h} in. Openings: ${op}. Wall positions are measured from the west end (north/south walls) or north end (east/west walls).`;
 }
-function normItem(o, r, status) {
+function normItem(o, r, status) { return snapSize(normItem0(o, r, status), r); }
+function snapSize(i, r) {
+  const L = SIZES[i.cat];
+  if (L && ['bed','headboard','bed frame','rug','sofa','dresser','nightstand','dining table','coffee table','desk'].includes(i.cat)) { const m = L.slice().sort((a, b) => Math.abs(a[1] - i.w) + Math.abs(a[2] - i.d) - Math.abs(b[1] - i.w) - Math.abs(b[2] - i.d))[0]; if (m && Math.abs(m[1] - i.w) <= 8 && (i.cat === 'headboard' || Math.abs(m[2] - i.d) <= 10)) { i.w = m[1]; i.d = m[2]; if (i.cat !== 'bed') i.h = m[3]; } }
+  const maxW = Math.max(r.w, r.d) - 4; if (i.w > maxW) i.w = maxW; if (i.d > Math.max(r.w, r.d) - 4) i.d = Math.max(r.w, r.d) - 4;
+  return i;
+}
+function normItem0(o, r, status) {
   const cat = CATS.includes(o.category) ? o.category : 'other';
   const x = Number(o.x_in), z = Number(o.z_in);
   return {id:uid(), status, keep:true, name:String(o.name || cat).slice(0, 80), cat, group:catGroup(cat),
@@ -1121,6 +1129,20 @@ function makeViewer() {
     Object.entries(mids).forEach(([k, m]) => { const w = where(m[0], 50, m[1]); out.walls.push({wall:k, vis:w.vis, lr:w.lr}); });
     return out;
   }
+  function frameBoxes() {
+    camera.updateMatrixWorld(); const v = new THREE.Vector3(), out = [];
+    groups.forEach(g => { const i = g.userData.item; if (!g.visible || !i || i.x == null) return;
+      const bb = new THREE.Box3().setFromObject(g); if (bb.isEmpty()) return;
+      let x0 = 1, y0 = 1, x1 = 0, y1 = 0, inFront = 0;
+      for (const cx of [bb.min.x, bb.max.x]) for (const cy of [bb.min.y, bb.max.y]) for (const cz of [bb.min.z, bb.max.z]) {
+        v.set(cx, cy, cz).project(camera); if (v.z > 1 || v.z < -1) continue; inFront++;
+        const px = (v.x + 1) / 2, py = (1 - v.y) / 2; x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py); }
+      if (inFront < 4) return;
+      x0 = Math.max(0, x0); y0 = Math.max(0, y0); x1 = Math.min(1, x1); y1 = Math.min(1, y1);
+      if (x1 - x0 < 0.02 || y1 - y0 < 0.02) return;
+      out.push({i, box:[x0, y0, x1, y1], area:(x1 - x0) * (y1 - y0)}); });
+    return out;
+  }
   function snap() { renderer.render(scene, camera); return new Promise(r => renderer.domElement.toBlob(r, 'image/jpeg', 0.88)); }
   function select(i) {
     sel = i; if (helper) { scene.remove(helper); helper = null; }
@@ -1248,7 +1270,7 @@ function makeViewer() {
   }
   function showAll() { groups.forEach(g => { g.visible = true; }); }
   function viewAt(p) { if (!room) return; camera.fov = p.fov || 64; camera.updateProjectionMatrix(); camera.position.set(p.pos[0], p.pos[1], p.pos[2]); controls.target.set(p.tgt[0], p.tgt[1], p.tgt[2]); cut = false; cutBtn.setAttribute('aria-pressed', 'false'); clip.constant = 500; light(); controls.update(); }
-  return {el, show, select, selected:() => sel, eye, viewAt, hideNear, showAll, bestCorner, info, snap, showHome, flyHome, flyRoom, toScreen, poseOf, get flying() { return !!flyT; }};
+  return {el, show, select, selected:() => sel, frameBoxes, eye, viewAt, hideNear, showAll, bestCorner, info, snap, showHome, flyHome, flyRoom, toScreen, poseOf, get flying() { return !!flyT; }};
 }
 const V = makeViewer();
 let HV = null;
@@ -1726,7 +1748,7 @@ async function previewOptions(r, list) {
       off.show(r, o.items, {}); await sleep(200);
       const first = o.pset && (r.renders || []).find(x => x.set === o.pset && x.side === 1);
       const recs = await renderViews(r, {viewer:off, src:{key:String(r.options.indexOf(o)), items:o.items, name:o.title}, views:todo, otherViewAll:true, set:o.pset, prev:first, sideStart:pass === 0 ? 0 : have,
-        onEach:rec => { o.pset = rec.set; o.pviews = (o.pviews || []).concat([{url:rec.url, label:rec.view}]); if (!o.preview) o.preview = rec.url; save(); render(); }});
+        onEach:rec => { o.pset = rec.set; o.pviews = (o.pviews || []).concat([{url:rec.url, label:rec.view, check:rec.check}]); if (!o.preview) o.preview = rec.url; save(); render(); }});
       if (recs[0]) ui.shot[r.id] = recs[0].id;
     } catch(err) { console.error('preview failed', err); o.previewErr = true; }
     o.previewing = false; save(); render();
@@ -1994,7 +2016,7 @@ function conceptsHtml(r) {
   const st = r.vision.style, keep = r.items.filter(i => ['keep','move'].includes(dec(i))).length, concepts = r.options.filter(o => o.kind === 'concept'), job = ui.cgen[r.id] && ui.cgen[r.id].running ? ui.cgen[r.id] : null;
   const chips = [fresh() ? 'Starting fresh' : `Keeping ${keep} pieces`, !fresh() && (r.rearrange !== false ? 'Open to rearranging' : 'Same layout'), st ? st.name + ' style' : 'No style yet', `${money(r.budget.min)} to ${money(r.budget.max)}`].filter(Boolean);
   const card = o => { const j = r.options.indexOf(o), pv = o.pviews || [], ix = Math.min((ui.pv || {})[o.id] || 0, Math.max(0, pv.length - 1)), total = o.items.filter(x => x.status === 'new').reduce((a, x) => a + (x.price || 0), 0), iss = fitIssues(r, o.items);
-    return `<article class="concept${r.chosen === j ? ' on' : ''}"><div class="cimg">${pv[ix] && goodUrl(pv[ix].url) ? `<img src="${esc(pv[ix].url)}" alt="${esc(o.title)}" data-zoom="${esc(o.id)}">` : `<div class="ph">${o.previewing ? '<span class="spin"></span> Rendering photos…' : o.queued ? 'Photos queued…' : 'No photos yet'}</div>`}${pv[ix] ? `<span class="vl">${esc(pv[ix].label || '')}</span>` : ''}</div>
+    return `<article class="concept${r.chosen === j ? ' on' : ''}"><div class="cimg">${pv[ix] && goodUrl(pv[ix].url) ? `<img src="${esc(pv[ix].url)}" alt="${esc(o.title)}" data-zoom="${esc(o.id)}">` : `<div class="ph">${o.previewing ? '<span class="spin"></span> Rendering photos…' : o.queued ? 'Photos queued…' : 'No photos yet'}</div>`}${pv[ix] ? `<span class="vl">${esc(pv[ix].label || '')}${pv[ix].check && !pv[ix].check.inconclusive ? (pv[ix].check.ok ? ' · scale checked' : ' · scale off') : ''}</span>` : ''}</div>
       ${pv.length > 1 ? `<div class="pvthumbs">${pv.map((x, n) => `<button data-act="pvsel" data-id="${esc(o.id)}" data-k="${n}" aria-pressed="${n === ix}"><img src="${esc(x.url)}" alt=""><span>${esc(x.label || '')}</span></button>`).join('')}</div>` : o.previewing ? '<p class="mut" style="font-size:12px">More views on the way…</p>' : ''}
       <div class="cb"><h3>${esc(o.title)}</h3><p>${esc(o.summary || '')}</p>${o.fallback ? '<p class="mut" style="font-size:12px">Starter concept. Tap Try 3 new concepts for AI designs.</p>' : ''}
         <div class="cm"><span class="num">${money(total)}</span><span class="mut">new pieces · ${o.items.filter(x => x.status === 'new').length} items</span>${iss.length ? `<span class="fit bad" title="${esc(iss.join('. '))}">${iss.length} fit issue${iss.length > 1 ? 's' : ''}</span>` : '<span class="fit">Fits to scale</span>'}</div>
@@ -2491,19 +2513,24 @@ function stagingPrompt(r, vw, srcO, styleO, note) {
     const ops = r.openings.filter(o => o.wall === w.wall).map(o => o.type === 'window' ? `a ${o.w} in wide window` : o.type === 'closet' ? `${o.w} in wide white sliding closet doors` : o.type === 'open' ? 'a wide open passage' : `a ${o.w} in doorway`).join(' and ');
     return `the ${WALLN[w.wall]} wall (${w.lr === 'center' ? 'straight ahead' : 'on the ' + w.lr})${ops ? ' with ' + ops : ''}`;
   });
+  const fbs = ((vw || V).frameBoxes ? (vw || V).frameBoxes() : []); inf.items.forEach(x => { x.frame = fbs.find(f => f.i === x.i); });
   const vis = inf.items.filter(x => x.vis && !(x.i.cat === 'bedding' || (x.i.cat === 'pillows' && x.i.status !== 'new'))).sort((a, b) => a.dist - b.dist);
   const near = x => x.dist < 70 ? 'in the foreground' : x.dist < 140 ? 'in the middle of the frame' : 'in the background';
   const lines = vis.map(x => {
     const i = x.i, wl = i.z < 14 ? 'north' : i.z > r.d - 14 ? 'south' : i.x < 14 ? 'west' : i.x > r.w - 14 ? 'east' : '';
-    const fw = footprint(i), wlen = wl === 'north' || wl === 'south' ? r.w : r.d, span = wl === 'north' || wl === 'south' ? fw.w : fw.d, pct = wl && !NONFLOOR.includes(i.cat) ? Math.round(span / wlen * 100) : 0;
+    const fw = footprint(i), ns = wl === 'north' || wl === 'south', wlen = ns ? r.w : r.d, span = ns ? fw.w : fw.d, pct = wl && !NONFLOOR.includes(i.cat) ? Math.round(span / wlen * 100) : 0;
+    const a0 = Math.max(0, Math.round((ns ? i.x : i.z) - span / 2)), a1 = Math.min(Math.round(wlen), Math.round((ns ? i.x : i.z) + span / 2));
+    const spanTxt = wl && !['rug','runner','bath mat','pillows','throw','decor'].includes(i.cat) ? `; on the ${ftin(wlen)} ${wl} wall it runs from ${a0} in to ${a1} in measured from the ${ns ? 'west' : 'north'} corner, leaving ${ftin(a0)} of bare wall on one side and ${ftin(Math.max(0, wlen - a1))} on the other` : '';
+    const fb = (x.frame && x.frame.box) ? `; in the photo frame it spans ${Math.round(x.frame.box[0] * 100)}% to ${Math.round(x.frame.box[2] * 100)}% from the left edge and ${Math.round(x.frame.box[1] * 100)}% to ${Math.round(x.frame.box[3] * 100)}% from the top` : '';
     const hbNote = i.cat === 'bed' ? ((src.items.some(y => y.cat === 'headboard')) ? ', with the listed headboard behind it' : (i.hb || 'own') !== 'own' ? ', with no headboard' : '') : '';
-    return `- ${i.name}${hbNote}${i.status === 'new' && i.retailer && i.retailer !== 'Local shop' ? ' from ' + i.retailer : ''} (${i.cat}), ${Math.round(i.w)} x ${Math.round(i.d)} x ${Math.round(i.h)} in, ${i.look ? i.look : colorName(i.color)}${i.elev ? `, sitting ${Math.round(i.elev)} in off the floor` : ''}, ${x.lr === 'center' ? 'center' : x.lr} ${near(x)}${wl ? `, against the ${wl} wall${pct ? `, filling about ${pct}% of that wall's length` : ''}` : ''}`;
+    return `- ${i.name}${hbNote}${i.status === 'new' && i.retailer && i.retailer !== 'Local shop' ? ' from ' + i.retailer : ''} (${i.cat}), ${Math.round(i.w)} x ${Math.round(i.d)} x ${Math.round(i.h)} in, ${i.look ? i.look : colorName(i.color)}${i.elev ? `, sitting ${Math.round(i.elev)} in off the floor` : ''}, ${x.lr === 'center' ? 'center' : x.lr} ${near(x)}${wl ? `, against the ${wl} wall${pct ? `, filling about ${pct}% of that wall's length` : ''}` : ''}${spanTxt}${fb}`;
   });
   const mood = ui.mood === 'evening' ? 'Warm evening light from lamps, soft glow, windows showing dark blue dusk' : 'Bright natural daylight through the windows, soft realistic shadows';
   const head = `Photorealistic real estate listing photograph of a professionally staged ${kind}, the quality of a premium Zillow or Redfin listing with professional virtual staging. Shot with a full-frame camera and 18mm wide-angle lens at about 4 and a half feet, standing ${spot ? 'near the ' + spot + ' corner' : 'inside the room'} looking ${dir}. ${mood}. Straight vertical lines, true-to-scale proportions, magazine-quality interior photography, high dynamic range. No people, no text, no watermark.`;
   const roomTxt = `The room is ${ftin(r.w)} wide by ${ftin(r.d)} deep with ${r.h === 96 ? 'an 8 ft' : 'a ' + ftin(r.h)} white ceiling. Walls are painted ${colorName(r.wall)} (${hex(r.wall)}) with white baseboards and trim. Floor: ${r.floor === 'tile' ? 'light porcelain tile' : r.floor === 'carpet' ? 'neutral wall-to-wall carpet' : colorName(r.floorColor || '#a98563') + ' wide-plank wood-look flooring'}. Visible: ${walls.join('; ') || 'the far walls'}.`;
   const style = src.key === 'today' ? `Show the room as it is today, with its current furniture only, neatly staged: bed made with crisp bedding, surfaces cleared, no clothes, bags or clutter, cords hidden.` : `Design: ${src.name}. ${st ? st.summary + ' Palette: ' + st.palette.map(colorName).join(', ') + '.' : ''}`;
   const rule = `Furniture in view, use exactly these pieces at these sizes and positions and nothing larger:\n${lines.join('\n') || '- none'}\n${src.items.some(i => i.status === 'new' && ['decor','plant','art','sconce','pillows','throw','basket','mirror'].includes(i.cat)) ? 'Style it like a professional home stager: show every listed art piece, plant, lamp, textile and decor object clearly, in the listed colors and positions, with lamps switched on. Do not add other furniture.' : 'Only add small decor accents (books, a vase, a throw blanket, a framed print).'} Keep every window, door and closet exactly as described.
+Measurements are exact and come from a tape-measured floor plan: the north and south walls are ${ftin(r.w)} (${Math.round(r.w)} in) long, the east and west walls are ${ftin(r.d)} (${Math.round(r.d)} in) long. Each piece must take exactly its listed share of its wall and its listed place in the frame, no wider and no narrower.
 Hard rules: this is a small ${ftin(r.w)} by ${ftin(r.d)} apartment room with an 8 ft ceiling; keep its real proportions and do not make it look bigger. Do not add any furniture, doors, windows, built-ins or architecture that is not listed. Do not make any piece larger than its listed size. ${r.openings.filter(o => o.type === 'closet' || o.type === 'door').map(o => `The ${o.type === 'closet' ? 'closet doors' : 'door'} on the ${WALLN[o.wall]} wall ${o.type === 'closet' ? 'stay' : 'stays'} fully clear with nothing in front of them.`).join(' ')} Nothing may be cropped as a giant shape in the foreground; the closest object should be at least 2 ft from the lens.`;
   return [head + (note ? ' ' + note : ''), roomTxt, style, rule].join('\n\n').slice(0, 5500);
 }
@@ -2544,6 +2571,18 @@ async function genImage(prompt, refs) {
   if (!img) throw {code:'no_image'};
   return img;
 }
+async function guideBlob(snapBlob, boxes) {
+  try {
+    const bmp = await createImageBitmap(snapBlob), c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height; const g = c.getContext('2d');
+    g.drawImage(bmp, 0, 0); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(0, 0, c.width, c.height);
+    const cols = ['#e6194b','#3cb44b','#4363d8','#f58231','#911eb4','#008080','#9a6324','#800000','#000075','#808000'];
+    boxes.filter(b => b.area > 0.006 && !['rug','runner','bath mat','decor','pillows','throw','bedding'].includes(b.i.cat)).sort((a, b) => b.area - a.area).slice(0, 10).forEach((b, k) => {
+      const [x0, y0, x1, y1] = b.box.map((v, n) => v * (n % 2 ? c.height : c.width)); g.strokeStyle = cols[k % cols.length]; g.lineWidth = 4; g.strokeRect(x0, y0, x1 - x0, y1 - y0);
+      const t = `${b.i.name} · ${Math.round(b.i.w)} in wide`; g.font = 'bold 20px sans-serif'; const tw = g.measureText(t).width + 12;
+      g.fillStyle = cols[k % cols.length]; g.fillRect(x0, Math.max(0, y0 - 28), tw, 26); g.fillStyle = '#fff'; g.fillText(t, x0 + 6, Math.max(19, y0 - 8)); });
+    return await new Promise(res => c.toBlob(res, 'image/jpeg', 0.88));
+  } catch(e) { return null; }
+}
 function planBlob(r, items, inf) {
   const S = 860 / Math.max(r.w, r.d), pad = 70, W = Math.round(r.w * S + pad * 2), H = Math.round(r.d * S + pad * 2);
   const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
@@ -2579,7 +2618,9 @@ function planBlob(r, items, inf) {
 function nanoPrompt(r, base, hasPhoto, prods, o) {
   o = o || {}; let n = 1; const parts = [];
   if (hasPhoto) parts.push(o.otherView ? `Image ${n++} is a real photo of this room taken from a different spot. Use it only for the wall paint, trim, flooring, window and door style, ceiling and light, not for the camera angle or furniture.` : `Image ${n++} is a real photo of this room as it is now. Use its exact walls, paint, trim, windows, doors, floor, ceiling and natural light.`);
+  const layoutN = n;
   parts.push(`Image ${n++} is a 3D layout render. Match its camera angle and field of view, and the exact position, size and shape of every piece of furniture in it. Make everything photorealistic: real materials, textures, fabric folds, wood grain, soft contact shadows and natural light. Do not copy the flat, model-like look of the render.`);
+  if (o.guide) parts.push(`Image ${n++} is the same layout render with each main piece boxed and labeled with its real width. The boxes show exactly where and how big each piece must appear in your photo. Do not draw the boxes or labels.`);
   if (o.plan) parts.push(`Image ${n++} is a to-scale floor plan of this room seen from above, north up. Gray and beige shapes are the furniture with their real footprints; the red dot and red cone are the camera and what it sees. Every piece must keep exactly this size relative to the room and this position. The red dashed zones in front of doors and closets must stay completely empty, so those doors stay fully visible and usable. Use this plan for scale only; do not draw it.`);
   if (o.prev) parts.push(`Image ${n++} is this same room already staged, seen from the opposite corner. Keep every piece of furniture, art, lamp, plant, textile, decor object, color and material identical to it. Only the viewpoint changes.`);
   prods.forEach(p => parts.push(`Image ${n++} is the product photo of "${p.name}". Reproduce this exact product faithfully (shape, color, material, details) in its place.`));
@@ -2595,15 +2636,26 @@ async function stage(r, o) {
   if (IS_WEB) {
     const photo = o.photo !== undefined ? o.photo : (r.photos.find(m => goodUrl(m.url)) || {}).url;
     const inf = vw.info(), vis = new Set(inf.items.filter(x => x.vis).map(x => x.i));
-    const prods = src.items.filter(i => i.status === 'new' && i.photo && goodUrl(i.photo) && vis.has(i)).slice(0, o.prev ? 3 : 4);
-    const planB = await planBlob(r, src.items, inf).catch(() => null);
-    refs = [photo, snapBlob, planB, o.prev && o.prev.url, ...prods.map(p => p.photo)].filter(Boolean);
-    prompt = nanoPrompt(r, prompt, !!photo, prods, {otherView:o.otherView, prev:!!o.prev, plan:!!planB});
+    const prods = src.items.filter(i => i.status === 'new' && i.photo && goodUrl(i.photo) && vis.has(i)).slice(0, o.prev ? 2 : 3);
+    const planB = await planBlob(r, src.items, inf).catch(() => null), boxes = vw.frameBoxes ? vw.frameBoxes() : [], guideB = snapBlob ? await guideBlob(snapBlob, boxes) : null;
+    refs = [photo, snapBlob, guideB, planB, o.prev && o.prev.url, ...prods.map(p => p.photo)].filter(Boolean);
+    prompt = nanoPrompt(r, prompt, !!photo, prods.slice(0, o.prev ? 2 : 3), {otherView:o.otherView, prev:!!o.prev, plan:!!planB, guide:!!guideB});
+    o._boxes = boxes;
   }
-  const img = await genImage(prompt, refs);
+  let img = await genImage(prompt, refs), check = null;
+  if (IS_WEB && AI && o._boxes && o._boxes.length) {
+    try {
+      check = await checkRender(img, o._boxes);
+      if (check && !check.ok) {
+        const img2 = await genImage(prompt + '\n\nA measurement check of a previous attempt found these errors. Fix them exactly: ' + check.notes.join(' '), refs);
+        const check2 = await checkRender(img2, o._boxes);
+        if (!check2 || check2.score <= check.score) { img = img2; check = check2 || check; check.retried = true; }
+      }
+    } catch(e) { console.error('render check failed', e); }
+  }
   const url = await store(img), snap = snapBlob ? await store(snapBlob) : null;
   r.renders = r.renders || [];
-  const rec = {id:uid(), url, snap, source:src.name, mood:ui.mood, model:ui.model, at:Date.now(), set:o.set || null, side:o.side || 0, view:o.view || null};
+  const rec = {id:uid(), url, snap, source:src.name, mood:ui.mood, model:ui.model, at:Date.now(), set:o.set || null, side:o.side || 0, view:o.view || null, check:check ? {score:Math.round(check.score * 100) / 100, ok:check.ok, retried:!!check.retried, notes:check.notes} : null};
   r.renders.unshift(rec); r.renders = r.renders.slice(0, 30); ui.shot[r.id] = rec.id;
   return rec;
 }
@@ -2648,6 +2700,28 @@ async function renderViews(r, o) {
     if (!first) first = rec; out.push(rec); if (o.onEach) o.onEach(rec);
   }
   return out;
+}
+async function checkRender(img, boxes) {
+  const key = boxes.filter(b => b.area > 0.02 && !['rug','runner','bath mat','decor','pillows','throw','bedding','sconce','table lamp'].includes(b.i.cat)).sort((a, b) => b.area - a.area).slice(0, 5);
+  if (!key.length) return null;
+  const j = await withTimeout(ask(`You check interior renders for scale. Find each listed piece in this image and give its tight bounding box as box_2d [ymin, xmin, ymax, xmax] on a 0 to 1000 scale. If a piece is missing, return null for it.
+Pieces: ${key.map((b, n) => `[${n}] ${b.i.name} (${b.i.cat})`).join('; ')}.
+Return JSON only: {"items":[{"n":0,"box_2d":[0,0,0,0]}]}`, [img], 'google/gemini-3.5-flash', {json:true}), 45000);
+  const notes = []; let err = 0;
+  key.forEach((b, n) => {
+    const f = (j.items || []).find(x => +x.n === n), want = b.box, pct = v => Math.round(v * 100);
+    if (!f || !Array.isArray(f.box_2d)) { notes.push(`${b.i.name} is missing; it must appear spanning ${pct(want[0])}% to ${pct(want[2])}% across the frame.`); err += 1; return; }
+    const got = [f.box_2d[1] / 1000, f.box_2d[0] / 1000, f.box_2d[3] / 1000, f.box_2d[2] / 1000];
+    const wW = want[2] - want[0], gW = got[2] - got[0], ratio = gW / Math.max(0.01, wW), shift = Math.abs((got[0] + got[2]) / 2 - (want[0] + want[2]) / 2);
+    const e = Math.abs(Math.log(Math.max(0.05, ratio))) + shift * 2; err += Math.min(1, e);
+    if (ratio > 1.2) notes.push(`${b.i.name} (${Math.round(b.i.w)} in wide) is drawn about ${Math.round((ratio - 1) * 100)}% too wide; it must span only ${pct(want[0])}% to ${pct(want[2])}% across the frame.`);
+    else if (ratio < 0.8) notes.push(`${b.i.name} is drawn about ${Math.round((1 - ratio) * 100)}% too small; it must span ${pct(want[0])}% to ${pct(want[2])}% across the frame.`);
+    else if (shift > 0.12) notes.push(`${b.i.name} is in the wrong place; its center must be ${pct((want[0] + want[2]) / 2)}% from the left edge.`);
+  });
+  const found = key.filter((b, n) => (j.items || []).some(x => +x.n === n && Array.isArray(x.box_2d))).length;
+  if (found < Math.ceil(key.length / 2)) return {ok:true, inconclusive:true, score:1, notes:[]};
+  const score = err / key.length;
+  return {ok:!notes.length, score, notes};
 }
 async function stagePair(r) {
   const c0 = V.bestCorner();
