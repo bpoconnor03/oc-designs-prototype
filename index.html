@@ -540,7 +540,7 @@ const IDB = {
 
 /* ---------- state + persistence ---------- */
 let P = sampleProject();
-const ui = {mview:'grid', msort:'best', shopTab:null, slot:null, shopRoom:'all', shopCat:'all', cands:{}, sc:{room:null, view:'staged', layer:'design', tour:false, pending:null}, step:0, room:'bed1', opt:{}, alts:{}, busy:'', src:{}, mood:'day', model:IS_WEB ? 'google/gemini-3.1-flash-image' : 'openai/gpt-image-2', quality:'medium', shot:{}, before:{}, eyed:{}};
+const ui = {mview:'grid', msort:'best', shopTab:null, slot:null, shopRoom:'all', shopCat:'all', cands:{}, sc:{room:null, view:'staged', layer:'design', tour:false, pending:null}, step:0, room:'bed1', opt:{}, alts:{}, busy:'', src:{}, mood:'day', model:IS_WEB ? 'google/gemini-3-pro-image' : 'openai/gpt-image-2', quality:'medium', shot:{}, before:{}, eyed:{}};
 const blobs = new Map();
 let MCP = null, DICT = null, DB = null, DOCREF = null, ASSETS = null, AI = null, AI_IMG = false, saveTimer = null, saving = false, pending = false;
 const saveEl = document.getElementById('save'), aiEl = document.getElementById('ai');
@@ -1087,7 +1087,7 @@ function makeViewer() {
     return [0, 1, 2, 3].sort((a, b) => score(cs[b]) - score(cs[a]))[0]; }
   function eye(k) {
     if (!room) return;
-    if (typeof k === 'number') { const c = cornerList()[k]; camera.fov = 64; camera.updateProjectionMatrix(); camera.position.set(c[0], 60, c[1]);
+    if (typeof k === 'number') { const c0 = cornerList()[k], c = clearPoint(c0); camera.fov = 64; camera.updateProjectionMatrix(); camera.position.set(c[0], 56, c[1]);
       let tx = room.w - c[0] + (c[0] < room.w / 2 ? -room.w * 0.1 : room.w * 0.1), tz = room.d - c[1] + (c[1] < room.d / 2 ? -room.d * 0.1 : room.d * 0.1);
       controls.target.set(Math.min(room.w - 6, Math.max(6, tx)), 38, Math.min(room.d - 6, Math.max(6, tz))); cut = false; cutBtn.setAttribute('aria-pressed', 'false'); clip.constant = 500; light(); controls.update(); return; }
     const ins = 10, corners = [[ins, ins], [room.w - ins, ins], [ins, room.d - ins], [room.w - ins, room.d - ins]];
@@ -1104,7 +1104,8 @@ function makeViewer() {
     camera.updateMatrixWorld();
     const v = new THREE.Vector3(), out = {pos:{x:camera.position.x, y:camera.position.y, z:camera.position.z}, target:{x:controls.target.x, z:controls.target.z}, fov:camera.fov, items:[], walls:[]};
     const where = (x, y, z) => { v.set(x, y, z).project(camera); const vis = v.z < 1 && Math.abs(v.x) < 1.15 && Math.abs(v.y) < 1.2; return {vis, lr:v.x < -0.33 ? 'left' : v.x > 0.33 ? 'right' : 'center'}; };
-    items.forEach(i => { if (i.x == null) return; const w = where(i.x, (i.elev || 0) + i.h / 2, i.z); const dist = Math.hypot(i.x - camera.position.x, i.z - camera.position.z); out.items.push({i, vis:w.vis, lr:w.lr, dist}); });
+    const hid = new Set(groups.filter(g => !g.visible).map(g => g.userData.item));
+    items.forEach(i => { if (i.x == null || hid.has(i)) return; const w = where(i.x, (i.elev || 0) + i.h / 2, i.z); const dist = Math.hypot(i.x - camera.position.x, i.z - camera.position.z); out.items.push({i, vis:w.vis, lr:w.lr, dist}); });
     const mids = {N:[room.w/2, room.d/2 - room.d/2], S:[room.w/2, room.d], W:[0, room.d/2], E:[room.w, room.d/2]};
     Object.entries(mids).forEach(([k, m]) => { const w = where(m[0], 50, m[1]); out.walls.push({wall:k, vis:w.vis, lr:w.lr}); });
     return out;
@@ -1221,8 +1222,22 @@ function makeViewer() {
     if (r) onPick(r.id);
   });
   (function loop() { if (flyT) flyT(performance.now()); if (el.isConnected) { controls.update(); renderer.render(scene, camera); } requestAnimationFrame(loop); })();
+  function clearPoint(c) {
+    const cx = room.w / 2, cz = room.d / 2, len = Math.hypot(cx - c[0], cz - c[1]) || 1, ux = (cx - c[0]) / len, uz = (cz - c[1]) / len;
+    const pts = items.filter(i => i.x != null && !['rug','runner','bath mat','art','mirror','curtains','sconce','pendant','decor'].includes(i.cat) && !(i.elev > 30));
+    const clear = p => pts.reduce((m, i) => { const f = footprint(i); return Math.min(m, Math.hypot(Math.max(Math.abs(p[0] - i.x) - f.w / 2, 0), Math.max(Math.abs(p[1] - i.z) - f.d / 2, 0))); }, 999);
+    let best = c, bv = clear(c);
+    for (let st = 0; st <= 66; st += 6) { const p = [c[0] + ux * st, c[1] + uz * st], v = clear(p); if (v >= 26) return p; if (v > bv + 2) { bv = v; best = p; } }
+    return best;
+  }
+  function hideNear(d) {
+    if (d < 0) return;
+    groups.forEach(g => { const i = g.userData.item; if (!i || i.x == null || ['rug','runner','bath mat'].includes(i.cat)) return; const f = footprint(i);
+      const dist = Math.hypot(Math.max(Math.abs(camera.position.x - i.x) - f.w / 2, 0), Math.max(Math.abs(camera.position.z - i.z) - f.d / 2, 0)); g.visible = dist > d; });
+  }
+  function showAll() { groups.forEach(g => { g.visible = true; }); }
   function viewAt(p) { if (!room) return; camera.fov = p.fov || 64; camera.updateProjectionMatrix(); camera.position.set(p.pos[0], p.pos[1], p.pos[2]); controls.target.set(p.tgt[0], p.tgt[1], p.tgt[2]); cut = false; cutBtn.setAttribute('aria-pressed', 'false'); clip.constant = 500; light(); controls.update(); }
-  return {el, show, select, selected:() => sel, eye, viewAt, bestCorner, info, snap, showHome, flyHome, flyRoom, toScreen, poseOf, get flying() { return !!flyT; }};
+  return {el, show, select, selected:() => sel, eye, viewAt, hideNear, showAll, bestCorner, info, snap, showHome, flyHome, flyRoom, toScreen, poseOf, get flying() { return !!flyT; }};
 }
 const V = makeViewer();
 let HV = null;
@@ -1772,19 +1787,60 @@ const DEC = [['keep','Keep in place'],['move','Keep, can move'],['replace','Repl
 function dec(i) { if (i.status === 'fixed') return 'fixed'; if (i.decision) return i.decision; if (i.keep === false) return i.rec && i.rec.action === 'replace' ? 'replace' : 'remove'; return 'move'; }
 function setDec(i, d) { i.decision = d; i.keep = d === 'keep' || d === 'move'; i.pinned = d === 'keep'; i.rec = d === 'replace' || d === 'remove' ? {action:d, reason:(i.rec && i.rec.reason) || ''} : i.rec && i.rec.action === 'keep' ? i.rec : null; }
 const fresh = () => P.persona === 'fresh';
+function clearZones(r) {
+  return r.openings.filter(o => ['door','front','closet','open'].includes(o.type)).map(o => { const dz = o.type === 'closet' ? 26 : 32;
+    const z = o.wall === 'N' ? [o.at, 0, o.at + o.w, dz] : o.wall === 'S' ? [o.at, r.d - dz, o.at + o.w, r.d] : o.wall === 'W' ? [0, o.at, dz, o.at + o.w] : [r.w - dz, o.at, r.w, o.at + o.w];
+    return {o, z}; });
+}
+const zonesText = r => clearZones(r).map(({o, z}) => `${o.type === 'closet' ? 'Closet doors' : 'Doorway'} on the ${WALLN[o.wall]} wall: keep the area x ${Math.round(z[0])} to ${Math.round(z[2])}, z ${Math.round(z[1])} to ${Math.round(z[3])} completely empty`).join('. ');
 const NONFLOOR = ['rug','runner','bath mat','art','mirror','curtains','sconce','pendant','decor','pillows','throw','bedding','table lamp'];
-function fitIssues(r, items) {
+function fitIssues(r, items) { return [...new Set(fitCheck(r, items).map(x => x.msg))].slice(0, 6); }
+function fitCheck(r, items) {
   const out = [], fl = items.filter(i => i.x != null && !NONFLOOR.includes(i.cat) && !(i.elev > 0));
   const orig = id => r.items.find(x => x.id === id), changed = i => i.status === 'new' || !orig(i.id) || (() => { const o2 = orig(i.id); return Math.abs(o2.x - i.x) > 1 || Math.abs(o2.z - i.z) > 1 || o2.rot !== i.rot || o2.w !== i.w || o2.d !== i.d; })();
   const box = i => { const f = footprint(i); return [i.x - f.w / 2, i.z - f.d / 2, i.x + f.w / 2, i.z + f.d / 2]; };
-  fl.forEach(i => { const b = box(i); if (b[0] < -2 || b[1] < -2 || b[2] > r.w + 2 || b[3] > r.d + 2) out.push(`${i.name} does not fit inside the room`); });
+  fl.forEach(i => { const b = box(i); if (b[0] < -2 || b[1] < -2 || b[2] > r.w + 2 || b[3] > r.d + 2) out.push({msg:`${i.name} does not fit inside the room`, ids:[i.id]}); });
   const pairOk = (a, b) => { const s2 = [a.cat, b.cat]; return (s2.includes('office chair') || s2.includes('dining chair') || s2.includes('stool')) && (s2.includes('desk') || s2.includes('dining table') || s2.includes('counter')); };
-  for (let m = 0; m < fl.length; m++) for (let n = m + 1; n < fl.length; n++) { const a = box(fl[m]), b = box(fl[n]); const ox = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), oz = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); if (ox > 3 && oz > 3 && !pairOk(fl[m], fl[n]) && (changed(fl[m]) || changed(fl[n]))) out.push(`${fl[m].name} overlaps ${fl[n].name}`); }
-  r.openings.filter(o => ['door','front','closet','open'].includes(o.type)).forEach(o => {
-    const dz = o.type === 'closet' ? 24 : 30, z = o.wall === 'N' ? [o.at, 0, o.at + o.w, dz] : o.wall === 'S' ? [o.at, r.d - dz, o.at + o.w, r.d] : o.wall === 'W' ? [0, o.at, dz, o.at + o.w] : [r.w - dz, o.at, r.w, o.at + o.w];
-    fl.forEach(i => { const b = box(i); const ox = Math.min(b[2], z[2]) - Math.max(b[0], z[0]), oz = Math.min(b[3], z[3]) - Math.max(b[1], z[1]); if (ox > 4 && oz > 4 && changed(i)) out.push(`${i.name} blocks the ${o.type === 'closet' ? 'closet' : 'doorway'}`); });
+  for (let m = 0; m < fl.length; m++) for (let n = m + 1; n < fl.length; n++) { const a = box(fl[m]), b = box(fl[n]); const ox = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), oz = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); if (ox > 3 && oz > 3 && !pairOk(fl[m], fl[n]) && (changed(fl[m]) || changed(fl[n]))) out.push({msg:`${fl[m].name} overlaps ${fl[n].name}`, ids:[fl[m].id, fl[n].id].filter(id => changed(fl.find(f => f.id === id)))}); }
+  clearZones(r).forEach(({o, z}) => {
+    fl.forEach(i => { const b = box(i); const ox = Math.min(b[2], z[2]) - Math.max(b[0], z[0]), oz = Math.min(b[3], z[3]) - Math.max(b[1], z[1]); if (ox > 4 && oz > 4 && changed(i)) out.push({msg:`${i.name} blocks the ${o.type === 'closet' ? 'closet' : 'doorway'}`, ids:[i.id]}); });
   });
-  return [...new Set(out)].slice(0, 6);
+  return out;
+}
+function repairLocal(r, o) {
+  const fixes = [];
+  for (let pass = 0; pass < 4; pass++) {
+    const iss = fitCheck(r, o.items); if (!iss.length) break;
+    iss.forEach(x => x.ids.forEach(id => { const i = o.items.find(y => y.id === id); if (!i || i.status === 'fixed') return; const orig = r.items.find(y => y.id === id);
+      if (i.status !== 'new' && orig && (orig.x !== i.x || orig.z !== i.z || orig.rot !== i.rot)) { i.x = orig.x; i.z = orig.z; i.rot = orig.rot; fixes.push(`Kept ${i.name} where it was`); if (o.moves) o.moves = o.moves.filter(m => m.id !== i.id); }
+      else if (i.status === 'new' && !i._tried) { i.x = null; i.z = null; i._tried = 1; fixes.push(`Moved ${i.name} to a free spot`); } }));
+    autoPlace(r, o.items);
+  }
+  fitCheck(r, o.items).forEach(x => x.ids.forEach(id => { const i = o.items.find(y => y.id === id); if (i && i.status === 'new' && !NONFLOOR.includes(i.cat)) { o.items.splice(o.items.indexOf(i), 1); fixes.push(`Left out ${i.name}, it does not fit`); } }));
+  o.items.forEach(i => delete i._tried);
+  return [...new Set(fixes)];
+}
+async function fixConcept(r, o, movable) {
+  const fixes = [];
+  for (let round = 0; round < 2 && AI; round++) {
+    const iss = fitCheck(r, o.items); if (!iss.length) break;
+    const list = o.items.filter(i => i.x != null).map(i => `[${i.id}] ${i.name} (${i.cat}${i.status === 'new' ? ', new' : movable.includes(i.id) ? ', owned, movable' : ', owned, do not move'}), ${Math.round(i.w)}x${Math.round(i.d)} in at x ${Math.round(i.x)}, z ${Math.round(i.z)}, rot ${i.rot}`).join('\n');
+    try {
+      const j = await withTimeout(ask(`You fix furniture layouts so everything fits to scale. ${roomBrief(r)}
+${zonesText(r)}.
+Current layout:
+${list}
+Problems to fix: ${[...new Set(iss.map(x => x.msg))].join('; ')}.
+Move only new pieces or owned pieces marked movable. Keep 30 in walkways, nothing overlapping, everything inside the room, and the clear areas empty. If a new piece cannot fit anywhere, remove it.
+Coordinates: x from the west wall, z from the north wall, centers in inches. rot_deg 0 means back against the north wall facing south, 90 back to west, 180 back to south, 270 back to east.
+Return JSON only: {"moves":[{"id":"","x_in":0,"z_in":0,"rot_deg":0}],"remove":[""]}`, [], 'google/gemini-3.5-flash', {json:true}), 60000);
+      (j.moves || []).forEach(m => { const i = o.items.find(y => y.id === m.id); if (!i || !(i.status === 'new' || movable.includes(i.id))) return; const x = Number(m.x_in), z = Number(m.z_in); if (isFinite(x) && isFinite(z) && x >= 0 && z >= 0 && x <= r.w && z <= r.d) { i.x = x; i.z = z; if ([0, 90, 180, 270].includes(Number(m.rot_deg))) i.rot = Number(m.rot_deg); fixes.push(`Repositioned ${i.name}`); } });
+      (j.remove || []).forEach(id => { const i = o.items.find(y => y.id === id); if (i && i.status === 'new') { o.items.splice(o.items.indexOf(i), 1); fixes.push(`Left out ${i.name}, it does not fit`); } });
+    } catch(e) { console.error('fix round failed', e); break; }
+  }
+  fixes.push(...repairLocal(r, o));
+  o.fixes = [...new Set(fixes)].slice(0, 8);
+  return o;
 }
 const layoutHash = o => JSON.stringify(o.items.map(i => [i.id, Math.round(i.x), Math.round(i.z), i.rot, i.w, i.d, i.h, i.color, i.elev]));
 function staleNote() { const r = R(), o = r.chosen != null && r.options[r.chosen], el = document.getElementById('stale'); if (el && o) el.hidden = !(o.pviews && o.pviews.length && o.pvHash && o.pvHash !== layoutHash(o)); }
@@ -1808,7 +1864,7 @@ How they use the room and what they want: "${r.vision.text || 'not given'}".
 ${st ? `Style: ${st.name || ''}. ${st.summary} Palette: ${(st.palette || []).join(', ')}. Materials: ${(st.materials || []).join(', ')}.` : 'Style: clean, warm and timeless.'}
 Budget for new pieces: $${r.budget.min} to $${r.budget.max}. Stay under the maximum.
 Sourcing: ${tierText(r)}.${P.prefs.localFirst ? ' Art, plants and small decor can use retailer "Local shop".' : ''} Never use ${P.prefs.exclude.join(', ') || 'marketplaces'}.
-Everything must be to scale: use real product dimensions, keep every piece inside the room, no overlapping furniture, at least 30 in walkways, door and closet fronts clear, and only furniture that truly fits this room size.
+Everything must be to scale: use real product dimensions, keep every piece inside the room, no overlapping furniture, at least 30 in walkways, and only furniture that truly fits this room size. ${zonesText(r)}.
 Include a complete styling layer: 1 to 3 pieces of wall art sized to the wall and the furniture below it, layered lighting (lamps plus an accent light such as plug-in sconces), 2 to 3 plants at different heights, textiles (curtains, pillows, a throw, a rug if needed) and 3 to 6 small decor objects placed on surfaces with elevation_in set to the surface height.
 Coordinates: x from the west wall, z from the north wall, centers in inches. rot_deg 0 means back against the north wall facing south, 90 back to west, 180 back to south, 270 back to east. Wall art, mirrors and sconces sit against a wall with elevation_in for their bottom edge.
 Keep it compact: at most 16 new items, short names, no extra keys.
@@ -1819,7 +1875,7 @@ Return JSON only: {"title":"2 to 4 words","summary":"one sentence on what this c
     (j.moves || []).forEach(m => { const i = own.find(y => y.id === m.id); if (!i || !movable.some(y => y.id === i.id)) return; const xx = Number(m.x_in), zz = Number(m.z_in); if (!isFinite(xx) || !isFinite(zz) || xx < 0 || zz < 0 || xx > r.w || zz > r.d) return; i.x = xx; i.z = zz; if ([0, 90, 180, 270].includes(Number(m.rot_deg))) i.rot = Number(m.rot_deg); moves.push({id:i.id, name:i.name, reason:String(m.reason || '').slice(0, 200)}); });
     return {id:uid(), kind:'concept', title:String(j.title || ['Best layout','Your style','Smart budget'][n]).slice(0, 40), summary:String(j.summary || '').slice(0, 300), moves, items:autoPlace(r, own.concat(j.items.slice(0, 22).map(y => normItem(y, r, 'new')))), source:'ai'};
   };
-  return {dirs, prompt:d => base.replace('{{DIR}}', d), build, urls:(r.vision.inspo || []).slice(0, 2).map(m => m.url).concat(r.photos.slice(0, 1).map(m => m.url))};
+  return {dirs, movable:movable.map(i => i.id), prompt:d => base.replace('{{DIR}}', d), build, urls:(r.vision.inspo || []).slice(0, 2).map(m => m.url).concat(r.photos.slice(0, 1).map(m => m.url))};
 }
 function conceptSamples(r, n) {
   const list = fresh() ? sampleOptions(r) : [sampleRefresh(r)].concat(sampleOptions(r).slice(0, 2));
@@ -1842,6 +1898,7 @@ async function startConcepts(r, force) {
     if (AI) { try { const j = await withTimeout(ask(plan.prompt(d), plan.urls, 'google/gemini-3.5-flash', {json:true}), 150000); o = plan.build(j, n); } catch(e) { console.error('concept failed', n, e); } }
     if (ui.cgen[r.id] !== job) return;
     if (!o) { o = samples[n]; o.fallback = true; }
+    try { await fixConcept(r, o, plan.movable || []); } catch(e) { console.error('fix failed', e); }
     o.kind = 'concept'; o.slot = n;
     r.options.push(o); r.options.sort((a, b) => a.slot - b.slot); job.done++; save(); render();
     if (MCP || IS_WEB) renderConcepts(r, [o]);
@@ -1910,6 +1967,7 @@ function conceptsHtml(r) {
       <div class="cb"><h3>${esc(o.title)}</h3><p>${esc(o.summary || '')}</p>${o.fallback ? '<p class="mut" style="font-size:12px">Starter concept. Tap Try 3 new concepts for AI designs.</p>' : ''}
         <div class="cm"><span class="num">${money(total)}</span><span class="mut">new pieces · ${o.items.filter(x => x.status === 'new').length} items</span>${iss.length ? `<span class="fit bad" title="${esc(iss.join('. '))}">${iss.length} fit issue${iss.length > 1 ? 's' : ''}</span>` : '<span class="fit">Fits to scale</span>'}</div>
         ${o.moves && o.moves.length ? `<details><summary class="mut">${o.moves.length} layout change${o.moves.length > 1 ? 's' : ''}</summary>${o.moves.map(m => `<div class="move"><b>${esc(m.name)}</b><span class="mut">${esc(m.reason)}</span></div>`).join('')}</details>` : ''}
+        ${o.fixes && o.fixes.length ? `<details><summary class="mut">Adjusted to fit (${o.fixes.length})</summary><ul class="mut" style="margin:6px 0 0 18px;font-size:13px">${o.fixes.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>` : ''}
         ${iss.length ? `<details><summary class="mut">What doesn't fit</summary><ul class="mut" style="margin:6px 0 0 18px;font-size:13px">${iss.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="mut" style="font-size:12px">You can fix these in Refine.</p></details>` : ''}
         <div class="row" style="margin-top:10px">${!(pv.length) && !o.previewing && !o.queued ? `<button class="btn" data-act="cphotos" data-id="${esc(o.id)}">Show me photos</button>` : ''}<button class="btn pri" data-act="pickconcept" data-k="${j}">${r.chosen === j ? 'Chosen ✓ Refine it' : 'Choose this'}</button></div></div></article>`; };
   return `<div class="card"><div class="row sp"><div><h2>Concepts for ${esc(r.name)}</h2><div class="tags">${chips.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></div>
@@ -2404,14 +2462,16 @@ function stagingPrompt(r, vw, srcO, styleO, note) {
   const near = x => x.dist < 70 ? 'in the foreground' : x.dist < 140 ? 'in the middle of the frame' : 'in the background';
   const lines = vis.map(x => {
     const i = x.i, wl = i.z < 14 ? 'north' : i.z > r.d - 14 ? 'south' : i.x < 14 ? 'west' : i.x > r.w - 14 ? 'east' : '';
-    return `- ${i.name}${i.status === 'new' && i.retailer && i.retailer !== 'Local shop' ? ' from ' + i.retailer : ''} (${i.cat}), ${Math.round(i.w)} x ${Math.round(i.d)} x ${Math.round(i.h)} in, ${i.look ? i.look : colorName(i.color)}${i.elev ? `, sitting ${Math.round(i.elev)} in off the floor` : ''}, ${x.lr === 'center' ? 'center' : x.lr} ${near(x)}${wl ? `, against the ${wl} wall` : ''}`;
+    const fw = footprint(i), wlen = wl === 'north' || wl === 'south' ? r.w : r.d, span = wl === 'north' || wl === 'south' ? fw.w : fw.d, pct = wl && !NONFLOOR.includes(i.cat) ? Math.round(span / wlen * 100) : 0;
+    return `- ${i.name}${i.status === 'new' && i.retailer && i.retailer !== 'Local shop' ? ' from ' + i.retailer : ''} (${i.cat}), ${Math.round(i.w)} x ${Math.round(i.d)} x ${Math.round(i.h)} in, ${i.look ? i.look : colorName(i.color)}${i.elev ? `, sitting ${Math.round(i.elev)} in off the floor` : ''}, ${x.lr === 'center' ? 'center' : x.lr} ${near(x)}${wl ? `, against the ${wl} wall${pct ? `, filling about ${pct}% of that wall's length` : ''}` : ''}`;
   });
   const mood = ui.mood === 'evening' ? 'Warm evening light from lamps, soft glow, windows showing dark blue dusk' : 'Bright natural daylight through the windows, soft realistic shadows';
-  const head = `Photorealistic real estate listing photograph of a professionally staged ${kind}, the quality of a premium Zillow or Redfin listing with professional virtual staging. Shot with a full-frame camera and 16mm wide-angle lens at chest height (about 5 ft), standing ${spot ? 'near the ' + spot + ' corner' : 'inside the room'} looking ${dir}. ${mood}. Straight vertical lines, true-to-scale proportions, magazine-quality interior photography, high dynamic range. No people, no text, no watermark.`;
+  const head = `Photorealistic real estate listing photograph of a professionally staged ${kind}, the quality of a premium Zillow or Redfin listing with professional virtual staging. Shot with a full-frame camera and 18mm wide-angle lens at about 4 and a half feet, standing ${spot ? 'near the ' + spot + ' corner' : 'inside the room'} looking ${dir}. ${mood}. Straight vertical lines, true-to-scale proportions, magazine-quality interior photography, high dynamic range. No people, no text, no watermark.`;
   const roomTxt = `The room is ${ftin(r.w)} wide by ${ftin(r.d)} deep with ${r.h === 96 ? 'an 8 ft' : 'a ' + ftin(r.h)} white ceiling. Walls are painted ${colorName(r.wall)} (${hex(r.wall)}) with white baseboards and trim. Floor: ${r.floor === 'tile' ? 'light porcelain tile' : r.floor === 'carpet' ? 'neutral wall-to-wall carpet' : colorName(r.floorColor || '#a98563') + ' wide-plank wood-look flooring'}. Visible: ${walls.join('; ') || 'the far walls'}.`;
   const style = src.key === 'today' ? `Show the room as it is today, with its current furniture only, neatly staged: bed made with crisp bedding, surfaces cleared, no clothes, bags or clutter, cords hidden.` : `Design: ${src.name}. ${st ? st.summary + ' Palette: ' + st.palette.map(colorName).join(', ') + '.' : ''}`;
-  const rule = `Furniture in view, use exactly these pieces at these sizes and positions and nothing larger:\n${lines.join('\n') || '- none'}\n${src.items.some(i => i.status === 'new' && ['decor','plant','art','sconce','pillows','throw','basket','mirror'].includes(i.cat)) ? 'Style it like a professional home stager: show every listed art piece, plant, lamp, textile and decor object clearly, in the listed colors and positions, with lamps switched on. Do not add other furniture.' : 'Only add small decor accents (books, a vase, a throw blanket, a framed print).'} Keep every window, door and closet exactly as described.`;
-  return [head + (note ? ' ' + note : ''), roomTxt, style, rule].join('\n\n').slice(0, 3990);
+  const rule = `Furniture in view, use exactly these pieces at these sizes and positions and nothing larger:\n${lines.join('\n') || '- none'}\n${src.items.some(i => i.status === 'new' && ['decor','plant','art','sconce','pillows','throw','basket','mirror'].includes(i.cat)) ? 'Style it like a professional home stager: show every listed art piece, plant, lamp, textile and decor object clearly, in the listed colors and positions, with lamps switched on. Do not add other furniture.' : 'Only add small decor accents (books, a vase, a throw blanket, a framed print).'} Keep every window, door and closet exactly as described.
+Hard rules: this is a small ${ftin(r.w)} by ${ftin(r.d)} apartment room with an 8 ft ceiling; keep its real proportions and do not make it look bigger. Do not add any furniture, doors, windows, built-ins or architecture that is not listed. Do not make any piece larger than its listed size. ${r.openings.filter(o => o.type === 'closet' || o.type === 'door').map(o => `The ${o.type === 'closet' ? 'closet doors' : 'door'} on the ${WALLN[o.wall]} wall ${o.type === 'closet' ? 'stay' : 'stays'} fully clear with nothing in front of them.`).join(' ')} Nothing may be cropped as a giant shape in the foreground; the closest object should be at least 2 ft from the lens.`;
+  return [head + (note ? ' ' + note : ''), roomTxt, style, rule].join('\n\n').slice(0, 5500);
 }
 function b64Blob(b64, type) { const bin = atob(b64), u = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k); return new Blob([u], {type}); }
 function findImage(res) {
@@ -2432,7 +2492,7 @@ function findImage(res) {
 }
 async function genImage(prompt, refs) {
   if (IS_WEB) {
-    const images = []; for (const x of (refs || []).slice(0, 6)) { const d = await toDataURL(x); if (d) images.push(d); }
+    const images = []; for (const x of (refs || []).slice(0, 8)) { const d = await toDataURL(x); if (d) images.push(d); }
     const j = await api('image', {prompt, images, model:ui.model, aspect:'3:2'});
     return await (await fetch(j.image)).blob();
   }
@@ -2443,17 +2503,50 @@ async function genImage(prompt, refs) {
     if (!teams.length || !teams[0].id) throw {code:'no_team'};
     P.vercelTeam = String(teams[0].id);
   }
-  const input = {teamId:P.vercelTeam, prompt, model:ui.model, n:1, outputFormat:'jpeg'};
+  const input = {teamId:P.vercelTeam, prompt:prompt.slice(0, 3990), model:ui.model, n:1, outputFormat:'jpeg'};
   if (ui.model.startsWith('openai/')) { input.size = '1536x1024'; input.quality = ui.quality; }
   const res = await MCP.callTool('Vercel', 'generate_ai_gateway_image', input, {cache:false});
   const img = findImage(res);
   if (!img) throw {code:'no_image'};
   return img;
 }
+function planBlob(r, items, inf) {
+  const S = 860 / Math.max(r.w, r.d), pad = 70, W = Math.round(r.w * S + pad * 2), H = Math.round(r.d * S + pad * 2);
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const X = x => pad + x * S, Z = z => pad + z * S;
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#f4f1ea'; g.fillRect(X(0), Z(0), r.w * S, r.d * S);
+  clearZones(r).forEach(({z}) => { g.fillStyle = 'rgba(220,60,50,.16)'; g.fillRect(X(z[0]), Z(z[1]), (z[2] - z[0]) * S, (z[3] - z[1]) * S); g.strokeStyle = 'rgba(220,60,50,.8)'; g.setLineDash([8, 6]); g.lineWidth = 2; g.strokeRect(X(z[0]), Z(z[1]), (z[2] - z[0]) * S, (z[3] - z[1]) * S); g.setLineDash([]); });
+  g.strokeStyle = '#111'; g.lineWidth = 8; g.strokeRect(X(0), Z(0), r.w * S, r.d * S);
+  g.font = 'bold 15px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  r.openings.forEach(o => { const along = o.wall === 'N' || o.wall === 'S', a = X(0) + (along ? o.at * S : 0), b = Z(0) + (along ? 0 : o.at * S), len = o.w * S;
+    const x0 = o.wall === 'E' ? X(r.w) : o.wall === 'W' ? X(0) : a, z0 = o.wall === 'S' ? Z(r.d) : o.wall === 'N' ? Z(0) : b;
+    g.strokeStyle = o.type === 'window' ? '#3b82c4' : '#ffffff'; g.lineWidth = o.type === 'window' ? 8 : 10; g.beginPath(); g.moveTo(x0, z0); g.lineTo(along ? x0 + len : x0, along ? z0 : z0 + len); g.stroke();
+    const lx = along ? x0 + len / 2 : (o.wall === 'W' ? x0 - 34 : x0 + 34), lz = along ? (o.wall === 'N' ? z0 - 22 : z0 + 22) : z0 + len / 2;
+    g.fillStyle = o.type === 'window' ? '#3b82c4' : '#c0392b'; g.fillText(o.type === 'window' ? 'WINDOW' : o.type === 'closet' ? 'CLOSET' : 'DOOR', lx, lz); });
+  const wallish = ['art','mirror','sconce','curtains'], small = ['decor','table lamp','pillows','throw','bedding','plant'];
+  items.filter(i => i.x != null).sort((a, b) => (a.cat === 'rug' ? -1 : 0) - (b.cat === 'rug' ? -1 : 0)).forEach(i => {
+    const f = footprint(i); g.save(); g.translate(X(i.x), Z(i.z));
+    if (i.cat === 'rug' || i.cat === 'runner') { g.strokeStyle = '#9a8f80'; g.setLineDash([6, 5]); g.lineWidth = 2; g.strokeRect(-f.w * S / 2, -f.d * S / 2, f.w * S, f.d * S); g.setLineDash([]); g.restore(); return; }
+    if (wallish.includes(i.cat)) { g.fillStyle = '#6b5b45'; g.fillRect(-f.w * S / 2, -Math.max(f.d * S, 5) / 2, f.w * S, Math.max(f.d * S, 5)); g.restore(); return; }
+    if (small.includes(i.cat) && i.cat !== 'plant') { g.restore(); return; }
+    g.fillStyle = i.status === 'new' ? '#d8cdb8' : '#c9c9c9'; g.strokeStyle = '#333'; g.lineWidth = 2;
+    if (i.cat === 'plant' || i.round) { g.beginPath(); g.arc(0, 0, Math.max(f.w, f.d) * S / 2, 0, Math.PI * 2); g.fill(); g.stroke(); }
+    else { g.fillRect(-f.w * S / 2, -f.d * S / 2, f.w * S, f.d * S); g.strokeRect(-f.w * S / 2, -f.d * S / 2, f.w * S, f.d * S); }
+    g.fillStyle = '#111'; g.font = 'bold 13px sans-serif'; const nm = i.name.length > 22 ? i.name.slice(0, 21) + '…' : i.name;
+    if (f.w * S > 50 && f.d * S > 22) { g.fillText(nm, 0, -7); g.font = '12px sans-serif'; g.fillText(`${Math.round(i.w)}×${Math.round(i.d)} in`, 0, 9); }
+    g.restore(); });
+  if (inf) { const cx = X(inf.pos.x), cz = Z(inf.pos.z), ang = Math.atan2(inf.target.z - inf.pos.z, inf.target.x - inf.pos.x), half = 0.72, L = Math.max(r.w, r.d) * S * 0.55;
+    g.fillStyle = 'rgba(230,40,40,.18)'; g.beginPath(); g.moveTo(cx, cz); g.lineTo(cx + Math.cos(ang - half) * L, cz + Math.sin(ang - half) * L); g.lineTo(cx + Math.cos(ang + half) * L, cz + Math.sin(ang + half) * L); g.closePath(); g.fill();
+    g.fillStyle = '#e02828'; g.beginPath(); g.arc(cx, cz, 9, 0, Math.PI * 2); g.fill(); }
+  g.fillStyle = '#111'; g.font = 'bold 16px sans-serif'; g.fillText(`${ftin(r.w)} wide`, X(r.w / 2), H - 22); g.save(); g.translate(22, Z(r.d / 2)); g.rotate(-Math.PI / 2); g.fillText(`${ftin(r.d)} deep`, 0, 0); g.restore(); g.fillText('N ↑', W - 40, 26);
+  return new Promise(res => c.toBlob(res, 'image/jpeg', 0.9));
+}
 function nanoPrompt(r, base, hasPhoto, prods, o) {
   o = o || {}; let n = 1; const parts = [];
   if (hasPhoto) parts.push(o.otherView ? `Image ${n++} is a real photo of this room taken from a different spot. Use it only for the wall paint, trim, flooring, window and door style, ceiling and light, not for the camera angle or furniture.` : `Image ${n++} is a real photo of this room as it is now. Use its exact walls, paint, trim, windows, doors, floor, ceiling and natural light.`);
   parts.push(`Image ${n++} is a 3D layout render. Match its camera angle and field of view, and the exact position, size and shape of every piece of furniture in it. Make everything photorealistic: real materials, textures, fabric folds, wood grain, soft contact shadows and natural light. Do not copy the flat, model-like look of the render.`);
+  if (o.plan) parts.push(`Image ${n++} is a to-scale floor plan of this room seen from above, north up. Gray and beige shapes are the furniture with their real footprints; the red dot and red cone are the camera and what it sees. Every piece must keep exactly this size relative to the room and this position. The red dashed zones in front of doors and closets must stay completely empty, so those doors stay fully visible and usable. Use this plan for scale only; do not draw it.`);
   if (o.prev) parts.push(`Image ${n++} is this same room already staged, seen from the opposite corner. Keep every piece of furniture, art, lamp, plant, textile, decor object, color and material identical to it. Only the viewpoint changes.`);
   prods.forEach(p => parts.push(`Image ${n++} is the product photo of "${p.name}". Reproduce this exact product faithfully (shape, color, material, details) in its place.`));
   return `Create a photorealistic real estate listing photograph of this room, professionally staged, magazine quality, indistinguishable from a real photo.\n${parts.join('\n')}\n\n${base}`.slice(0, 11000);
@@ -2469,8 +2562,9 @@ async function stage(r, o) {
     const photo = o.photo !== undefined ? o.photo : (r.photos.find(m => goodUrl(m.url)) || {}).url;
     const inf = vw.info(), vis = new Set(inf.items.filter(x => x.vis).map(x => x.i));
     const prods = src.items.filter(i => i.status === 'new' && i.photo && goodUrl(i.photo) && vis.has(i)).slice(0, o.prev ? 3 : 4);
-    refs = [photo, snapBlob, o.prev && o.prev.url, ...prods.map(p => p.photo)].filter(Boolean);
-    prompt = nanoPrompt(r, prompt, !!photo, prods, {otherView:o.otherView, prev:!!o.prev});
+    const planB = await planBlob(r, src.items, inf).catch(() => null);
+    refs = [photo, snapBlob, planB, o.prev && o.prev.url, ...prods.map(p => p.photo)].filter(Boolean);
+    prompt = nanoPrompt(r, prompt, !!photo, prods, {otherView:o.otherView, prev:!!o.prev, plan:!!planB});
   }
   const img = await genImage(prompt, refs);
   const url = await store(img), snap = snapBlob ? await store(snapBlob) : null;
@@ -2496,7 +2590,7 @@ function viewPose(r, items, key, vw) {
   const f = frontOf(it.rot || 0);
   let pos, tgt, fov = 66, note = '';
   if (key === 'desk') { const off = it.d / 2 - 6; pos = [it.x + f[0] * off, it.h + 15, it.z + f[1] * off]; tgt = [pos[0] + f[0] * 120, it.h + 10, pos[2] + f[1] * 120]; fov = 72;
-    note = 'This view is from a laptop webcam on the desk at seated eye level, looking back past the empty desk chair at the wall behind it. It is the background the owner shows on video calls, so make that wall and what is on it look polished and intentional: art, shelving, lighting and plants placed to frame a seated person. Framing like a webcam shot, no person in the chair.'; }
+    note = 'This view is from a laptop webcam on the desk at seated eye level, looking back across the room at the wall behind where the owner sits; the desk and chair are just below the frame. It is the background the owner shows on video calls, so make that wall and what is on it look polished and intentional: art, shelving, lighting and plants placed to frame a seated person. Framing like a webcam shot, no person in the chair.'; }
   if (key === 'bed') { const off = it.d / 2 - 18; pos = [it.x - f[0] * off, 40, it.z - f[1] * off]; tgt = [pos[0] + f[0] * 160, 42, pos[2] + f[1] * 160]; note = 'This view is from sitting up in bed against the headboard, looking toward the foot of the bed and the room beyond.'; }
   if (key === 'sofa') { pos = [it.x + f[0] * 4, 40, it.z + f[1] * 4]; tgt = [pos[0] + f[0] * 160, 40, pos[2] + f[1] * 160]; note = 'This view is from a seat on the sofa, looking out across the room.'; }
   pos = [cl(pos[0], r.w), pos[1], cl(pos[2], r.d)]; tgt = [cl(tgt[0], r.w), tgt[1], cl(tgt[2], r.d)];
@@ -2505,8 +2599,10 @@ function viewPose(r, items, key, vw) {
 async function renderView(r, o) {
   const vw = o.viewer || V, items = o.src ? o.src.items : stageSrc(r).items, ps = viewPose(r, items, o.view.key, vw);
   if (ps.corner != null) vw.eye(ps.corner); else vw.viewAt(ps);
+  vw.hideNear(o.view.key === 'desk' ? 12 : ['bed', 'sofa'].includes(o.view.key) ? -1 : 18);
   await sleep(90);
-  return stage(r, {viewer:o.viewer, src:o.src, style:o.style, photo:o.photo, otherView:o.otherView, prev:o.prev, set:o.set, side:o.side, view:o.view.label, note:ps.note});
+  try { return await stage(r, {viewer:o.viewer, src:o.src, style:o.style, photo:o.photo, otherView:o.otherView, prev:o.prev, set:o.set, side:o.side, view:o.view.label, note:ps.note}); }
+  finally { vw.showAll(); }
 }
 async function renderViews(r, o) {
   o = o || {};

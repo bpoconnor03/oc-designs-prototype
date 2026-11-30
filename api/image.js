@@ -24,7 +24,7 @@ export default async function handler(req, res) {
   const { prompt, images = [], model, aspect } = body(req);
   if (typeof prompt !== 'string' || !prompt.trim() || prompt.length > 12000) return fail(res, 400, 'bad_prompt');
   const m = ALLOWED.includes(model) ? model : ALLOWED[0];
-  const imgs = (Array.isArray(images) ? images : []).filter(isDataImage).slice(0, 6);
+  const imgs = (Array.isArray(images) ? images : []).filter(isDataImage).slice(0, 8);
   const content = [...imgs.map(d => ({ type: 'file', mediaType: d.slice(5, d.indexOf(';')), data: d.slice(d.indexOf(',') + 1) })), { type: 'text', text: prompt }];
   try {
     const r = await generateText({
